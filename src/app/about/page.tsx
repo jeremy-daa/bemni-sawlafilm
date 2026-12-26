@@ -10,14 +10,13 @@ import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import InteractiveMap from "@/components/sections/InteractiveMap";
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'About Sawla Films | Ethiopia Film Fixer & Production Partner',
-  description: 'Sawla Films is an Ethiopia-based film fixer and production support company with over a decade of field experience supporting international documentary, broadcast, and commercial productions.',
+  description: 'About Sawla Films: an Addis Ababa film fixer and production partner since 2009, supporting international broadcast, documentary and NGO crews.',
   alternates: { canonical: '/about' },
-  openGraph: {
-    url: '/about',
-  }
+  ...shareMetadata('/about'),
 }
 
 const VALUES = [
@@ -89,7 +88,7 @@ export default function AboutPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -147,7 +146,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
+                className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
               >
                 Request a Fixer / Get a Quote
               </Link>
@@ -175,8 +174,7 @@ export default function AboutPage() {
                   Sawla Films grew out of Sawla Tours, a specialist Ethiopia
                   expedition and cultural travel company with deep field
                   relationships, logistics infrastructure, and regional
-                  knowledge built over more than a decade of operating across
-                  the country.
+                  knowledge built by operating across the country since 2009.
                 </p>
                 <p>
                   The film fixer operation was developed specifically to serve
@@ -193,8 +191,8 @@ export default function AboutPage() {
                   and culturally significant locations.
                 </p>
                 <p>
-                  We are based in Addis Ababa and operate across all twelve
-                  regional states of Ethiopia.
+                  We are based in Addis Ababa and work across Ethiopian regions,
+                  subject to current access and security conditions.
                 </p>
               </div>
             </div>
@@ -218,7 +216,7 @@ export default function AboutPage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-[11px] font-light text-silver/70 italic">
+              <p className="mt-3 text-[11px] font-light text-stone italic">
                 All access-sensitive and security-sensitive regions are planned
                 subject to current permissions, security conditions, and local
                 authority guidance at the time of the shoot.
@@ -310,8 +308,8 @@ export default function AboutPage() {
             <p className="text-[14px] font-light text-steel leading-[1.8] mb-4">
               Sawla Tours is the parent operation from which Sawla Films
               developed. It is an Ethiopia-based specialist travel and
-              expedition company that has operated across the country for over a
-              decade.
+              expedition company that has operated across the country since
+              2009.
             </p>
             <p className="text-[14px] font-light text-steel leading-[1.8] mb-5">
               Sawla Tours provides the infrastructure that makes certain Sawla
@@ -360,7 +358,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3 mb-4">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
+                className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
               >
                 Request a Fixer / Get a Quote
               </Link>

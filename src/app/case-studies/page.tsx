@@ -7,14 +7,14 @@ import { FullMediaRecord } from '@/types/gallery'
 import { SITE } from '@/lib/constants'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageSchema } from '@/lib/schema'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
   title: 'Ethiopia Film Production Case Studies | Sawla Films',
-  description: 'Selected production experience across Ethiopia — permits, remote field logistics, cultural access, and shoot-day coordination for international broadcasters and production teams.',
+  description: 'Case studies of productions Sawla Films has supported in Ethiopia: broadcast, documentary and reality TV shoots, from permits to remote logistics.',
   alternates: { canonical: '/case-studies' },
-  openGraph: {
-    url: '/case-studies',
-  }
+  ...shareMetadata('/case-studies'),
 }
 
 const CASES = [
@@ -88,7 +88,7 @@ export default function CaseStudiesPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-59-10' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-59-10') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/case-studies'].name) || records[0];
 
   return (
     <div className="min-h-screen">
@@ -116,7 +116,7 @@ export default function CaseStudiesPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -143,7 +143,7 @@ export default function CaseStudiesPage() {
               Field-tested production support for international crews filming in Ethiopia: discreet, practical, permission-aware, and built around real locations, not just beautiful ideas.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Production Call
               </Link>
               <Link href="/clients" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[11px] font-medium uppercase px-5 py-3 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
@@ -158,7 +158,7 @@ export default function CaseStudiesPage() {
       <div className="bg-graphite border-b border-white/[0.06] py-4">
         <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
           <p className="text-[12px] font-light text-white/40 leading-[1.7]">
-            <strong className="text-white/60 font-medium">NDA-safe by default.</strong>{' '}
+            <strong className="text-white/60 font-medium">Confidential by default.</strong>{' '}
             Client names and production details are shown only where confirmed. Additional references and deeper case details are shared privately during qualified planning discussions. Use of broadcaster names or logos does not imply endorsement.
           </p>
         </div>
@@ -169,7 +169,7 @@ export default function CaseStudiesPage() {
         <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
           <div className="max-w-[720px]">
             <p className="text-[15px] font-light text-steel leading-[1.8] mb-4">
-              For more than a decade, our team has supported film and television productions across Ethiopia, from remote desert expeditions and highland heritage locations to culturally sensitive community settings and complex multi-region schedules.
+              Since 2009, our team has supported film and television productions across Ethiopia, from remote desert expeditions and highland heritage locations to culturally sensitive community settings and complex multi-region schedules.
             </p>
             <p className="text-[14px] font-light text-steel leading-[1.8]">
               Our work is rarely visible on screen. It is measured by what does not go wrong: access coordinated early, permits aligned with the route, communities respected, crews supported, equipment moved, and schedules protected under difficult conditions.
@@ -185,15 +185,15 @@ export default function CaseStudiesPage() {
             {CASES.map((cs) => (
               <article key={cs.id} className="bg-warm border border-black/[0.07] border-t-2 border-t-ember rounded-[3px] p-5 flex flex-col">
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <span className="text-[9px] font-medium text-ember tracking-[0.1em] uppercase">{cs.tag}</span>
-                  <span className="text-[9px] font-light text-silver/80 text-right leading-[1.4]">{cs.region}</span>
+                  <span className="text-[9px] font-medium text-ember-ink tracking-[0.1em] uppercase">{cs.tag}</span>
+                  <span className="text-[9px] font-light text-stone text-right leading-[1.4]">{cs.region}</span>
                 </div>
                 <h2 className="text-[13px] font-medium text-ink leading-[1.3] mb-3">{cs.title}</h2>
                 <p className="text-[12px] font-light text-steel leading-[1.65] mb-4 flex-1">{cs.summary}</p>
                 {/* Services tags */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {cs.services.map((s) => (
-                    <span key={s} className="text-[9px] font-light text-silver border border-black/[0.08] px-2 py-0.5 rounded-[2px]">{s}</span>
+                    <span key={s} className="text-[9px] font-light text-stone border border-black/[0.08] px-2 py-0.5 rounded-[2px]">{s}</span>
                   ))}
                 </div>
                 {/* Outcome */}
@@ -206,7 +206,7 @@ export default function CaseStudiesPage() {
           </div>
 
           <div className="mt-8 max-w-[560px]">
-            <p className="text-[12px] font-light text-silver/70 italic leading-[1.7]">
+            <p className="text-[12px] font-light text-stone italic leading-[1.7]">
               Additional credits, deeper case details, and verified references are available on request for qualified productions. We share what is appropriate and what confidentiality allows.
             </p>
           </div>
@@ -250,7 +250,7 @@ export default function CaseStudiesPage() {
               Share your project type, dates, locations, crew size, and any access or sensitivity requirements. We will respond with practical next steps and, where appropriate, more detailed references.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Production Call
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

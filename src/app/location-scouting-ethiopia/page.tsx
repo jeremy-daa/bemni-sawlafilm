@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Location Scouting in Ethiopia | Feasibility-First Recce Support',
-  description: 'Feasibility-first location scouting and recce for international productions filming in Ethiopia. Access checks, permission mapping, recce packs, and producer-ready recommendations.',
+  title: 'Location Scouting in Ethiopia | Film Recce Support',
+  description: 'Location scouting in Ethiopia for film and TV: recces, access checks, permissions and feasibility reports before you commit crew, kit and shoot days.',
   alternates: { canonical: '/location-scouting-ethiopia' },
-  openGraph: {
-    url: '/location-scouting-ethiopia',
-  }
+  ...shareMetadata('/location-scouting-ethiopia'),
 }
 
 export default function LocationScoutingPage() {

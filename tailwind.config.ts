@@ -15,6 +15,7 @@ const config: Config = {
         charcoal: "#2A2A2A",
         steel: "#4C4C4C",
         silver: "#8A8A82",
+        stone: "#5F5F58", // silver text on light backgrounds (WCAG AA)
         fog: "#C8C4BC",
         warm: "#F2EDE4",
         cream: "#FDFAF5",
@@ -22,6 +23,7 @@ const config: Config = {
           DEFAULT: "#D3B03A",
           deep: "#A68A2D",
           glow: "#E4C761",
+          ink: "#7A6318", // gold text on light backgrounds (WCAG AA)
         },
         gold: {
           DEFAULT: "#D3B03A",
@@ -30,6 +32,7 @@ const config: Config = {
         teal: {
           DEFAULT: "#0C4A42",
           mid: "#186B5F",
+          light: "#4FA596", // teal text on dark backgrounds (WCAG AA)
           pale: "#E0F0EE",
         },
       },

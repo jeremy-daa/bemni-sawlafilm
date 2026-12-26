@@ -3,14 +3,15 @@ import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import { GuidePageLayout } from '@/components/shared/GuidePageLayout'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
+import { TravelAdviceNote } from '@/components/shared/TravelAdviceNote'
 
 export const metadata: Metadata = {
-  title: 'Best Time to Film in Ethiopia | Seasonal Guide for Productions',
-  description: 'When to film in Ethiopia for each region and production type. Dry season windows, monsoon risks, altitude considerations, festival timing, and seasonal logistics for crews.',
+  title: 'Best Time to Film in Ethiopia | Seasons & Festivals',
+  description: 'When to film in Ethiopia: dry and rainy seasons by region, festival dates including Timket and Meskel, and how weather affects access and light.',
   alternates: { canonical: '/best-time-to-film-in-ethiopia' },
-  openGraph: {
-    url: '/best-time-to-film-in-ethiopia',
-  }
+  ...shareMetadata('/best-time-to-film-in-ethiopia'),
 }
 
 export default function BestTimePage() {
@@ -27,7 +28,7 @@ export default function BestTimePage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'img-20140101-064257-1' || item.labelName === 'img-20140101-064257-1') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/best-time-to-film-in-ethiopia'].name) || records[0];
 
   return (
     <GuidePageLayout
@@ -89,7 +90,7 @@ export default function BestTimePage() {
                 },
                 {
                   region: 'Omo Valley',
-                  body: 'October to May is the main filming window. June to September brings rain that affects roads in southern Ethiopia. The most significant ceremony window is August to November, when Hamer bull-jumping ceremonies, Karo celebrations, and other cultural events occur. Confirm specific ceremony dates with local contacts as these shift year to year.',
+                  body: 'The Omo Valley has its own seasons. November to March is the most reliable filming window. The main rains fall around March to June and shorter rains around October and November, when roads and river crossings can be difficult. Ceremonies such as Hamer bull jumping are set by families and communities, so confirm dates with local contacts. See our Omo Valley filming guide.',
                 },
                 {
                   region: 'Lalibela and northern highlands',
@@ -130,10 +131,10 @@ export default function BestTimePage() {
                 </thead>
                 <tbody className="divide-y divide-black/[0.06]">
                   {[
-                    ['Timkat (Epiphany)', 'January', 'One of the most visually powerful events in Ethiopia. Particularly spectacular at Lalibela and Gondar. Requires 3–6 months advance planning for access, permits, and accommodation.'],
-                    ['Genna (Ethiopian Christmas)', 'January (approx. 7th)', 'Major celebration across Ethiopia. Lalibela and Addis Ababa are key filming locations. Coincides with Timkat period — coordinate both together.'],
-                    ['Meskel', 'September (approx. 27th)', 'Finding of the True Cross. Large bonfire ceremony in Meskel Square, Addis Ababa. Also celebrated across Ethiopia. Good opportunity for urban and cultural filming.'],
-                    ['Ethiopian New Year (Enkutatash)', 'September (approx. 11th)', 'Vibrant start of the new year. Urban and countryside celebrations. Fresh post-rainy-season landscapes.'],
+                    ['Timket (Epiphany, also Timkat)', '18–19 January (2027)', 'One of the most visually powerful events in Ethiopia, celebrated in every Orthodox parish. Gondar and Lalibela are the classic settings; Addis Ababa (Jan Meda) gives the whole festival in one place. Start permits and church contacts early.'],
+                    ['Genna (Ethiopian Christmas)', '7 January', 'Major celebration across Ethiopia. Lalibela is the classic setting; Addis Ababa\'s churches are another strong option. Falls twelve days before Timket, so the two can be filmed on one trip.'],
+                    ['Meskel', '27–28 September (2027)', 'Finding of the True Cross. Large bonfire ceremony in Meskel Square, Addis Ababa. Also celebrated across Ethiopia. Good opportunity for urban and cultural filming.'],
+                    ['Ethiopian New Year (Enkutatash)', '12 September (2027)', 'Vibrant start of the new year. Urban and countryside celebrations. Fresh post-rainy-season landscapes.'],
                     ['Hamer Bull-jumping ceremonies', 'Aug–Nov (variable)', 'Initiation ceremonies in the Omo Valley. Dates vary by individual family and community — requires local advance contact.'],
                     ['Karo body decoration ceremonies', 'Variable', 'Community-dependent ceremonies in the Omo Valley. Requires proper cultural liaison and community-direct coordination.'],
                     ['Ashenda / Shadey', 'August', 'Post-rainy-season celebration in Tigray and Amhara regions. Young women\'s festival with distinctive song, dance, and costumes.'],
@@ -170,7 +171,11 @@ export default function BestTimePage() {
           ),
         },
       ]}
+      notice={<TravelAdviceNote />}
       relatedGuides={[
+        { label: 'Filming Timket in Ethiopia: 2027 guide', href: '/blog/filming-timket-ethiopia' },
+        { label: 'Ethiopian festival calendar 2027', href: '/blog/ethiopian-festival-calendar-2027-filming' },
+        { label: 'Filming in the Omo Valley', href: '/blog/filming-omo-valley-ethiopia' },
         { label: 'What to film in Ethiopia', href: '/what-to-film-in-ethiopia' },
         { label: 'Filming permits in Ethiopia', href: '/filming-permits-ethiopia' },
         { label: 'Bringing film equipment to Ethiopia', href: '/bringing-film-equipment-to-ethiopia' },

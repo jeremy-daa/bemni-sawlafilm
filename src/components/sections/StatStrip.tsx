@@ -41,18 +41,17 @@ export function StatStrip() {
           <div className="py-5 px-6 text-left group hover:bg-white/[0.015] transition-colors duration-300">
             <div className="flex items-baseline gap-2 mb-1.5">
               <span className="font-serif font-light text-[28px] text-gold tracking-tight leading-none">
-                12 / 12
+                12
               </span>
-              <span className="flex items-center gap-1.5 text-[8px] font-medium text-gold uppercase tracking-widest bg-gold/10 border border-gold/20 px-1.5 py-0.5 rounded-[1px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-                Active
+              <span className="flex items-center gap-1.5 text-[10px] font-medium text-gold uppercase tracking-widest bg-gold/10 border border-gold/20 px-1.5 py-0.5 rounded-[1px]">
+                Regions
               </span>
             </div>
             <span className="block text-[9px] font-medium text-white/40 tracking-[0.12em] uppercase mb-0.5">
-              Regional States Covered
+              Regional states we plan across
             </span>
             <span className="block text-[10px] font-light text-white/20">
-              Active logistics & fixers in all zones
+              Access confirmed against current conditions before we quote
             </span>
           </div>
 
@@ -62,15 +61,15 @@ export function StatStrip() {
               <span className="font-serif font-light text-[28px] text-gold tracking-tight leading-none">
                 7
               </span>
-              <span className="text-[8px] font-medium text-white/45 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded-[1px]">
+              <span className="text-[10px] font-medium text-white/70 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded-[1px]">
                 Multilingual
               </span>
             </div>
             <span className="block text-[9px] font-medium text-white/40 tracking-[0.12em] uppercase mb-0.5">
-              Local Languages
+              Working languages
             </span>
             <span className="block text-[10px] font-light text-white/20 group-hover:text-white/40 transition-colors duration-200 truncate">
-              Amharic · Oromo · Somali · Tigrinya · Afar
+              Amharic · Oromo · Tigrinya · Somali · Afar · Sidama · English
             </span>
           </div>
 
@@ -78,17 +77,17 @@ export function StatStrip() {
           <div className="py-5 px-6 text-left group hover:bg-white/[0.015] transition-colors duration-300">
             <div className="flex items-baseline gap-2 mb-1.5">
               <span className="font-serif font-light text-[28px] text-gold tracking-tight leading-none">
-                100%
+                NDA
               </span>
-              <span className="flex items-center gap-1.5 text-[8px] font-medium text-gold uppercase tracking-widest bg-gold/10 border border-gold/20 px-1.5 py-0.5 rounded-[1px]">
-                🔒 Bonded
+              <span className="flex items-center gap-1.5 text-[10px] font-medium text-gold uppercase tracking-widest bg-gold/10 border border-gold/20 px-1.5 py-0.5 rounded-[1px]">
+                On request
               </span>
             </div>
             <span className="block text-[9px] font-medium text-white/40 tracking-[0.12em] uppercase mb-0.5">
-              NDA-Safe & Compliant
+              Confidential production briefs
             </span>
             <span className="block text-[10px] font-light text-white/20">
-              Secure credentials for broadcast networks
+              Briefs shared only with the team that needs them
             </span>
           </div>
 
@@ -96,9 +95,9 @@ export function StatStrip() {
           <div className="py-5 px-6 text-left group hover:bg-white/[0.015] transition-colors duration-300">
             <div className="flex items-baseline gap-2 mb-1.5">
               <span className="font-mono font-light text-[26px] text-gold tracking-tight leading-none">
-                {hqTime || '03:00:00'}
+                {hqTime || '--:--:--'}
               </span>
-              <span className="text-[8px] font-medium text-white/45 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded-[1px]">
+              <span className="text-[10px] font-medium text-white/70 uppercase tracking-widest bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded-[1px]">
                 EAT (UTC+3)
               </span>
             </div>

@@ -1,5 +1,6 @@
 import { HeroSection }         from '@/components/sections/HeroSection'
 import { StatStrip }           from '@/components/sections/StatStrip'
+import { Cop32Feature }        from '@/components/sections/Cop32Feature'
 import { DefinitionSection }   from '@/components/sections/DefinitionSection'
 import { QuickAnswersSection } from '@/components/sections/QuickAnswersSection'
 import { ProofSection }        from '@/components/sections/ProofSection'
@@ -22,7 +23,7 @@ export default async function HomePage() {
       <JsonLd
         id="homepage-schema"
         data={homepageSchema(
-          'Sawla Films is an Ethiopia-based film fixer and production support company helping international crews with permits, access, logistics, customs, drone coordination, local crew, and on-ground fixing across all 12 regional states. Built for international productions that need clarity, control, and calm execution.'
+          'Sawla Films is an Ethiopia-based film fixer and production support company helping international crews with permits, access, logistics, customs, drone coordination, local crew, and on-ground fixing across Ethiopia. Built for international productions that need clarity, control, and calm execution.'
         )}
       />
 
@@ -31,6 +32,9 @@ export default async function HomePage() {
 
       {/* 2. Proof stats strip */}
       <StatStrip />
+
+      {/* 2.5. Campaign feature: COP32 (remove after 19 Nov 2027) */}
+      <Cop32Feature />
 
       {/* 3. "What is a film fixer?" definition */}
       <DefinitionSection />

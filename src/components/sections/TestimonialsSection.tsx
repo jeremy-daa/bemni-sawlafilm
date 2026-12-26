@@ -14,7 +14,7 @@ export function TestimonialsSection() {
       <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
 
         <div className="mb-10">
-          <div className="flex items-center gap-2.5 text-[10px] font-medium tracking-[0.18em] uppercase text-ember mb-3">
+          <div className="flex items-center gap-2.5 text-[10px] font-medium tracking-[0.18em] uppercase text-ember-ink mb-3">
             <span className="w-5 h-px bg-ember" aria-hidden="true" />
             International productions
           </div>
@@ -24,7 +24,7 @@ export function TestimonialsSection() {
           >
             What productions say
           </h2>
-          <p className="text-[13px] font-light text-silver leading-[1.75] max-w-[540px]">
+          <p className="text-[13px] font-light text-stone leading-[1.75] max-w-[540px]">
             Feedback from international crews who worked with us across Ethiopia. Shared with permission; names withheld by request where applicable.
           </p>
         </div>
@@ -45,7 +45,7 @@ export function TestimonialsSection() {
                 </p>
               </blockquote>
               <figcaption className="mt-5 pt-4 border-t border-black/[0.07] flex items-center justify-between gap-3">
-                <span className="text-[11px] font-light text-silver leading-[1.5]">
+                <span className="text-[11px] font-light text-stone leading-[1.5]">
                   {t.role}
                 </span>
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink/60 tracking-[0.03em] shrink-0">
@@ -57,7 +57,7 @@ export function TestimonialsSection() {
           ))}
         </div>
 
-        <p className="mt-8 text-[11px] font-light text-silver/55 italic">
+        <p className="mt-8 text-[11px] font-light text-stone italic">
           Additional references available on request for qualified productions, subject to applicable NDAs.
         </p>
       </div>

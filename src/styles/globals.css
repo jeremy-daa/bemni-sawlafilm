@@ -266,12 +266,12 @@ body {
   margin-bottom: 1.25rem;
 }
 .blog-prose a {
-  color: #C47B28;
-  border-bottom: 1px solid rgba(196,123,40,0.3);
+  color: #8A5A1C;
+  border-bottom: 1px solid rgba(138,90,28,0.35);
   transition: border-color 0.2s;
   text-decoration: none;
 }
-.blog-prose a:hover { border-color: #C47B28; }
+.blog-prose a:hover { border-color: #8A5A1C; }
 .blog-prose blockquote {
   border-left: 3px solid #C47B28;
   background: rgba(201,168,76,0.05);
@@ -312,12 +312,17 @@ body {
   opacity: 0.6;
 }
 /* Checklist items (- [ ] / - [x]) */
-.blog-prose ul li input[type="checkbox"] {
-  accent-color: #C47B28;
-  margin-right: 0.5rem;
-  pointer-events: none;
+.blog-prose .task-box {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 1.5px solid #8A5A1C;
+  border-radius: 2px;
+  margin-right: 0.55rem;
+  vertical-align: -0.1em;
 }
-.blog-prose ul li:has(input[type="checkbox"])::before { display: none; }
+.blog-prose .task-box--done { background: #8A5A1C; }
+.blog-prose ul li:has(.task-box)::before { display: none; }
 .blog-prose strong {
   font-weight: 500;
   color: #1A1A1A;
@@ -348,3 +353,17 @@ body {
     filter: brightness(0.8) contrast(1.1);
   }
 }
+
+/* Article tables: readable on desktop, scroll sideways on phones */
+.blog-prose .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.75rem 0;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 3px;
+}
+.blog-prose .table-scroll:focus-visible { outline: 2px solid #8A5A1C; outline-offset: 2px; }
+.blog-prose table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.blog-prose th { text-align: left; font-weight: 500; color: #1C1C1A; background: rgba(201,168,76,0.08); padding: 10px 12px; border-bottom: 2px solid rgba(201,168,76,0.35); }
+.blog-prose td { padding: 10px 12px; border-top: 1px solid rgba(0,0,0,0.07); vertical-align: top; }
+

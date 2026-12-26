@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import { SITE } from '@/lib/constants'
+import { CtaPhoto } from '@/components/ui/CtaPhoto'
+import { GUIDE_CTA_VISUALS } from '@/lib/pageVisuals'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { guideArticleSchema } from '@/lib/schema'
 
@@ -24,6 +26,8 @@ interface GuidePageLayoutProps {
   heroImageRecord?: any // Used for the cinematic background
   quickAnswer?: React.ReactNode
   quickAnswerLabel?: string
+  /** Optional notice shown under the quick answer (e.g. local conditions) */
+  notice?: React.ReactNode
   sections: GuideSectionBlock[]
   faqs?: FaqItem[]
   relatedGuides?: { label: string; href: string }[]
@@ -41,6 +45,7 @@ export function GuidePageLayout({
   heroImageRecord,
   quickAnswer,
   quickAnswerLabel = 'Quick answer for producers',
+  notice,
   sections,
   faqs,
   relatedGuides,
@@ -73,7 +78,7 @@ export function GuidePageLayout({
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -97,7 +102,7 @@ export function GuidePageLayout({
             <p className="text-[15px] font-light text-white/55 italic leading-[1.7] mb-6">{subhead}</p>
             <div className="text-[14px] font-light text-white/55 leading-[1.8] space-y-3 mb-7">{heroBody}</div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all duration-200">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all duration-200">
                 Request a Fixer / Get a Quote
               </Link>
               <Link href="/ethiopia-filming-guide" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/18 text-[11px] font-medium uppercase px-5 py-3 rounded-[2px] hover:border-white/35 hover:text-white transition-all">
@@ -112,11 +117,13 @@ export function GuidePageLayout({
       {quickAnswer && (
         <div className="bg-gold/[0.07] border-b border-gold/20 py-7">
           <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
-            <p className="text-[10px] font-medium text-gold tracking-[0.14em] uppercase mb-2">{quickAnswerLabel}</p>
+            <p className="text-[10px] font-medium text-ember-ink tracking-[0.14em] uppercase mb-2">{quickAnswerLabel}</p>
             <div className="text-[13px] font-light text-[#5A3D00] leading-[1.75] max-w-[820px]">{quickAnswer}</div>
           </div>
         </div>
       )}
+
+      {notice}
 
       {/* MAIN SECTIONS */}
       {sections.map((sec, i) => (
@@ -139,7 +146,7 @@ export function GuidePageLayout({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {relatedGuides && (
                 <div>
-                  <h3 className="text-[10px] font-medium text-ink/40 tracking-[0.12em] uppercase mb-3">Related guides</h3>
+                  <h3 className="text-[10px] font-medium text-stone tracking-[0.12em] uppercase mb-3">Related guides</h3>
                   <div className="flex flex-wrap gap-2">
                     {relatedGuides.map((g) => (
                       <Link key={g.href} href={g.href} className="text-[12px] font-light text-steel border border-black/[0.09] px-3 py-1.5 rounded-[2px] hover:border-teal-mid hover:text-teal-mid transition-all arrow-link">
@@ -151,7 +158,7 @@ export function GuidePageLayout({
               )}
               {relatedServices && (
                 <div>
-                  <h3 className="text-[10px] font-medium text-ink/40 tracking-[0.12em] uppercase mb-3">Related services</h3>
+                  <h3 className="text-[10px] font-medium text-stone tracking-[0.12em] uppercase mb-3">Related services</h3>
                   <div className="flex flex-wrap gap-2">
                     {relatedServices.map((s) => (
                       <Link key={s.href} href={s.href} className="text-[12px] font-light text-steel border border-black/[0.09] px-3 py-1.5 rounded-[2px] hover:border-ember hover:text-ember transition-all arrow-link">
@@ -189,18 +196,21 @@ export function GuidePageLayout({
       {/* FINAL CTA */}
       <section className="bg-ash py-16 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px)', backgroundSize: '48px 48px' }} aria-hidden="true" />
-        <div className="relative z-10 max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)] max-w-[560px]">
+        {GUIDE_CTA_VISUALS[slug] && <CtaPhoto image={GUIDE_CTA_VISUALS[slug]} />}
+        <div className="relative z-10 max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
+          <div className="max-w-[560px]">
           <h2 className="font-serif font-light text-white text-display-md italic leading-[1.2] mb-4">{ctaHeading}</h2>
           <p className="text-[14px] font-light text-white/50 leading-[1.8] mb-7">{ctaBody}</p>
           <div className="flex flex-wrap gap-3 mb-4">
-            <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+            <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
               Request a Fixer / Get a Quote
             </Link>
             <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
               WhatsApp / Call
             </a>
           </div>
-          <p className="text-[11px] text-white/28">{SITE.email} &nbsp;|&nbsp; {SITE.whatsapp1}</p>
+          <p className="text-[11px] text-white/60">{SITE.email} &nbsp;|&nbsp; {SITE.whatsapp1}</p>
+          </div>
         </div>
       </section>
 

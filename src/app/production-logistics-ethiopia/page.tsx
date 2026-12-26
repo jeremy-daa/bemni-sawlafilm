@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Production Logistics in Ethiopia | Field-Tested Movement Planning',
-  description: 'Field-tested movement planning for distance, terrain, timing, and changing conditions. 4x4 transport, routing, accommodation, and on-ground coordination across Ethiopia.',
+  title: 'Production Logistics in Ethiopia for Film Crews | Sawla Films',
+  description: 'Film production logistics across Ethiopia: 4x4 transport, charter flights, routes, accommodation, fuel and field camps, planned around your shooting days.',
   alternates: { canonical: '/production-logistics-ethiopia' },
-  openGraph: {
-    url: '/production-logistics-ethiopia',
-  }
+  ...shareMetadata('/production-logistics-ethiopia'),
 }
 
 export default function ProductionLogisticsPage() {

@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'On-Ground Fixer in Ethiopia | Shoot-Day Coordination | Sawla Films',
-  description: 'Calm shoot-day coordination when plans change. Local liaison, call sheet alignment, access management, contributor communication, and real-time field problem solving in Ethiopia.',
+  title: 'On-Ground Film Fixer in Ethiopia | Sawla Films',
+  description: 'An experienced film fixer with your crew every shoot day in Ethiopia: access, permissions on the ground, translation, problem solving and schedule control.',
   alternates: { canonical: '/on-ground-fixer-ethiopia' },
-  openGraph: {
-    url: '/on-ground-fixer-ethiopia',
-  }
+  ...shareMetadata('/on-ground-fixer-ethiopia'),
 }
 
 export default function OnGroundFixerPage() {

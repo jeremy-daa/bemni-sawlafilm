@@ -66,7 +66,8 @@ export function Navbar() {
           </Link>
 
           <ul className="hidden lg:flex items-center gap-4 xl:gap-6" role="list">
-            {TOP_NAV.map((item) => (
+            {/* The logo already links home on desktop; "Home" stays in the mobile menu and footer. */}
+            {TOP_NAV.filter((item) => item.href !== '/').map((item) => (
               <li
                 key={item.href}
                 className="relative"
@@ -231,7 +232,7 @@ export function Navbar() {
             </a>
             <Link
               href="/request-a-quote"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-ember text-white text-[10px] font-medium tracking-[0.09em] uppercase px-4 py-2 rounded-[2px] hover:bg-ember-glow transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-ember text-ink text-[10px] font-medium tracking-[0.09em] uppercase px-4 py-2 rounded-[2px] hover:bg-ember-glow transition-colors whitespace-nowrap"
             >
               Request a Fixer
             </Link>
@@ -344,7 +345,7 @@ export function Navbar() {
         <Link
           href="/request-a-quote"
           onClick={closeMobile}
-          className="bg-ember text-white text-[13px] font-medium tracking-[0.06em] uppercase px-6 py-4 rounded-[2px] text-center hover:bg-ember-glow transition-colors mb-5"
+          className="bg-ember text-ink text-[13px] font-medium tracking-[0.06em] uppercase px-6 py-4 rounded-[2px] text-center hover:bg-ember-glow transition-colors mb-5"
         >
           Request a Fixer / Get a Quote
         </Link>

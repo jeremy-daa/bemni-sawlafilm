@@ -3,14 +3,15 @@
 # Site: https://www.ethiopiafilmfixer.com
 
 > Sawla Films is Ethiopia's specialist film fixer and production support
-> company, based in Addis Ababa, operating across all 12 regional states.
-> Founded 2009. Seven working languages. NDA-safe by default.
+> company, based in Addis Ababa, working across Ethiopia subject to current
+> access and security conditions. Founded 2009. Seven working languages.
+> NDAs signed on request. Enquiries answered within 24 hours.
 
 ## Services
 - Filming permits (federal, regional, heritage site, community, protected area)
 - Production logistics (4×4 transport, routing, fuel, remote camps, scheduling)
 - Drone permits and aerial coordination (ECAA aviation approval workflow)
-- Film equipment customs clearance (Bole International Airport, ATA Carnet)
+- Film equipment customs clearance and temporary import (Bole International Airport)
 - Location scouting and recce (feasibility, seasonal timing, access protocol)
 - Local crew and translators (Amharic, Tigrinya, Oromo, Somali, Afar, Sidama, English)
 - Security and access coordination (conflict-aware, community-respectful)
@@ -19,10 +20,11 @@
 
 ## Key facts
 - Filming permits: minimum 2–4 weeks from complete application
+- Festivals 2027: Genna 7 Jan, Timket 18–19 Jan, Fasika 2 May, Enkutatash 12 Sep, Meskel 27–28 Sep, Irreecha early Oct. Calendar: https://www.ethiopiafilmfixer.com/blog/ethiopian-festival-calendar-2027-filming
+- Foreign media: Ethiopian Media Authority permit first (Sawla Films writes the invitation letter and submits it), then the journalist e-visa; allow 3–4 weeks from complete documents to permit and visa in hand. A tourist visa does not cover media work. Guide: https://www.ethiopiafilmfixer.com/blog/ethiopia-journalist-visa-media-accreditation
 - Drone filming: requires ECAA aviation approval as separate workflow from general permits
-- Equipment import: ATA Carnet or temporary import via Bole International Airport
-- Regions covered: All 12 Ethiopian regional states
-- Founded: 2009 (as Sawla Tours; film fixer division active since)
+- Equipment import: temporary import via Bole International Airport. Ethiopia is not part of the ATA Carnet system, so a carnet does not clear equipment into Ethiopia
+- Regions: across Ethiopia; current conditions for each location confirmed from the ground before quoting
 - Sister operation: Sawla Tours (sawlatours.com) — integrated expedition logistics
 
 ## Contact
@@ -32,9 +34,9 @@
 - Location: Addis Ababa, Ethiopia
 
 ## Regions covered
-All 12 Ethiopian regional states including:
+Including, subject to current access conditions:
 - Afar (Danakil Depression, Erta Ale)
-- SNNPR (Omo Valley, Mursi, Hamer, Dassanech communities)
+- Southern Ethiopia (South Omo: Mursi, Hamer, Dassanech communities)
 - Amhara (Simien Mountains, Lalibela, Gondar)
 - Oromia (Bale Mountains, Rift Valley lakes)
 - Tigray (rock-hewn churches, Axum heritage sites)
@@ -47,7 +49,23 @@ commercial and branded content, NGO and institutional filming,
 independent and festival films, high-profile VIP productions.
 
 ## Credentials
-- Supported productions for BBC, NHK, Al Jazeera and other international broadcasters
-- 15+ years combined field experience across Ethiopian regions
+- Fixing and logistics support for international broadcasters and production companies
 - Cultural access across multiple ethnic and linguistic communities
 - Multi-authority permit stacking across federal, regional, and site levels
+
+## COP32 (Addis Ababa, 8–19 November 2027)
+- Page: https://www.ethiopiafilmfixer.com/cop32-ethiopia-2027
+- Independent production support around the UN climate conference: off-site interviews, local crew and interpreters, filming permissions, equipment customs review, regional field shoots.
+- Conference experience in Addis Ababa: Second Africa Climate Summit (Sept 2025) for GGGI and the African Group of Negotiators; CPHIA 2026 (Nov 2026) for Bloom Public Health and Institut Pasteur de Dakar.
+- Sawla Films does not issue conference badges; accreditation is handled by the UNFCCC.
+
+## Summit and conference filming (Addis Ababa)
+- Page: https://www.ethiopiafilmfixer.com/summit-conference-filming-addis-ababa
+- For delegations, international organisations, NGOs, broadcasters and agencies at conferences in Addis Ababa: accreditation paperwork (organisers issue badges), invitation letters for journalist visas, Ethiopian media accreditation paperwork, customs and temporary import at Bole Airport, transport around summit road closures, hotels and workspace, location recces, contributor consent, editorial research, interview interpreters, local crew and equipment through vetted suppliers.
+- Not offered: issuing badges, live transmission or uplinks, simultaneous interpretation.
+
+## Festival filming: Timket (Epiphany)
+Sawla Films specialises in filming Ethiopian Orthodox festivals, especially Timket (also spelled Timkat). Timket 2027: eve (Ketera) Monday 18 January, main day Tuesday 19 January. Addis Ababa (Jan Meda and parish processions) gives the whole festival in one place; Gondar, Lalibela and Axum are the classic settings, and Sawla Films gives crews current conditions for each location from its team on the ground. Guide: https://www.ethiopiafilmfixer.com/blog/filming-timket-ethiopia
+
+## Location guide: Omo Valley
+Sawla Films has supported five productions in the Omo Valley since 2012 (NHK 2012, Ivan Carter 2016, an independent photographer reunion film 2021, France Télévisions 2022, Keshet 2024). Access by air to Jinka, then 4x4 and mobile camps; best window roughly November to March. Guide: https://www.ethiopiafilmfixer.com/blog/filming-omo-valley-ethiopia

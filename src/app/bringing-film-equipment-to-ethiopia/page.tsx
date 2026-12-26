@@ -3,14 +3,14 @@ import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import { GuidePageLayout } from '@/components/shared/GuidePageLayout'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
-  title: 'Bringing Film Equipment to Ethiopia | Import, Customs & Clearance Guide',
-  description: 'A producer\'s guide to bringing film equipment to Ethiopia: temporary import planning, documentation, ATA Carnet, battery rules, drone gear, and airport clearance at Bole.',
+  title: 'Bringing Camera Gear to Ethiopia | Kit & Import Guide',
+  description: 'What to pack, declare and prepare when bringing camera, sound and drone equipment to Ethiopia, and how to avoid delays at Addis Ababa airport.',
   alternates: { canonical: '/bringing-film-equipment-to-ethiopia' },
-  openGraph: {
-    url: '/bringing-film-equipment-to-ethiopia',
-  }
+  ...shareMetadata('/bringing-film-equipment-to-ethiopia'),
 }
 
 export default function BringingEquipmentPage() {
@@ -27,7 +27,7 @@ export default function BringingEquipmentPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-56-2' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-56-2') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/bringing-film-equipment-to-ethiopia'].name) || records[0];
 
   return (
     <GuidePageLayout
@@ -83,7 +83,7 @@ export default function BringingEquipmentPage() {
               <p>Key points producers should understand:</p>
               <ul className="mt-4 space-y-2">
                 {[
-                  'Do not assume an ATA Carnet will automatically resolve temporary import for all equipment. Confirm whether a carnet is accepted for your specific shipment and what alternative documentation may be needed if it is not available or not suitable.',
+                  'Ethiopia is not part of the ATA Carnet system, so a carnet will not clear equipment into Ethiopia. Plan the Ethiopian temporary import documents separately; a carnet can still help with your home country and any transit countries.',
                   'Equipment arriving as accompanied baggage with crew is handled differently from air cargo, courier shipments, or freight.',
                   'Temporary import documentation should be consistent with the equipment list, invoices, and any supporting ownership or rental documents.',
                   'Customs requirements can change. Confirm the current approach early with a fixer or customs coordinator rather than relying on experiences from previous years.',
@@ -184,7 +184,7 @@ export default function BringingEquipmentPage() {
         { label: 'Production logistics', href: '/production-logistics-ethiopia' },
       ]}
       faqs={[
-        { q: 'Do I need an ATA Carnet to bring film equipment to Ethiopia?', a: 'Do not assume an ATA Carnet will automatically resolve customs entry for all film equipment entering Ethiopia. Confirm whether a carnet is accepted for your specific shipment and what alternative temporary import documentation may be needed. Share your equipment list and arrival method with a fixer or customs coordinator early.' },
+        { q: 'Do I need an ATA Carnet to bring film equipment to Ethiopia?', a: 'No. Ethiopia is not part of the ATA Carnet system, so a carnet will not clear equipment into Ethiopia. Plan the Ethiopian temporary import documentation instead; a carnet can still help with your home country and any transit countries. Share your equipment list and arrival method with a fixer or customs coordinator early.' },
         { q: 'Can I bring a drone into Ethiopia for filming?', a: 'Yes, but drone equipment should be planned separately from general camera gear. Drone import involves additional documentation and connects to the aerial permit process. Prepare a dedicated drone equipment list with model, serial number, battery details, and pilot credentials before travel.' },
         { q: 'How much time should I allow for customs clearance?', a: 'This depends on the volume of equipment, how it arrives, and the completeness of your documentation. Productions with large or complex equipment shipments should build at least one full day of buffer between arrival and the first filming day. Coordinating clearance in advance with a fixer significantly reduces delay risk.' },
         { q: 'Can I rent film equipment locally in Addis Ababa?', a: 'Basic camera support and some lighting equipment is available locally in Addis Ababa. Specialist cinema cameras, advanced audio equipment, high-end drone systems, and expedition-specific gear should not be assumed to be available at short notice. Confirm local availability early if you plan to rely on in-country rental.' },

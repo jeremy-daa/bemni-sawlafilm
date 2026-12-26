@@ -41,6 +41,7 @@
         "sha256": "f27adabff8bade8d761c6baecb4eeb88252a3aec54db33c83ad6d5ec739fed9f"
       },
       "labelName": "sawla-films-frontier-basecamp-logistics-mobile-tented-camp-remote-ethiopiajpg",
+      "pageSlug": "remote-base-camp-film-crew",
       "altDescription": "A professional film crew fully equipped frontier mobile tented camp deployed on a remote Ethiopian grassy plain, demonstrating the elite basecamp infrastructure and crew welfare provided by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -86,6 +87,7 @@
         "sha256": "122f6e03c4a1a8c9e44a780f18348b4af557c7e24822dd707103a4c2f01c4bd6"
       },
       "labelName": "erta-ale",
+      "pageSlug": "erta-ale-volcano-crater",
       "altDescription": "A dramatic volcanic crater with lava and a cloudy sky in the background.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -129,6 +131,7 @@
         "sha256": "3523198aa9ffb947eb7407f8e40c246f0fb7abcc2cc2da71d3a4e2ced1e8a5d7"
       },
       "labelName": "documentary-film-production-equipment-4x4-vehicle-mobile-tented-camp-ethiopiajpg",
+      "pageSlug": "film-equipment-4x4-field-camp",
       "altDescription": "Professional film production equipment staged on rugged terrain beside a 4x4 vehicle and a remote mobile tented camp during a documentary shoot in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -172,6 +175,7 @@
         "sha256": "2417e2a9bd4091fd25527aec3a436e3a02e89c9f6ebd04362e465df850b6aa4b"
       },
       "labelName": "werner-herzog-film-crew-archaeological-site-afar-desert-ethiopiajpg",
+      "pageSlug": "herzog-film-crew-afar-dig-site",
       "altDescription": "Famed director Werner Herzog leading a documentary film crew on location at an active, arid archaeological excavation site in the desert landscape of northeastern Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -305,6 +309,7 @@
         "sha256": "98e10093299d9fc0aaff0a154d7e2bb2075a21be3fed4b43ec6b338ae4651a88"
       },
       "labelName": "surma-suri-woman-portrait-cultural-photography-expedition-kibish-omo-valley-ethiopiajpg",
+      "pageSlug": "suri-woman-portrait-kibish",
       "altDescription": "A professional photographer capturing a cultural portrait of an indigenous Surma (Suri) woman sitting beneath a shaded tent during a photography expedition in Kibish, Ethiopia",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -348,6 +353,7 @@
         "sha256": "d69075b320a59dd2680821c462b76423d7e50fe918555483399e9f46a646b8fc"
       },
       "labelName": "behind-the-scenes-film-crew-lighting-setup-cultural-photography-kibish-omo-valley-ethiopiajpg",
+      "pageSlug": "crew-lighting-setup-kibish",
       "altDescription": "Behind the scenes of a photography expedition in Kibish, Ethiopia, showing a photographer capturing a portrait of a local man in traditional attire inside a tent while a professional film crew tests lighting equipment in the background.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -393,6 +399,7 @@
         "sha256": "ff63195ad7863cdd7611957b4ad1ada3e296143f22def36953c862c8e8faa05d"
       },
       "labelName": "endemic-ethiopian-wolf-tall-grass-bale-mountains-national-park-wildlife-filming-ethiopiajpg",
+      "pageSlug": "ethiopian-wolf-bale-mountains",
       "altDescription": "A rare, solitary Ethiopian wolf standing amidst tall grass and native shrubs in the wild landscape of Bale Mountains National Park during a specialized wildlife safari in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -436,7 +443,8 @@
         "sha256": "7cfd0a143a4875eabfae246f396a2fe47bb64aec4010ff31615defd0723fc574"
       },
       "labelName": "dr-berhane-asfaw-paleoanthropologist-documentary-interview-hominid-fossils-addis-ababa-ethiopiajpg",
-      "altDescription": "Renowned Ethiopian paleoanthropologist Dr. Berhane Asfaw explaining hominid fossil discoveries on camera during a science documentary film shoot in Addis Ababa, Ethiopia.\"",
+      "pageSlug": "berhane-asfaw-interview-addis-ababa",
+      "altDescription": "Renowned Ethiopian paleoanthropologist Dr. Berhane Asfaw explaining hominid fossil discoveries on camera during a science documentary film shoot in Addis Ababa, Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
       "createdAt": "2026-05-30T15:58:42.838Z",
@@ -481,6 +489,7 @@
         "sha256": "d5a5df5978e2995269251f06876483943c6a9bf33c9f3949e5498c6af5162e1a"
       },
       "labelName": "aerial-cinematography-african-buffalo-migration-documentary-gambella-national-park-ethiopiajpg",
+      "pageSlug": "aerial-buffalo-migration-gambella",
       "altDescription": "Aerial cinematography capturing a massive African buffalo herd kicking up dust as they run through the savanna during the great wildlife migration in Gambella National Park, Ethiopia, filmed for a natural history documentary.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -526,6 +535,7 @@
         "sha256": "4be4a9c89380d437f1a04e916351db4bf903ba3c812e9349ce0823db9d40be48"
       },
       "labelName": "ethiopia-countryside-photo",
+      "pageSlug": "highland-countryside-valley",
       "altDescription": "A picturesque view of the Ethiopian countryside with rolling hills and a valley in the distance.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -571,6 +581,7 @@
         "sha256": "3b16a5d6a2fa1839f7943bf1db4cace444d9320737071f8af2e216b695a175fc"
       },
       "labelName": "erta-ale-active-lava-lake-night-volcano-cinematography-afar-ethiopiajpg",
+      "pageSlug": "erta-ale-lava-lake-night",
       "altDescription": "A fiery nighttime volcanic eruption at Erta Ale's active lava lake, showing glowing magma flowing into the crater within Ethiopia's Afar Region—a highly sought-after location for extreme documentary cinematography.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -616,6 +627,7 @@
         "sha256": "8e1aa78b082ca9242a0e327d0e79e19919d1f5ca342e7e64d24b41a1c00d76bd"
       },
       "labelName": "endemic-ethiopian-wolf-helichrysum-everlasting-flowers-documentary-filming-bale-mountains-ethiopiajpg",
+      "pageSlug": "ethiopian-wolf-wildflowers-bale",
       "altDescription": "An endangered Ethiopian wolf resting calmly amidst native Helichrysum everlasting flowers and alpine bushes in Bale Mountains National Park, a highly sought-after subject for natural history documentary filming in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -661,6 +673,7 @@
         "sha256": "87b02000b80397cfc2d1d2085569905954e60a5c1eb372fa4fadf04b60870374"
       },
       "labelName": "erta-ale-volcano-bubbling-lava-flow-glowing-magma-night-afar-ethiopiajpg",
+      "pageSlug": "erta-ale-lava-flow-afar",
       "altDescription": "A dramatic nighttime close-up of the active Erta Ale volcano in Ethiopia's Afar Region, capturing bubbling, glowing red magma and dynamic lava flows illuminating the dark sky during a geological documentary shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -706,6 +719,7 @@
         "sha256": "b66754ee7eeedf0036ce7fda7a422de2090e2c08beb932e8f0a112812c0be375"
       },
       "labelName": "konso-weaver-traditional-handloom-cultural-documentary-production-sawla-films-ethiopiajpg",
+      "pageSlug": "konso-weaver-handloom",
       "altDescription": "A local Konso man in traditional attire works on a wooden handloom during a cultural documentary film shoot coordinated by Sawla Films in the UNESCO-recognized Konso region of Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -751,6 +765,7 @@
         "sha256": "6dfc3ac2b09023dd05a9b47377ac292fec3defb26e09ace1d7965b7377459895"
       },
       "labelName": "gheralta-mountains-tigray-ancient-rock-hewn-churches-religious-documentary-filming-ethiopiajpg",
+      "pageSlug": "gheralta-rock-churches-tigray",
       "altDescription": "A sweeping view of the majestic red sandstone mountains and deep valleys of the Tigray Region in Ethiopia, home to ancient rock-hewn churches that serve as premier locations for historical and religious documentary filming.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -796,6 +811,7 @@
         "sha256": "caa0593b077cb7b2f74f3bd4f8534c4c9b73851e6e84b4982affb5e12001d28c"
       },
       "labelName": "nyangatom-man-traditional-headrest-reality-tv-production-omo-valley-ethiopiajpg",
+      "pageSlug": "nyangatom-man-headrest-omo-valley",
       "altDescription": "A local man from the indigenous Nyangatom tribe carrying a traditional carved headrest and walking stick on location during a reality television film shoot in the remote Omo Valley of Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -841,6 +857,7 @@
         "sha256": "6b5d903c9b35cea2fd36af7368291bd3b642b74f566ef6709e59ab6fb2d28c04"
       },
       "labelName": "salt-canyon-layered-rock-formations-danakil-depression-geological-location-scouting-ethiopiajpg",
+      "pageSlug": "salt-canyon-danakil-depression",
       "altDescription": "A vast, rugged canyon featuring towering, salt-layered rock formations in Ethiopia's Danakil Depression, providing an otherworldly landscape ideal for extreme geological documentary cinematography.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -886,6 +903,7 @@
         "sha256": "9e1cb34e82bceea2ad900c13577d6d58d875e058b1e5d908a6a0fb7a4f004ae9"
       },
       "labelName": "sawla-films-location-scouting-recce-sunset-silhouette-northern-ethiopia-mountainsjpg",
+      "pageSlug": "scouting-sunset-northern-mountains",
       "altDescription": "A member of the Sawla Films crew conducts a location scouting recce, standing silhouetted on a rugged hilltop against a dramatic mountain sunset in the highlands of northern Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -931,6 +949,7 @@
         "sha256": "9d7f1c52c57ab1b8022839684502fe51869e06c235199edc4b6d1befc3d8b90b"
       },
       "labelName": "local-konso-casting-documentary-interview-sawla-films-ethiopiajpg",
+      "pageSlug": "konso-interview-casting",
       "altDescription": "A joyful Konso woman in a vibrant yellow headscarf smiles warmly as a professional documentary crew, supported by local Ethiopian fixers, prepares camera equipment for an on-location cultural interview.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -976,6 +995,7 @@
         "sha256": "f761d8bac90581f276010f5fd4e5d102435845f574085196d3ed265d69ae64cf"
       },
       "labelName": "three-endangered-ethiopian-wolves-wildlife-cinematography-bale-mountains-ethiopiajpg",
+      "pageSlug": "three-ethiopian-wolves-bale",
       "altDescription": "A pack of three endangered Ethiopian wolves standing together on a grassy alpine hillside against a sweeping mountain backdrop during a professional wildlife documentary film shoot in Bale Mountains National Park, Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1021,6 +1041,7 @@
         "sha256": "08e76bdf69cddd5f908d791132d34ce1614b06970c70175dab9a4405432c63e1"
       },
       "labelName": "sawla-films-crew-awash-river-bank-documentary-production-riverine-forest-ethiopiajpg",
+      "pageSlug": "film-crew-awash-river",
       "altDescription": "A professional film crew operating on the serene, lush green banks of the Awash River in Ethiopia, managing on-location documentary production within the vibrant riverine forest ecosystem.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1066,6 +1087,7 @@
         "sha256": "fbf3fe960810a3b091ef326b4fe22f7af03cfb1c075ee77032a91d0de0919ba7"
       },
       "labelName": "cinematic-vista-gheralta-rock-formations-establishing-shot-tigray-ethiopiajpg",
+      "pageSlug": "gheralta-rock-formations-tigray",
       "altDescription": "A majestic, expansive vista of towering red rock formations beneath a clear blue sky in the Tigray region of Ethiopia, showcasing a cinematic landscape ideal for documentary establishing shots.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1111,6 +1133,7 @@
         "sha256": "bbaeedf92100f6c618322b9f181ab30c938d6563ff1d07687e7772fc30dca45c"
       },
       "labelName": "tigray-woman-traditional-braids-cultural-documentary-portrait-mountain-highlands-ethiopiajpg",
+      "pageSlug": "tigray-woman-braids-portrait",
       "altDescription": "A warmly smiling Tigrayan woman with traditional braided hair stands outdoors, framed by the dramatic mountainous landscape of the Tigray region in northern Ethiopia, captured during an on-location cultural documentary shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1156,6 +1179,7 @@
         "sha256": "216cbfaea9fbd0145c7055c8a9b2164a9e3d14c2c8561519d1c29e7e4354fe5b"
       },
       "labelName": "kara-tribe-boy-traditional-chalk-face-paint-documentary-portrait-omo-valley-ethiopiajpg",
+      "pageSlug": "kara-boy-chalk-face-paint",
       "altDescription": "A young boy from the Kara tribe adorned with traditional chalk face paint smiles brightly at the camera, standing alongside a group of his peers with similar cultural markings during a documentary portrait session in the Omo Valley, Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1201,6 +1225,7 @@
         "sha256": "146b0911df3435b6f56dccd6f00ddecd46806e3168c30002c51931b410956c5a"
       },
       "labelName": "dassenech-woman-traditional-jewelry-ethical-documentary-portrait-omo-valley-ethiopiajpg",
+      "pageSlug": "dassenech-woman-jewelry-omo-valley",
       "altDescription": "A warmly smiling Dassenech woman adorned with traditional dreadlocks and vibrant beaded jewelry looking directly at the camera, capturing a moment of genuine connection during an ethical cultural documentary film shoot in Ethiopia's Omo Valley.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1246,6 +1271,7 @@
         "sha256": "cf3610ded6a7b628f102010dc000d97693973d963eee0e227f5344795ac00d79"
       },
       "labelName": "hippopotamus-pod-aquatic-birds-lake-hawassa-wildlife-safari-birdwatching-ethiopiajpg",
+      "pageSlug": "hippos-birds-lake-hawassa",
       "altDescription": "A pod of hippopotamus resting in the calm waters of Lake Hawassa, surrounded by native aquatic birds, captured during a specialized wildlife and birdwatching safari in the Ethiopian Rift Valley.\n\n",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1291,6 +1317,7 @@
         "sha256": "fcf3ccb74da96c083b65b1981ceaf057bd86671b4676734f13a4b1156d2edd35"
       },
       "labelName": "sawla-films-remote-mobile-camp-production-basecamp-crew-logistics-western-ethiopiajpg",
+      "pageSlug": "mobile-base-camp-western-ethiopia",
       "altDescription": "A remote mobile production basecamp set up by Sawla Films in the wild landscape of western Ethiopia, featuring film crew members collaborating and resting beneath a shaded dining tent during an on-location documentary shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1336,6 +1363,7 @@
         "sha256": "627d40d2e67ef630937d12b41426c961222f54880e66221bda40ded557be788e"
       },
       "labelName": "indigenous-family-portrait-traditional-body-paint-lip-plates-cultural-filming-omo-valley-ethiopiajpg",
+      "pageSlug": "family-body-paint-omo-valley",
       "altDescription": "An indigenous family from the Omo Valley communities, adorned in traditional body paint and distinct cultural lip plates, stands together in a natural field during a respectful, culturally immersive photography and documentary film shoot in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1381,6 +1409,7 @@
         "sha256": "4f32c56057a4193fb8fbbfe724bd7ff2df808dfd4e184703bc5fef61cc3b4bc8"
       },
       "labelName": "danakil-depression-salt-lake-sunset-reflection-cinematic-landscape-ethiopiajpg",
+      "pageSlug": "danakil-salt-lake-sunset",
       "altDescription": "A serene sunset over a vast salt lake in Ethiopia's Danakil Depression, featuring a rocky shoreline and a vibrant pink and purple sky perfectly reflected on the water's surface, creating an otherworldly cinematic landscape.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1426,6 +1455,7 @@
         "sha256": "a8297a90d10493030e32d65f0186b056f2f5981a17d1fa1797a945a35df03407"
       },
       "labelName": "arabica-coffee-cherries-harvest-kaffa-region-documentary-filming-ethiopiajpg",
+      "pageSlug": "coffee-harvest-kaffa",
       "altDescription": "A local farmer holding a basket of freshly harvested, ripe red Arabica coffee cherries while standing among lush plants during a coffee culture documentary film shoot in Ethiopia's renowned Kaffa region.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1471,6 +1501,7 @@
         "sha256": "6f864ef9bfb5706a16e104525859433ba40a94cfebf5d5221b517b548af03268"
       },
       "labelName": "sawla-films-drone-cinematography-aerial-landscape-rolling-green-hills-ethiopiajpg",
+      "pageSlug": "drone-aerial-green-hills",
       "altDescription": "Sweeping aerial drone cinematography of a lush rural Ethiopian landscape, featuring rolling green fields and hills under a clear blue sky, captured during a professional documentary shoot facilitated by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1516,6 +1547,7 @@
         "sha256": "b91b64ab312ac7265a3199f6ce30a3712e601a0f7cc83f1ffe75d54ccb9b11aa"
       },
       "labelName": "reality-tv-production-crew-aquatic-filming-omo-river-ethiopiajpg",
+      "pageSlug": "reality-tv-crew-omo-river",
       "altDescription": "A professional television crew actively filming a reality TV show on the waters of the Omo River in Ethiopia, demonstrating complex aquatic production logistics and remote location management.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1561,6 +1593,7 @@
         "sha256": "c57b45e9f30cb0c2bfc8792f65e6d3090e71c99a214c752583aa7c4a2447fa30"
       },
       "labelName": "genna-ethiopian-christmas-festival-crowd-documentary-filming-lalibelajpg",
+      "pageSlug": "genna-christmas-lalibela",
       "altDescription": "A massive crowd gathered for the Genna religious festival (Ethiopian Christmas) in Lalibela, featuring worshippers in traditional clothing alongside officials in modern uniforms with flags, managed during a professional documentary film shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1606,6 +1639,7 @@
         "sha256": "85c031aa275de2ab06e9206eb810a6545059b898d915df53010f43c1fdc5737f"
       },
       "labelName": "sawla-films-documentary-crew-kara-tribe-omo-river-banks-ethiopiajpg",
+      "pageSlug": "film-crew-kara-omo-river",
       "altDescription": "A professional documentary film crew, facilitated by Sawla Films, sets up equipment to film a group of indigenous Kara people along the scenic banks of the Omo River against a lush natural landscape in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1651,6 +1685,7 @@
         "sha256": "fc861398fcd0b7fbfc6206ea2073c79e52dd1c294fd07dc4a8aeae9fab6bd1ca"
       },
       "labelName": "timket-ethiopian-epiphany-religious-festival-crowd-documentary-filming-ethiopiajpg",
+      "pageSlug": "timket-epiphany-crowd",
       "altDescription": "A massive crowd gathered to celebrate the Timket religious festival (Ethiopian Epiphany), featuring worshippers in traditional white clothing alongside locals in modern attire, successfully navigated during a professional cultural documentary film shoot in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1696,6 +1731,7 @@
         "sha256": "d7b684d704c6214cfd86a0c5817f49e4f02e569d2b6de97576ce2e2c0eef22e3"
       },
       "labelName": "sawla-films-remote-location-cinematography-suri-tribe-documentary-shoot-ethiopiajpg",
+      "pageSlug": "suri-documentary-shoot",
       "altDescription": "A professional cinematographer actively operating a camera on a grassy plain, filming members of the indigenous Suri tribe during a highly remote, off-grid cultural documentary shoot facilitated by Sawla Films in southwestern Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1741,6 +1777,7 @@
         "sha256": "7d19b74594fe8e49ba675ff60e5f99b483c8503398bdeaa0aa38b24735305c44"
       },
       "labelName": "endemic-gelada-monkey-troop-natural-history-filming-simien-mountains-ethiopiajpg",
+      "pageSlug": "gelada-troop-simien-mountains",
       "altDescription": "A couple of endemic Gelada monkeys resting on a rugged rocky outcrop against a dramatic mountainous backdrop in the Ethiopian Highlands, captured during a professional, high-altitude natural history documentary shoot",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1786,6 +1823,7 @@
         "sha256": "4a728fa7469900e6df505ed9882acd09da70d175fb8232ed53e6c8928d5908ff"
       },
       "labelName": "gelada-primate-behavior-scientific-filming-afroalpine-ecosystem-ethiopiajpg",
+      "pageSlug": "geladas-cliff-edge-highlands",
       "altDescription": "A striking view of endemic Gelada monkeys resting on a dramatic rocky cliff edge with a sweeping mountain backdrop, encountered during a premium wildlife photography safari in the Ethiopian Highlands",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1831,6 +1869,7 @@
         "sha256": "2c999ef9149612525c4a97634cd4b02f050d634e6023aa03e2124c13fcdb5e08"
       },
       "labelName": "cinematic-red-rock-canyon-vista-tigray-mountains-location-scouting-ethiopiajpg",
+      "pageSlug": "red-rock-canyon-tigray",
       "altDescription": "A spectacular, sweeping scenic view of deep canyons and massive red rock formations beneath a clear blue sky in Ethiopia's Tigray region, providing an epic cinematic landscape for documentary establishing shots.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1876,6 +1915,7 @@
         "sha256": "9e5c43e0b348f900cc119654181bdf06bc3e5d4f481878814cbf591e430dcd81"
       },
       "labelName": "endemic-grass-rat-macro-cinematography-bale-mountains-natural-history-filming-ethiopiajpg",
+      "pageSlug": "grass-rat-macro-bale-mountains",
       "altDescription": "A high-resolution close-up shot of an endemic grass rat standing alert among vibrant green vegetation in Bale Mountains National Park, captured using macro cinematography during a blue-chip natural history documentary shoot in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -1967,6 +2007,7 @@
         "sha256": "0c5deb056c5f45621b8a2a50f94898a007512107cac1cfc0b024e259b8cd5db7"
       },
       "labelName": "sawla-tours-remote-mobile-camp-premium-crew-logistics-frontier-filming-ethiopiajpg",
+      "pageSlug": "tented-camp-documentary-crew",
       "altDescription": "A fully equipped remote mobile tented camp set up by Sawla Tours in the Ethiopian wilderness, providing high-end accommodation and uncompromised comfort for a professional documentary crew during a frontier film shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2012,6 +2053,7 @@
         "sha256": "6b2690f60403358cca9f7cb60c8500463f4f689f0047afe4906616cb870ebfa7"
       },
       "labelName": "sawla-films-urban-documentary-crew-street-filming-logistics-addis-ababa-ethiopiajpg",
+      "pageSlug": "film-crew-street-addis-ababa",
       "altDescription": "A professional documentary crew, equipped with broadcast cameras and audio gear, actively films on a city sidewalk in Addis Ababa, demonstrating seamless urban production logistics and crowd management facilitated by Sawla Films",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2057,7 +2099,8 @@
         "sha256": "9ce19cde9d8ff083576096525b5f13d5d1e43a9d04f6617ccb1eaf04170cd611"
       },
       "labelName": "sawla-films-urban-documentary-crew-street-filming-logistics-addis-ababa-ethiopiajpg",
-      "altDescription": "A professional documentary crew, equipped with broadcast cameras and audio gear, actively films on a city sidewalk in Addis Ababa, demonstrating seamless urban production logistics and crowd management facilitated by Sawla Films",
+      "pageSlug": "film-crew-sidewalk-addis-ababa",
+      "altDescription": "A Sawla Films crew with broadcast cameras and sound equipment set up on a busy street in Addis Ababa, getting ready to film.",
       "flaggedForDeletion": false,
       "isLabeled": true,
       "createdAt": "2026-05-30T15:58:42.847Z",
@@ -2103,6 +2146,7 @@
         "sha256": "8cd929f3d209fa87c11c6662f55d6c10bdec102c47b10c3a6f6fabb5aa6225ba"
       },
       "labelName": "sawla-films-aviation-logistics-private-charter-flight-crew-airstrip-afar-ethiopiajpg",
+      "pageSlug": "charter-flight-airstrip-afar",
       "altDescription": "A professional documentary film crew poses on a remote dirt airstrip in Ethiopia's Afar region next to a private charter flight, showcasing the elite aviation logistics and rapid frontier access facilitated by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2238,6 +2282,7 @@
         "sha256": "ee12d373db5ebda4c7d86c101da93507a51dc2f233d7e67f6d8cdf5bf7b5113f"
       },
       "labelName": "sawla-films-celebrity-reality-tv-production-local-crew-cultural-liaison-ethiopiajpg",
+      "pageSlug": "celebrity-reality-tv-shoot",
       "altDescription": "An international film crew shoots a celebrity reality television episode on location in Ethiopia, actively supported by Sawla Films' on-set fixers, translators, and cultural liaisons to ensure seamless production logistics.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2283,6 +2328,7 @@
         "sha256": "708d076dcf1f0d0e6c03dd770e057cbe6e23269fa0ac37b06f222ecf05e3c230"
       },
       "labelName": "dallol-hydrothermal-sulfur-springs-cinematic-landscape-danakil-depression-ethiopiajpg",
+      "pageSlug": "dallol-sulfur-springs-danakil",
       "altDescription": "A vibrant, otherworldly landscape at Dallol in Ethiopia's Danakil Depression, featuring extreme hydrothermal mineral deposits of bright yellow sulfur and red iron oxide beneath a clear blue sky, ideal for cinematic science and nature documentary filming.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2328,6 +2374,7 @@
         "sha256": "33ffebfa2a099fb42bb2c97c0f8a6e421ac7e72f76894ad3b93c0cfd773a8e9e"
       },
       "labelName": "sawla-films-hosanna-palm-sunday-axum-beeswax-candles-documentary-filming-ethiopiajpg",
+      "pageSlug": "hosanna-candles-axum",
       "altDescription": "A professional documentary film crew captures the visually stunning moment a congregation lights traditional beeswax candles during the Hosanna (Palm Sunday) religious celebration in the ancient city of Axum, Ethiopia, with exclusive access arranged by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2373,6 +2420,7 @@
         "sha256": "7c421e8c0ffb93f25cb1d62511197d40335da923e612e40ea557b638b2f8cd85"
       },
       "labelName": "sawla-films-timket-epiphany-clergy-documentary-filming-logistics-lalibela-ethiopiajpg",
+      "pageSlug": "timket-clergy-lalibela",
       "altDescription": "Ethiopian Orthodox priests wearing traditional religious garments and holding ceremonial staffs gathered in a dense crowd during the Timket (Epiphany) celebration in Lalibela, captured by a documentary crew receiving comprehensive filming assistance from Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2418,6 +2466,7 @@
         "sha256": "d40caa65597a8f3d0aa6e1aa342fa19e5c521040dffbdb366f1de230cfe0c5ea"
       },
       "labelName": "ethiopian-orthodox-clergy-timket-anthropological-documentary-lalibelajpg",
+      "pageSlug": "orthodox-clergy-timket-lalibela",
       "altDescription": "A close-up view of Ethiopian Orthodox clergy in ornate traditional vestments holding ceremonial staffs during the Timket festival in Lalibela, filmed with respectful, intimate access secured by local fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2778,6 +2827,7 @@
         "sha256": "f628faecadc67ba9741a5b621c0d6a2764a68965bd1f34c9527158f62e8098c8"
       },
       "labelName": "sawla-films-director-of-photography-landscape-cinematography-ethiopiajpg",
+      "pageSlug": "cinematographer-telephoto-scout",
       "altDescription": "A professional cinematographer using a heavy telephoto lens to capture sweeping landscape b-roll during an expert location scout facilitated by Sawla Films in Ethiopia",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2823,6 +2873,7 @@
         "sha256": "715f9e40a94dece439f526d4f10f96813364e16aafb629362679d82852106a89"
       },
       "labelName": "sawla-films-local-crew-network-on-camera-interview-translation-ethiopiajpg",
+      "pageSlug": "on-camera-interview-translator",
       "altDescription": "A man and a woman sitting at a table with professional broadcast microphones, engaging in a filmed on-camera discussion, representing Sawla Films' extensive nationwide network of expert cultural liaisons, translators, and local crew in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -2958,6 +3009,7 @@
         "sha256": "29efa9b8e23eec2d032f73600a98041cdcf900bba3256308af6f7f12e2992d52"
       },
       "labelName": "lake-tana-monastery-murals-historical-documentary-interior-filming-ethiopiajpg",
+      "pageSlug": "lake-tana-monastery-murals",
       "altDescription": "Beautifully preserved ancient ecclesiastical wall murals inside a historic Ethiopian Orthodox monastery on Lake Tana, prepared for a specialized, low-light interior historical documentary shoot facilitated by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3048,6 +3100,7 @@
         "sha256": "0fd57114ae1e8f64096305871e384492df66db5a1fdc387479a58afd0ad97e6c"
       },
       "labelName": "sawla-films-riparian-ecosystem-omo-national-park-nature-documentary-ethiopiajpg",
+      "pageSlug": "omo-national-park-river",
       "altDescription": "A rugged body of water scattered with rocks and surrounded by lush green riparian vegetation beneath a dramatic cloudy sky in Omo National Park, secured for a broadcast nature television show by Ethiopian film fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3093,6 +3146,7 @@
         "sha256": "d2fa618522a4cbbf03364e13cad54815cc2d448489496841e09e6c28380ccc59"
       },
       "labelName": "sawla-films-private-charter-4x4-equipment-transfer-frontier-logistics-ethiopiajpg",
+      "pageSlug": "charter-plane-equipment-transfer",
       "altDescription": "A private charter airplane parked on a remote frontier airstrip while 4x4 vehicles standby for immediate, secure filming equipment transfers and crew transport to a mobile camp, fully coordinated by Sawla Films in Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3138,6 +3192,7 @@
         "sha256": "b8581d20b1a2640d4c72e8e565b51f84d9e66681b88dfc5819a7c7bfdb879692"
       },
       "labelName": "sawla-tours-private-charter-fly-in-safari-4x4-transfer-ethiopiajpg",
+      "pageSlug": "fly-in-charter-4x4-transfer",
       "altDescription": "A private charter airplane parked on a remote dirt airstrip, immediately met by rugged 4x4 vehicles ready to transfer guests directly to a bespoke Sawla Tours mobile camp for an exclusive fly-in safari in the Ethiopian wilderness",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3228,6 +3283,7 @@
         "sha256": "680dfdeb1d33693f103ed32936806926881235116e9ec7bb76b63a6f44679667"
       },
       "labelName": "sawla-tours-mobile-tented-camp-afro-alpine-film-crew-logistics-ethiopian-highlandsjpg",
+      "pageSlug": "afro-alpine-tented-camp",
       "altDescription": "A fully equipped Sawla Tours mobile frontier tented camp set up amidst the rugged Afro-alpine ecosystem of the Ethiopian Highlands, providing premium logistical support and comfortable accommodation for a professional film crew.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3273,6 +3329,7 @@
         "sha256": "abe99521b3fa4449612642f65c68998e043e4c21708d5f29ecde0de7333cde73"
       },
       "labelName": "sawla-films-nyangatom-tribe-wooden-headrest-ethnographic-documentary-omo-valley-ethiopiajpg",
+      "pageSlug": "nyangatom-wooden-headrest-portrait",
       "altDescription": "A Nyangatom man with traditional dreadlocks and attire smiles warmly at the camera while holding a carved wooden headrest in his village, reflecting the authentic cultural trust and ethical access established by Sawla Films during an ethnographic shoot in the Omo Valley.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3318,6 +3375,7 @@
         "sha256": "f778336ab7a4fdc2e66c5e6867ebd79600dcbd0cd696de93ff2ac2487c7ad520"
       },
       "labelName": "sawla-films-culinary-documentary-spice-market-logistics-harar-ethiopiajpg",
+      "pageSlug": "spice-market-harar",
       "altDescription": "A vibrant spice corner overflowing with local ingredients in the historic Harar market, safely navigated and secured by Sawla Films for an independent filmmaker shooting an immersive culinary documentary in eastern Ethiopia.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3363,6 +3421,7 @@
         "sha256": "86f9a00ae15a6ec7108b438768f7196e9fdda0c72c8e3f62b7929578ee63ac08"
       },
       "labelName": "sawla-films-ancient-parchment-manuscript-st-zion-church-axum-historical-documentaryjpg",
+      "pageSlug": "parchment-manuscript-axum",
       "altDescription": "An Ethiopian Orthodox priest carefully displays a fragile, ancient parchment manuscript featuring traditional illuminated art inside the sacred St. Zion Church in Axum, captured during a historical documentary shoot with exclusive clerical access secured by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3408,6 +3467,7 @@
         "sha256": "848323a9d40d2f8193f7fb45c78487db96fd1f03874a2d00ffe1bfc7ae55bacf"
       },
       "labelName": "sawla-tours-vip-mobile-camp-shoreline-craft-services-frontier-filming-ethiopiajpg",
+      "pageSlug": "private-lakeside-camp",
       "altDescription": "A premium Sawla Tours mobile tented camp set up on a remote Ethiopian shoreline, featuring relaxed seating, tables, and a bottle of wine, showcasing elite crew welfare and VIP craft services for frontier film productions.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3498,6 +3558,7 @@
         "sha256": "f5b1c416be2abe8b988cc8c5bad07a66d9d3226090a7ac9404e3c3740fa5c15e"
       },
       "labelName": "sawla-films-timket-fasilides-bath-gondar-crowd-control-festival-filming-ethiopiajpg",
+      "pageSlug": "timket-fasilides-bath-gondar",
       "altDescription": "A massive, energetic crowd of pilgrims diving into the sacred water at Fasilides' Bath in Gondar during the vibrant Timket festival, filmed securely utilizing Sawla Films' expert crowd control and dynamic event logistics.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3543,6 +3604,7 @@
         "sha256": "888abbfd5117c14a53263f832e1f1de3a4575092745e6c1685f0a68568ce8272"
       },
       "labelName": "sawla-films-timket-festival-rock-hewn-churches-unesco-filming-logistics-lalibela-ethiopiajpg",
+      "pageSlug": "timket-rock-hewn-churches-lalibela",
       "altDescription": "A massive crowd of Ethiopian Orthodox pilgrims gathers around the ancient rock-hewn churches of Lalibela during the Timket festival, filmed securely using Sawla Films' elite UNESCO heritage permitting and expert crowd management",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3588,6 +3650,7 @@
         "sha256": "df3de0dd3d03861db3a4a8ac9ba79740fb970cad4f7dfe7ca03890fcb0524da7"
       },
       "labelName": "sawla-films-timket-tabot-jan-meda-addis-ababa-broadcast-event-logisticsjpg",
+      "pageSlug": "timket-tabot-jan-meda-addis-ababa",
       "altDescription": "Ethiopian Orthodox priests in ornate traditional vestments carry the sacred Tabots beneath a tented stage before a massive crowd at Jan Meda during the Timket festival in Addis Ababa, showcasing the elite metropolitan event logistics and broadcast support provided by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3633,6 +3696,7 @@
         "sha256": "d1332edfa7d87f440289a70c862a1e9dba70b354cca93269a0f07b6286e57cb5"
       },
       "labelName": "sawla-films-gelada-monkey-endemic-wildlife-documentary-golden-hour-simien-mountainsjpg",
+      "pageSlug": "geladas-golden-hour-simien",
       "altDescription": "A troop of endemic Gelada monkeys traversing a rugged high-altitude trail against a dramatic sunset backdrop in Simien Mountains National Park, tracked and secured for a broadcast natural history documentary by Sawla Films",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3678,6 +3742,7 @@
         "sha256": "dff6c854af6c7f8b37df6cc1dc3fc745c35a6058d6b29972f4e2d1d505f37790"
       },
       "labelName": "sawla-films-walia-ibex-endangered-wildlife-documentary-simien-mountains-ethiopiajpg",
+      "pageSlug": "walia-ibex-simien-mountains",
       "altDescription": "A majestic male Walia Ibex stands on a steep rocky escarpment beneath a clear blue sky in Simien Mountains National Park, expertly tracked and secured for a blue-chip natural history documentary by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3859,6 +3924,7 @@
         "sha256": "08f08c3305149c2afd9eb26463f0a367974e981dee321a44db344bbb81ae2a19"
       },
       "labelName": "sawla-films-vip-celebrity-talent-travel-documentary-rock-hewn-churches-lalibelajpg",
+      "pageSlug": "celebrity-travel-shoot-lalibela",
       "altDescription": "A group of high-profile celebrity talent poses securely on a private hilltop overlooking the ancient rock-hewn churches of Lalibela during the filming of a premium travel documentary, seamlessly coordinated by Ethiopian fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3904,6 +3970,7 @@
         "sha256": "81e63ba4e22470eb6e13eafae9aa4425cab8dc97d2a89349f4af56b6be4fec5d"
       },
       "labelName": "sawla-films-south-korean-broadcast-crew-st-mary-of-zion-axum-religious-documentary",
+      "pageSlug": "korean-crew-st-mary-of-zion-axum",
       "altDescription": "A professional South Korean film crew documents sacred Ethiopian Orthodox traditions at the highly restricted Church of St. Mary of Zion in Axum, seamlessly facilitated by the expert cross-cultural liaisons and elite clerical permitting of Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3949,6 +4016,7 @@
         "sha256": "7727ff43ceda5fb8d8a07e14c9e4caa6a07cd8370170debdaa3d2ee5fad86687"
       },
       "labelName": "sawla-films-mass-pilgrimage-documentary-filming-gishen-mariam-lalibela-ethiopiajpg",
+      "pageSlug": "gishen-mariam-pilgrimage",
       "altDescription": "A professional documentary crew safely capturing profound Ethiopian Orthodox devotion among thousands of pilgrims at the remote mountain monastery of Gishen Mariam and historic Lalibela, relying on the elite multi-region clerical permitting of Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -3994,6 +4062,7 @@
         "sha256": "eb38fae033cd2b083c137d10c24a597ad001df63436427ef05c9c2c55faaa5dc"
       },
       "labelName": "sawla-films-mursi-tribe-anthropological-documentary-fixing-mago-national-park-ethiopiajpg",
+      "pageSlug": "mursi-mago-national-park",
       "altDescription": "A Mursi tribesman in traditional attire, holding a spear and staff, stands on a hillside in Mago National Park during an anthropological documentary shoot, showcasing the respectful, community-consented access facilitated by Sawla Films",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4177,6 +4246,7 @@
         "sha256": "856cf4c6c64ac871d8766b429931aed63c1ac22b41b46c503e1c6b42a672239d"
       },
       "labelName": "sawla-films-waterborne-cinematography-riverine-logistics-golden-hour-omo-riverjpg",
+      "pageSlug": "boat-filming-sunset-omo-river",
       "altDescription": "A professional documentary crew safely operating camera equipment aboard a stable motorized boat on an Ethiopian river during a spectacular sunset, showcasing Sawla Films' secure riverine logistics and waterborne production support.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4312,6 +4382,7 @@
         "sha256": "c11e087d14c7852743007f875787aa23c18a5a0b4e3bff2451cfa65867749f9a"
       },
       "labelName": "sawla-films-endemic-meneliks-bushbuck-bale-mountains-natural-history-documentaryjpg",
+      "pageSlug": "meneliks-bushbuck-bale-mountains",
       "altDescription": "A rare, endemic Menelik's bushbuck standing in the lush forested ecosystems of Bale Mountains National Park, expertly tracked and secured for a blue-chip natural history documentary by the specialized wildlife guides at Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4357,6 +4428,7 @@
         "sha256": "81e4cecd65b0004ca47e48e7050e87cab9e8ab6285425ab5e6f09afcc2135f4e"
       },
       "labelName": "sawla-films-kara-tribe-ethnographic-portraiture-body-art-omo-valley-documentaryjpg",
+      "pageSlug": "kara-body-art-omo-valley",
       "altDescription": "An intimate, direct-to-camera ethnographic portrait of a Kara tribesman adorned in authentic white chalk face paint, a feather headdress, and beadwork, secured through ethical cultural casting and liaising by Ethiopian fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4402,6 +4474,7 @@
         "sha256": "eb95cd1e5ee513fa9275fcd5f556d44bb4eb11fd0cc1e568091a14d0033364f0"
       },
       "labelName": "sawla-films-location-scouting-recce-rugged-river-terrain-ethiopiajpg",
+      "pageSlug": "river-gorge-location-recce",
       "altDescription": "The Sawla Films production team conducting a comprehensive location recce on foot, navigating a remote river valley in a rugged Ethiopian mountain landscape under clear skies to assess logistical access for an upcoming broadcast shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4585,6 +4658,7 @@
         "sha256": "d40d0fe002b96e9c5c6c6c051461d0748de61592a32e8c54dec47114013bb390"
       },
       "labelName": "sawla-films-nhk-broadcast-extreme-vertical-logistics-abuna-yemata-guh-tigrayjpg",
+      "pageSlug": "nhk-crew-climb-abuna-yemata-guh",
       "altDescription": "An NHK Japanese broadcast crew safely films an Ethiopian Orthodox priest at the cliffside rock-hewn church of Abuna Yemata Guh in Tigray, relying on the extreme vertical rigging and elite safety logistics coordinated by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4631,6 +4705,7 @@
         "sha256": "cbaa355bc80c254cc43f488e2bff7d13d850b657ad96d81f57a5a745af0b1993"
       },
       "labelName": "sawla-films-intimate-clerical-access-nhk-crew-filming-high-priest-abuna-yemata-guhjpg",
+      "pageSlug": "nhk-crew-priest-abuna-yemata-guh",
       "altDescription": "An NHK broadcast camera operator sits respectfully on the floor to intimately film the high priest inside the confined rock-hewn sanctuary of Abuna Yemata Guh, highlighting the exclusive clerical trust and close-quarters logistical support secured by Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4677,6 +4752,7 @@
         "sha256": "72e81d70b7fb90b6e3507365324772f66cf719ae891f7e5c8f06feb5cacc94ef"
       },
       "labelName": "sawla-films-singaporean-broadcast-crew-timket-festival-crowd-logistics-axumjpg",
+      "pageSlug": "singapore-crew-timket-axum",
       "altDescription": "A professional Singaporean film crew safely captures the massive crowds and vibrant religious pageantry of the Timket festival in Axum, supported by the expert cross-cultural liaising and elite festival crowd control of local fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4769,6 +4845,7 @@
         "sha256": "38874f743bcd4c5459d011c063b35b9df318795a9d7936008246a4dcf8af30e1"
       },
       "labelName": "sawla-films-bts-nhk-broadcast-crew-gear-rigging-abuna-yemata-guh-tigrayjpg",
+      "pageSlug": "nhk-gear-rigging-abuna-yemata-guh",
       "altDescription": "Behind the scenes: An NHK Japanese broadcast crew and Sawla Films fixers meticulously setting up cinema cameras, audio gear, and safety rigging on the perilous cliff edge of Abuna Yemata Guh prior to a high-altitude documentary shoot.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4815,6 +4892,7 @@
         "sha256": "18e959daf4b9d0e0c4a3f5443773ff4c6a5bd60bf9643e43c3c29f8fcc67e7d9"
       },
       "labelName": "sawla-films-south-korean-crew-landscape-cinematography-tripod-ethiopian-highlandsjpg",
+      "pageSlug": "korean-crew-highlands-tripod",
       "altDescription": "A professional South Korean camera operator uses a heavy-duty tripod to capture a sweeping, locked-off establishing shot of a dramatic Ethiopian mountain backdrop, facilitated by the high-altitude remote location support of Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,
@@ -4907,6 +4985,7 @@
         "sha256": "e68cb15e685598c553fa78454c030118cf91a16394fccec0163ef2fcd7693ad8"
       },
       "labelName": "sawla-films-mursi-tribe-ethnographic-interview-tripod-setup-omo-valley-ethiopiajpg",
+      "pageSlug": "mursi-interview-omo-valley",
       "altDescription": "A professional cinema camera on a tripod films a formal ethnographic interview with a Mursi tribe member in authentic traditional adornment, secured through the ethical casting and remote Omo Valley logistics of local fixers Sawla Films.",
       "flaggedForDeletion": false,
       "isLabeled": true,

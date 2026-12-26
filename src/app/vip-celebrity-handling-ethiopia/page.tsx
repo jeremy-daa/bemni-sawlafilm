@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'VIP & Celebrity Handling in Ethiopia | Discreet Production Support',
+  title: 'VIP & Celebrity Handling in Ethiopia | Sawla Films',
   description: 'Discreet movements, privacy-first logistics, controlled arrivals, and high-touch on-ground support for VIP talent and sensitive productions filming in Ethiopia.',
   alternates: { canonical: '/vip-celebrity-handling-ethiopia' },
-  openGraph: {
-    url: '/vip-celebrity-handling-ethiopia',
-  }
+  ...shareMetadata('/vip-celebrity-handling-ethiopia'),
 }
 
 export default function VIPPage() {

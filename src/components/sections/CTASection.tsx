@@ -70,7 +70,7 @@ export function CTASection() {
           {/* Primary CTA */}
           <Link
             href="/request-a-quote"
-            className="reveal reveal-delay-300 block w-full bg-ember text-white text-[13px] font-medium tracking-[0.06em] uppercase px-9 py-4 rounded-[2px] hover:bg-ember-glow transition-all duration-250 ease-out-expo hover:-translate-y-[2px] mb-5"
+            className="reveal reveal-delay-300 block w-full bg-ember text-ink text-[13px] font-medium tracking-[0.06em] uppercase px-9 py-4 rounded-[2px] hover:bg-ember-glow transition-all duration-250 ease-out-expo hover:-translate-y-[2px] mb-5"
           >
             Request a Fixer / Get a Quote
           </Link>

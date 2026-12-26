@@ -67,9 +67,9 @@ function FooterCol({ title, links, accentColor = 'text-white/28' }: {
 }) {
   return (
     <nav aria-label={`${title} footer navigation`}>
-      <h3 className={`text-[9px] font-medium ${accentColor} tracking-[0.12em] uppercase mb-3.5 pb-2 border-b border-white/[0.06]`}>
+      <h2 className={`text-[9px] font-medium ${accentColor} tracking-[0.12em] uppercase mb-3.5 pb-2 border-b border-white/[0.06]`}>
         {title}
-      </h3>
+      </h2>
       <ul className="flex flex-col gap-[7px]" role="list">
         {links.map((link) => (
           <li key={link.href}>
@@ -123,16 +123,16 @@ export function Footer() {
                 </a>
               </div>
               <div>
-                <p className="text-[9px] font-medium text-white/35 tracking-[0.1em] uppercase mb-0.5">WhatsApp & Mobile (Alternate)</p>
+                <p className="text-[9px] font-medium text-white/60 tracking-[0.1em] uppercase mb-0.5">WhatsApp & Mobile (Alternate)</p>
                 <a href={`https://wa.me/${SITE.whatsapp2Raw}`} target="_blank" rel="noopener noreferrer" className="text-[12px] font-light text-white/65 hover:text-white transition-colors">
                   {SITE.whatsapp2}
                 </a>
               </div>
             </div>
 
-            <p className="text-[10px] text-white/35 font-light">
+            <p className="text-[10px] text-white/60 font-light">
               Integrated logistics through{' '}
-              <a href={SITE.sisterSite} target="_blank" rel="noopener noreferrer" className="text-gold/75 hover:text-gold transition-colors">
+              <a href={SITE.sisterSite} target="_blank" rel="noopener noreferrer" className="text-gold/75 underline underline-offset-2 hover:text-gold transition-colors">
                 Sawla Tours
               </a>
             </p>
@@ -140,7 +140,7 @@ export function Footer() {
 
           {/* Row 1 — 3 link columns */}
           <FooterCol title="Services"      links={FOOTER_SERVICES} accentColor="text-ember" />
-          <FooterCol title="Filming Guide" links={FOOTER_GUIDES}   accentColor="text-teal-mid" />
+          <FooterCol title="Filming Guide" links={FOOTER_GUIDES}   accentColor="text-teal-light" />
           <FooterCol title="Company"       links={FOOTER_COMPANY}  accentColor="text-white/55" />
 
           {/* Row 2 — socials strip pinned to columns 2-4 (not the brand column) */}
@@ -155,14 +155,13 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${s.label} — ${s.handle}`}
                   className="group flex items-center gap-2.5 border border-white/[0.07] rounded-[3px] px-3.5 py-2 hover:border-ember/40 hover:bg-ember/[0.05] transition-all duration-200"
                 >
                   <span className="text-white/35 group-hover:text-ember transition-colors duration-200">
                     {s.icon}
                   </span>
                   <span className="flex flex-col leading-none">
-                    <span className="text-[9px] font-medium text-white/28 tracking-[0.1em] uppercase group-hover:text-white/50 transition-colors">
+                    <span className="text-[9px] font-medium text-white/60 tracking-[0.1em] uppercase group-hover:text-white/50 transition-colors">
                       {s.label}
                     </span>
                     <span className="text-[11px] font-light text-white/55 group-hover:text-white transition-colors mt-0.5">
@@ -178,11 +177,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/[0.04] pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 flex-wrap">
-          <p className="text-[10px] text-white/35 font-light">
+          <p className="text-[10px] text-white/60 font-light">
             © {new Date().getFullYear()} Sawla Films · ethiopiafilmfixer.com · All rights reserved.
           </p>
           <div className="flex flex-wrap gap-2">
-            {['NDA-safe', 'Producer-first', 'Ethiopia-based'].map((badge) => (
+            {['NDAs on request', 'Producer-first', 'Ethiopia-based'].map((badge) => (
               <span key={badge} className="text-[9px] font-normal text-white/45 border border-white/[0.07] px-2 py-0.5 rounded-[1px] tracking-[0.06em] uppercase">
                 {badge}
               </span>

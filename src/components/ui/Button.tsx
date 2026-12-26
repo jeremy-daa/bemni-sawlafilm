@@ -16,13 +16,13 @@ interface ButtonProps {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-ember text-white border border-ember hover:bg-ember-glow hover:border-ember-glow',
+    'bg-ember text-ink border border-ember hover:bg-ember-glow hover:border-ember-glow',
   ghost:
     'bg-transparent text-white/80 border border-white/22 hover:border-white/50 hover:text-white',
   outline:
     'bg-transparent text-steel border border-black/15 hover:border-ember hover:text-ember',
   gold:
-    'bg-ember text-white border border-ember hover:bg-ember-glow hover:border-ember-glow w-full justify-center',
+    'bg-ember text-ink border border-ember hover:bg-ember-glow hover:border-ember-glow w-full justify-center',
   'teal-outline':
     'bg-transparent text-teal border border-teal/20 hover:border-teal hover:bg-teal/5',
 }

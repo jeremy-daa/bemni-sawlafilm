@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Customs Clearance for Film Equipment in Ethiopia | Sawla Films',
-  description: 'Documentation and coordination that keeps your gear moving. Temporary import planning, equipment manifests, ATA Carnet review, and airport clearance support at Bole International.',
+  title: 'Film Equipment Customs Clearance in Ethiopia | Sawla Films',
+  description: 'Documentation and coordination that keeps your gear moving. Temporary import planning, equipment manifests, and airport clearance support at Bole International.',
   alternates: { canonical: '/customs-clearance-film-equipment-ethiopia' },
-  openGraph: {
-    url: '/customs-clearance-film-equipment-ethiopia',
-  }
+  ...shareMetadata('/customs-clearance-film-equipment-ethiopia'),
 }
 
 export default function CustomsPage() {
@@ -52,7 +51,7 @@ export default function CustomsPage() {
         'Temporary import planning for professional film, documentary, broadcast, and commercial equipment.',
         'Documentation review for gear lists, serial numbers, declared values, ownership, invoices, batteries, and arrival details.',
         'Airport clearance coordination at Addis Ababa Bole International Airport and onward release to production transport.',
-        'Carnet review where relevant, with alternative temporary import planning when a carnet is unavailable or unsuitable.',
+        'Temporary import planning for Ethiopia, which is not part of the ATA Carnet system, plus a check of any home-country carnet or export paperwork you need for the return journey.',
         'Local rental and contingency advice when shipping or flying equipment is not practical.',
       ]}
       sections={[
@@ -73,7 +72,7 @@ export default function CustomsPage() {
               {[
                 { step: '1. Review your equipment list', detail: 'We check gear descriptions, model names, quantities, serial numbers, declared values, batteries, drone items, accessories, ownership notes, and items that may need additional explanation.' },
                 { step: '2. Confirm arrival and import route', detail: 'We review whether equipment will arrive as accompanied baggage, by air cargo, by courier, by freight, or through mixed methods. The clearance approach is matched to how equipment actually enters Ethiopia.' },
-                { step: '3. Plan the temporary import approach', detail: 'We advise on the practical route for temporary import documentation, including carnet review where relevant and alternative documentation planning when needed.' },
+                { step: '3. Plan the temporary import approach', detail: 'We advise on the practical route for temporary import documentation, and check any home-country export paperwork your crew needs for the return journey.' },
                 { step: '4. Coordinate clearance support', detail: 'We prepare the clearance workflow, communicate the necessary information to the relevant parties, and support coordination at Bole International Airport or the agreed arrival point.' },
                 { step: '5. Link release to production logistics', detail: 'Once gear is released, we coordinate pickup, loading, transport, storage, and onward movement so equipment reaches the production team on schedule.' },
                 { step: '6. Plan for exit and re-export', detail: 'Temporary import is not finished at arrival. We help productions keep documents organised for departure, re-export, and final customs closure where applicable.' },
@@ -151,6 +150,7 @@ export default function CustomsPage() {
         'Any existing carnet, export document, invoice, packing list, rental agreement, or insurance certificate.',
         'Locations and route so gear release can be aligned with production transport and internal movement.',
       ]}
+      reading={[{ label: 'Film Gear Customs Clearance in Ethiopia: What Producers Should Prepare', href: '/blog/film-gear-customs-clearance-ethiopia' }]}
       related={[
         { label: 'Filming Permits & Compliance', href: '/filming-permits-ethiopia' },
         { label: 'Drone Permits & Aerial Coordination', href: '/drone-permits-ethiopia' },
@@ -158,9 +158,9 @@ export default function CustomsPage() {
         { label: 'On-Ground Fixing', href: '/on-ground-fixer-ethiopia' },
       ]}
       faqs={[
-        { q: 'Do we need an ATA Carnet for Ethiopia?', a: 'Do not assume an ATA Carnet will automatically solve customs entry for Ethiopia. We recommend reviewing the current position for your specific shipment and preparing an alternative temporary import plan where needed. Share your equipment list and arrival method early so we can advise a practical route.' },
+        { q: 'Do we need an ATA Carnet for Ethiopia?', a: 'No. Ethiopia is not part of the ATA Carnet system, so a carnet will not clear equipment into Ethiopia. It can still help with your home country and any transit countries. We prepare the Ethiopian temporary import route instead. Share your equipment list and arrival method early so we can advise a practical route.' },
         { q: 'What usually causes customs clearance delays at the airport?', a: 'Common causes include incomplete equipment lists, missing serial numbers, unclear declared values, mismatch between paperwork and physical gear, late shipping details, drone-related documentation gaps, and assumptions about temporary import rules. Preparation is the best way to reduce avoidable delay.' },
-        { q: 'Can you support temporary import when a carnet is unavailable or unsuitable?', a: 'Yes. We can help plan alternative temporary import documentation and coordinate clearance support based on your equipment, arrival method, and production schedule. Requirements should be checked early because the correct route depends on the gear and the way it enters Ethiopia.' },
+        { q: 'How do you handle temporary import without a carnet?', a: 'We plan the temporary import documentation and coordinate clearance support based on your equipment, arrival method, and production schedule. Requirements should be checked early because the correct route depends on the gear and the way it enters Ethiopia.' },
         { q: 'How far in advance should we plan customs support?', a: 'As early as possible — ideally at the same time as filming permits and logistics. Equipment lists, serial numbers, and arrival methods should be reviewed before travel is booked, not on arrival day.' },
       ]}
       ctaHeading="Start with an equipment list review"

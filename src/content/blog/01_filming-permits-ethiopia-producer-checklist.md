@@ -46,7 +46,7 @@ Productions should also account for the fact that timelines are not only about p
 
 ## Federal permission is only part of the pathway
 
-A national-level approval or accreditation does not automatically solve every location issue. Regional offices, city administrations, churches, museums, parks, private owners, community leaders or local security contacts may still need to be coordinated. A permit gives structure; local relationships make the filming day work.
+The national layer is the Ethiopian Media Authority permit together with the crew's journalist visas; our [journalist visa and media permit guide](/blog/ethiopia-journalist-visa-media-accreditation) covers that step by step. A national-level approval or accreditation does not automatically solve every location issue. Regional offices, city administrations, churches, museums, parks, private owners, community leaders or local security contacts may still need to be coordinated. A permit gives structure; local relationships make the filming day work.
 
 This layered reality is one of the most common gaps in international production planning for Ethiopia. Producers often secure federal documentation and then discover, on arrival, that the specific church, park, neighbourhood or community requires its own coordination. See our guide to [filming in Lalibela](/blog/filming-lalibela-sacred-spaces-low-light) for a detailed example of how heritage site access works beyond the permit layer. For drone use at specific locations, the approval process is entirely separate — producers should treat it as a parallel track from the start. Our [drone filming guide](/blog/drone-filming-ethiopia-confirm-before-arrival) covers what needs to be confirmed before any aerial equipment enters a travel case.
 
@@ -101,6 +101,7 @@ Recommended button link: `/contact`
 - `/filming-permits-in-ethiopia`
 - `/ethiopia-filming-guide`
 - `/faq`
+- `/blog/ethiopia-journalist-visa-media-accreditation` — Ethiopia Journalist Visa and Media Permit
 - `/blog/film-gear-customs-clearance-ethiopia` — Film Gear Customs Clearance in Ethiopia
 - `/blog/drone-filming-ethiopia-confirm-before-arrival` — Drone Filming in Ethiopia
 - `/blog/filming-lalibela-sacred-spaces-low-light` — Filming Lalibela

@@ -83,7 +83,7 @@ export function TeamSection() {
         <div className="mt-8 flex items-center gap-4">
           <Link
             href="/team"
-            className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
+            className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
           >
             Meet the full team
           </Link>

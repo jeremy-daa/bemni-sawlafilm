@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { SITE } from './constants'
+import { SHARE_IMAGES, sharePath } from './shareImages'
 
 // ─── Homepage Metadata ────────────────────────────────────────────────────────
 export const homeMetadata: Metadata = {
-  title: 'Ethiopia Film Fixer | Permits, Logistics & Production Support',
+  title: 'Ethiopia Film Fixer & Production Services | Sawla Films',
   description:
-    'Ethiopia film fixer for international productions. Sawla Films supports permits, customs, location scouting, drone planning, logistics, local crew, and shoot-day fixing across all Ethiopian regions.',
+    'Ethiopia film fixer for international crews since 2009: filming permits, drones, customs, logistics, local crew and production services across Ethiopia.',
   metadataBase: new URL(SITE.url),
   alternates: {
     canonical: '/',
@@ -24,16 +25,16 @@ export const homeMetadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Ethiopia Film Fixer | Sawla Films',
-    title: 'Ethiopia Film Fixer | Permits, Logistics & Production Support',
+    title: 'Ethiopia Film Fixer & Production Services | Sawla Films',
     description:
       'Permits, access, logistics, customs, local crew, drone planning, and on-ground fixing for productions filming across Ethiopia.',
     url: SITE.url,
     locale: 'en_US',
     images: [
       {
-        url: `${SITE.url}/assets/images/og-default-1200x630.jpg`,
-        width: 1200,
-        height: 630,
+        url: `${SITE.url}/assets/images/hero-poster.jpg`,
+        width: 1280,
+        height: 720,
         alt: 'Sawla Films Ethiopia film fixer providing permits, logistics, and production support',
       },
     ],
@@ -43,7 +44,7 @@ export const homeMetadata: Metadata = {
     title: 'Ethiopia Film Fixer | Sawla Films',
     description:
       'Ethiopia film fixer for international productions. Permits, logistics, customs, scouting, drone planning, local crew, and shoot-day fixing.',
-    images: [`${SITE.url}/assets/images/og-default-1200x630.jpg`],
+    images: [`${SITE.url}/assets/images/hero-poster.jpg`],
   },
   manifest: '/site.webmanifest',
   icons: {
@@ -76,7 +77,7 @@ export const homeSchema = {
         '@type': 'ImageObject',
         url: `${SITE.url}/brand/sawla-films-logo.jpg`,
       },
-      image: `${SITE.url}/assets/images/og-default-1200x630.jpg`,
+      image: `${SITE.url}/assets/images/hero-poster.jpg`,
       description:
         'Sawla Films is an Ethiopia-based film fixer and production partner for international documentaries, factual series, commercials, and independent films.',
       foundingLocation: { '@type': 'Place', name: 'Addis Ababa, Ethiopia' },
@@ -139,7 +140,7 @@ export const homeSchema = {
       about: { '@id': `${SITE.url}/#organization` },
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: `${SITE.url}/assets/images/og-default-1200x630.jpg`,
+        url: `${SITE.url}/assets/images/hero-poster.jpg`,
       },
       inLanguage: 'en',
       breadcrumb: {
@@ -154,9 +155,9 @@ export const homeSchema = {
       '@id': `${SITE.url}/#professionalservice`,
       name: 'Sawla Films (Ethiopia Film Fixer)',
       url: SITE.url,
-      image: `${SITE.url}/assets/images/og-default-1200x630.jpg`,
+      image: `${SITE.url}/assets/images/hero-poster.jpg`,
       description:
-        'Film fixer services in Ethiopia for international productions: permits, customs, location scouting, production logistics, drone planning, local crew support, and on-ground fixing across all 12 Ethiopian regional states.',
+        'Film fixer services in Ethiopia for international productions: permits, customs, location scouting, production logistics, drone planning, local crew support, and on-ground fixing across Ethiopia.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Addis Ababa',
@@ -217,10 +218,29 @@ export const homeSchema = {
           name: 'Where in Ethiopia does Sawla Films operate?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sawla Films supports productions across all 12 regional states of Ethiopia, including Afar, the Omo Valley, Tigray, Somali Regional State, and Gambela, as well as urban productions in Addis Ababa.',
+            text: 'Sawla Films supports productions across Ethiopia, subject to current access and security conditions, including Afar, the Omo Valley, Tigray, Somali Regional State, and Gambela, as well as urban productions in Addis Ababa.',
           },
         },
       ],
     },
   ],
+}
+
+// ─── Per-page link-preview image ──────────────────────────────────────────────
+// Gives each page its own photo when the link is shared (LinkedIn, WhatsApp, Facebook, X).
+// Photos are chosen in src/lib/shareImages.ts.
+export function shareMetadata(path: string): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const img = SHARE_IMAGES[path]
+  if (!img) return { openGraph: { url: path } }
+  const url = sharePath(img.name)
+  return {
+    openGraph: {
+      url: path,
+      images: [{ url, width: 1200, height: 630, alt: img.alt, type: 'image/jpeg' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: [{ url, alt: img.alt }],
+    },
+  }
 }

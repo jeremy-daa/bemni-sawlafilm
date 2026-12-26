@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { SITE } from '@/lib/constants'
-import { getAllSlugs } from '@/lib/blog'
+import { getAllPosts } from '@/lib/blog'
+import { SHARE_IMAGES, photoPath } from '@/lib/shareImages'
+import { galleryPath } from '@/lib/galleryPaths'
+import { SERVICE_VISUALS, GUIDE_CTA_VISUALS, type LayoutImage } from '@/lib/pageVisuals'
 import galleryData from '@/data/gallery.json'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,9 +11,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now  = new Date()
 
   // 1. Get dynamic blog routes
-  const blogSlugs = await getAllSlugs()
-  const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${base}/blog/${slug}`,
+  const posts = await getAllPosts()
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    images: post.image?.srcFull ? [absolute(post.image.srcFull)] : undefined,
     lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.7,
@@ -21,14 +25,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const galleryRoutes: MetadataRoute.Sitemap = validGalleryRecords.map((record) => {
     const activeSlug = record.labelName || record.slug;
     return {
-      url: `${base}/gallery/${activeSlug}`,
+      url: `${base}${galleryPath(record)}`,
+      images: [`${base}${photoPath(activeSlug)}`],
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
     }
   })
 
-  return [
+  const routes: MetadataRoute.Sitemap = [
     // ── Core ──────────────────────────────────────────────────────────────────
     { url: base,                                                  lastModified: now, changeFrequency: 'weekly',  priority: 1.0  },
     { url: `${base}/request-a-quote`,                            lastModified: now, changeFrequency: 'monthly', priority: 0.95 },
@@ -45,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/local-crew-translators-ethiopia`,            lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/filming-security-access-ethiopia`,           lastModified: now, changeFrequency: 'monthly', priority: 0.83 },
     { url: `${base}/on-ground-fixer-ethiopia`,                   lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${base}/summit-conference-filming-addis-ababa`,      lastModified: now, changeFrequency: 'monthly', priority: 0.86 },
     { url: `${base}/vip-celebrity-handling-ethiopia`,            lastModified: now, changeFrequency: 'monthly', priority: 0.80 },
 
     // ── Ethiopia Filming Guide hub + all 5 guide pages ─────────────────────────
@@ -53,6 +59,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/bringing-film-equipment-to-ethiopia`,        lastModified: now, changeFrequency: 'monthly', priority: 0.84 },
     { url: `${base}/best-time-to-film-in-ethiopia`,              lastModified: now, changeFrequency: 'monthly', priority: 0.84 },
     { url: `${base}/ethiopia-film-production-costs`,             lastModified: now, changeFrequency: 'monthly', priority: 0.83 },
+
+    // ── Campaign pages ─────────────────────────────────────────────────────────
+    { url: `${base}/cop32-ethiopia-2027`,                        lastModified: now, changeFrequency: 'weekly',  priority: 0.85 },
 
     // ── Work / social proof ───────────────────────────────────────────────────
     { url: `${base}/case-studies`,                               lastModified: now, changeFrequency: 'monthly', priority: 0.80 },
@@ -70,4 +79,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogRoutes,
     ...galleryRoutes,
   ]
+
+  // Image sitemap: list each page's photos by their direct URL so Google Images can find them.
+  return routes.map((route) => {
+    if (route.images) return route
+    const path = route.url.replace(base, '') || '/'
+    const slug = path.replace(/^\//, '')
+    const fromLayout = (img?: LayoutImage) => (img ? `${base}/assets/images${img.assets.full}` : undefined)
+    const visuals = SERVICE_VISUALS[slug]
+    const list = [
+      path === '/' ? `${base}/assets/images/hero-poster.jpg` : undefined,
+      SHARE_IMAGES[path] ? `${base}${photoPath(SHARE_IMAGES[path].name)}` : undefined,
+      fromLayout(visuals?.heroVisual),
+      fromLayout(visuals?.aside?.image),
+      fromLayout(visuals?.ctaVisual),
+      fromLayout(GUIDE_CTA_VISUALS[slug]),
+    ].filter((u): u is string => Boolean(u))
+    const images = Array.from(new Set(list))
+    return images.length ? { ...route, images } : route
+  })
+
+  function absolute(src: string) {
+    return src.startsWith('http') ? src : `${base}${src.startsWith('/') ? '' : '/'}${src}`
+  }
 }

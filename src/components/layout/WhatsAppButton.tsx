@@ -7,7 +7,7 @@ export function WhatsAppButton() {
       href={`https://wa.me/${SITE.whatsapp1Raw}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Contact Sawla Films on WhatsApp — ${SITE.whatsapp1}`}
+      aria-label={`Message Sawla Films on WhatsApp (${SITE.whatsapp1})`}
       className="group fixed bottom-[22px] right-[22px] z-50 w-[54px] h-[54px] rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300 ease-out-expo"
     >
       <svg

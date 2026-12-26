@@ -8,23 +8,24 @@ import { faqPageSchema } from '@/lib/schema'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
   title: 'FAQ — Ethiopia Film Fixer Questions Answered | Sawla Films',
-  description: 'Frequently asked questions about filming in Ethiopia: permits, drone approvals, customs, logistics, costs, timelines, local crew, access, and what a film fixer does.',
+  description: 'Answers for producers filming in Ethiopia: permits, drones, customs, logistics, costs, timelines, local crew, access and what a film fixer does.',
   alternates: { canonical: '/faq' },
-  openGraph: {
-    url: '/faq',
-  }
+  ...shareMetadata('/faq'),
 }
 
 const FAQ_GROUPS = [
   {
     category: 'About Film Fixing in Ethiopia',
+    links: [{ label: 'Film fixer services', href: '/ethiopia-film-fixer-services' }, { label: 'How we work', href: '/how-we-work' }, { label: 'Clients and credits', href: '/clients' }],
     items: [
       {
         q: 'What is a film fixer and do I need one in Ethiopia?',
-        a: 'A film fixer handles the local production infrastructure that international crews cannot manage remotely: permits, access approvals, logistics, local crew coordination, customs support, and shoot-day problem solving. In Ethiopia, where approvals can involve multiple federal, regional, and site-level authorities, a film fixer is not optional for most international productions. Sawla Films provides end-to-end fixer services across all Ethiopian regions.',
+        a: 'A film fixer handles the local production infrastructure that international crews cannot manage remotely: permits, access approvals, logistics, local crew coordination, customs support, and shoot-day problem solving. In Ethiopia, where approvals can involve multiple federal, regional, and site-level authorities, a film fixer is not optional for most international productions. Sawla Films provides end-to-end fixer services across Ethiopia, subject to current access and security conditions.',
       },
       {
         q: 'What types of productions does Sawla Films support?',
@@ -38,6 +39,7 @@ const FAQ_GROUPS = [
   },
   {
     category: 'Filming Permits in Ethiopia',
+    links: [{ label: 'Filming permits', href: '/filming-permits-ethiopia' }, { label: 'Drone permits', href: '/drone-permits-ethiopia' }, { label: 'Permit checklist', href: '/blog/filming-permits-ethiopia-producer-checklist' }, { label: 'Journalist visa and media permit', href: '/blog/ethiopia-journalist-visa-media-accreditation' }],
     items: [
       {
         q: 'How does the filming permit process work in Ethiopia?',
@@ -46,6 +48,10 @@ const FAQ_GROUPS = [
       {
         q: 'How long do filming permits take in Ethiopia?',
         a: 'Federal and regional approvals typically require a minimum of two to four weeks from a complete application. Heritage sites, protected areas, religious locations, and sensitive communities may require more time. Building permit lead time into your pre-production schedule from the first planning call is strongly recommended.',
+      },
+      {
+        q: 'Do foreign journalists and film crews need a special visa for Ethiopia?',
+        a: 'Yes. Foreign media need a permit from the Ethiopian Media Authority and a journalist visa; a tourist visa does not cover media work. We write the invitation letter and submit the Media Authority application, and once it is approved each crew member applies for the journalist visa online. Allow three to four weeks from complete documents to permit and visa in hand.',
       },
       {
         q: 'Do drone permits need a separate process from general filming permits?',
@@ -59,10 +65,11 @@ const FAQ_GROUPS = [
   },
   {
     category: 'Logistics and Equipment',
+    links: [{ label: 'Customs clearance', href: '/customs-clearance-film-equipment-ethiopia' }, { label: 'Bringing camera gear', href: '/bringing-film-equipment-to-ethiopia' }, { label: 'Production logistics', href: '/production-logistics-ethiopia' }],
     items: [
       {
         q: 'Do I need an ATA Carnet to bring film equipment to Ethiopia?',
-        a: 'Do not assume an ATA Carnet will automatically resolve all customs requirements for film equipment entering Ethiopia. Confirm whether a carnet is accepted for your specific shipment and prepare an alternative temporary import plan where needed. Share your equipment list and arrival method with us early so we can advise the right approach for your production.',
+        a: 'No. Ethiopia is not part of the ATA Carnet system, so a carnet will not clear equipment into Ethiopia. We prepare the Ethiopian temporary import route instead; a carnet can still help with your home country and any transit countries. Share your equipment list and arrival method with us early so we can advise the right approach for your production.',
       },
       {
         q: 'How early should we plan customs and equipment import support?',
@@ -80,14 +87,15 @@ const FAQ_GROUPS = [
   },
   {
     category: 'Access, Communities and Sensitive Locations',
+    links: [{ label: 'Security and access', href: '/filming-security-access-ethiopia' }, { label: 'Local crew and translators', href: '/local-crew-translators-ethiopia' }, { label: 'Filming Timket', href: '/blog/filming-timket-ethiopia' }, { label: 'Filming in the Omo Valley', href: '/blog/filming-omo-valley-ethiopia' }],
     items: [
       {
         q: 'How do you handle community consent in places like the Omo Valley?',
         a: 'Community consent in the Omo Valley and similar settings requires genuine cultural liaison, respectful protocol, and community engagement through the right channels. It cannot be assumed and should not be treated as transactional. Productions that invest in proper engagement secure better access, more authentic stories, and protect the communities and relationships involved.',
       },
       {
-        q: 'Can you film in conflict-affected or access-sensitive regions?',
-        a: 'Some regions in Ethiopia have experienced conflict and may have access restrictions or evolving security conditions. We advise based on current field realities and do not encourage filming that conflicts with official guidance or local authority conditions. Access-sensitive shoots should be planned with the most current information available.',
+        q: 'Can you film in remote or access-sensitive regions?',
+        a: 'Yes, with planning. Access and local conditions vary by region and can change, so we give you the most reliable, up-to-date information on each location from our team on the ground, and plan routes and permissions with local authorities.',
       },
       {
         q: 'What is the best time of year to film in Ethiopia?',
@@ -97,6 +105,7 @@ const FAQ_GROUPS = [
   },
   {
     category: 'Costs, References and Practicalities',
+    links: [{ label: 'Production costs', href: '/ethiopia-film-production-costs' }, { label: 'Best time to film', href: '/best-time-to-film-in-ethiopia' }, { label: 'Festival calendar 2027', href: '/blog/ethiopian-festival-calendar-2027-filming' }, { label: 'Request a quote', href: '/request-a-quote' }],
     items: [
       {
         q: 'How much does it cost to hire an Ethiopia film fixer?',
@@ -108,7 +117,7 @@ const FAQ_GROUPS = [
       },
       {
         q: 'Can you keep production details confidential?',
-        a: 'Yes. NDA-safe by default. All production details, location information, talent names, subject matter, and scheduling information are treated as confidential. We work within need-to-know information protocols and can manage embargoed schedules and confidential production elements.',
+        a: 'Yes. We sign an NDA on request, and we treat every production as confidential by default. All production details, location information, talent names, subject matter, and scheduling information are treated as confidential. We work within need-to-know information protocols and can manage embargoed schedules and confidential production elements.',
       },
       {
         q: 'Do you work with all sizes of production — from small indie to major broadcaster?',
@@ -132,7 +141,7 @@ export default function FAQPage() {
         }
       };
     });
-  const backgroundRecord = records.find(item => item.slug === 'fiml-crew-in-action-upscaled-photogrid' || item.labelName === 'fiml-crew-in-action-upscaled-photogrid') || records[0];
+  const backgroundRecord = records.find(item => item.labelName === SHARE_IMAGES['/faq'].name) || records[0];
 
   return (
     <div className="min-h-screen">
@@ -151,7 +160,7 @@ export default function FAQPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -175,7 +184,7 @@ export default function FAQPage() {
               Practical answers about filming in Ethiopia: permits, drone approvals, customs, logistics, access, local crew, costs, and what a film fixer does.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
             </div>
@@ -191,7 +200,7 @@ export default function FAQPage() {
             {/* Sidebar nav */}
             <aside className="lg:col-span-1">
               <div className="lg:sticky lg:top-[80px]">
-                <p className="text-[10px] font-medium text-ink/40 tracking-[0.12em] uppercase mb-3">Jump to section</p>
+                <p className="text-[11px] font-medium text-stone tracking-[0.12em] uppercase mb-3">Jump to section</p>
                 <nav aria-label="FAQ sections">
                   <ul className="space-y-1.5">
                     {FAQ_GROUPS.map((group) => (
@@ -209,7 +218,7 @@ export default function FAQPage() {
                 <div className="mt-8 bg-warm border border-black/[0.07] rounded-[3px] p-4">
                   <p className="text-[11px] font-medium text-ink mb-2">Have a specific question?</p>
                   <p className="text-[11px] font-light text-steel mb-3 leading-[1.6]">We respond to every production enquiry personally.</p>
-                  <Link href="/request-a-quote" className="block text-center bg-ember text-white text-[10px] font-medium tracking-[0.06em] uppercase px-3 py-2 rounded-[2px] hover:bg-ember-glow transition-colors">
+                  <Link href="/request-a-quote" className="block text-center bg-ember text-ink text-[10px] font-medium tracking-[0.06em] uppercase px-3 py-2 rounded-[2px] hover:bg-ember-glow transition-colors">
                     Ask us directly
                   </Link>
                 </div>
@@ -234,6 +243,15 @@ export default function FAQPage() {
                       </details>
                     ))}
                   </div>
+                  <p className="mt-4 text-[12px] font-light text-steel">
+                    <span className="text-ember-ink font-medium tracking-[0.08em] uppercase text-[10px] mr-2">Go deeper</span>
+                    {group.links.map((l, k) => (
+                      <span key={l.href}>
+                        {k > 0 && <span aria-hidden="true"> · </span>}
+                        <Link href={l.href} className="text-[#8A5A1C] underline underline-offset-2 decoration-[#8A5A1C]/40 hover:decoration-[#8A5A1C]">{l.label}</Link>
+                      </span>
+                    ))}
+                  </p>
                 </div>
               ))}
             </div>
@@ -251,7 +269,7 @@ export default function FAQPage() {
               Every production enquiry is reviewed personally. Share your project and we will respond with practical, honest, specific answers — not a generic sales call.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from 'react'
 
 import { useRouter } from 'next/navigation'
+import { CAMPAIGNS, type CampaignKey } from '@/lib/campaigns'
+import { trackEvent } from '@/lib/analytics'
 
 type FormState = 'idle' | 'submitting' | 'error'
 
@@ -17,22 +19,27 @@ function Field({
   label, required, children,
 }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <div>
-      <label className={labelBase}>
-        {label}{required && <span className="text-ember ml-0.5">*</span>}
-      </label>
+    <label className="block">
+      <span className={labelBase}>
+        {label}{required && <span className="text-ember-ink ml-0.5" aria-hidden="true">*</span>}
+      </span>
       {children}
-    </div>
+    </label>
   )
 }
 
-export function RequestForm() {
+export function RequestForm({ campaignKey = null }: { campaignKey?: CampaignKey | null }) {
   const router = useRouter()
   const [state, setState] = useState<FormState>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
+  // Campaign context comes only from a recognised ?campaign= value on this visit
+  // (checked on the server). Nothing is remembered between visits.
+  const campaign = campaignKey ? { key: campaignKey, campaign: CAMPAIGNS[campaignKey] } : null
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setState('submitting')
+    setErrorMsg('')
 
     const formData = new FormData(e.currentTarget)
     const data = Object.fromEntries(formData.entries())
@@ -44,19 +51,42 @@ export function RequestForm() {
         body: JSON.stringify(data),
       })
 
-      if (!res.ok) throw new Error('Failed to send')
+      if (!res.ok) {
+        // Show the server's own message for problems the visitor can fix
+        // (invalid email, missing details, too many attempts).
+        let msg = ''
+        if (res.status === 400 || res.status === 429) {
+          try { msg = (await res.json())?.message ?? '' } catch {}
+          if (msg === 'Spam detected') msg = ''
+        }
+        setErrorMsg(msg || "We couldn't send your message just now. Please try again, or email production@ethiopiafilmfixer.com or message us on WhatsApp.")
+        setState('error')
+        return
+      }
+      if (campaign) trackEvent(`${campaign.key}_brief_sent`, { campaign: campaign.key })
       router.push('/thank-you')
     } catch (err) {
       console.error(err)
+      setErrorMsg("We couldn't send your message just now. Please try again, or email production@ethiopiafilmfixer.com or message us on WhatsApp.")
       setState('error')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5">
+
+      {campaign && (
+        <div className="bg-warm border-l-2 border-ember rounded-r-[4px] px-5 py-4">
+          <p className="text-[11px] font-semibold text-ember-ink tracking-[0.14em] uppercase mb-1.5">
+            {campaign.campaign.label}
+          </p>
+          <p className="text-[13px] font-light text-steel leading-[1.7]">{campaign.campaign.helper}</p>
+          <input type="hidden" name="campaign" value={campaign.key} />
+        </div>
+      )}
 
       {/* Group: Your details */}
-      <div className="text-[11px] font-semibold text-ember tracking-[0.16em] uppercase mb-2 mt-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
+      <div className="text-[11px] font-semibold text-ember-ink tracking-[0.16em] uppercase mb-2 mt-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
         <span className="w-5 h-px bg-ember" aria-hidden="true" />
         Your details
       </div>
@@ -99,7 +129,7 @@ export function RequestForm() {
       </div>
 
       {/* Group: Production */}
-      <div className="text-[11px] font-semibold text-ember tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
+      <div className="text-[11px] font-semibold text-ember-ink tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
         <span className="w-5 h-px bg-ember" aria-hidden="true" />
         Production details
       </div>
@@ -108,7 +138,7 @@ export function RequestForm() {
           <input
             type="text"
             name="dates"
-            placeholder="e.g. October–November 2025"
+            placeholder={campaign?.campaign.datesExample ?? 'e.g. Three weeks in March, dates flexible'}
             required
             className={inputBase}
           />
@@ -149,7 +179,7 @@ export function RequestForm() {
         <input
           type="text"
           name="regions"
-          placeholder="e.g. Afar, Omo Valley, Lalibela, Addis Ababa"
+          placeholder={campaign?.campaign.regionsExample ?? 'e.g. Afar, Omo Valley, Lalibela, Addis Ababa'}
           required
           className={inputBase}
         />
@@ -165,7 +195,7 @@ export function RequestForm() {
       </Field>
 
       {/* Group: Logistics */}
-      <div className="text-[11px] font-semibold text-ember tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
+      <div className="text-[11px] font-semibold text-ember-ink tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
         <span className="w-5 h-px bg-ember" aria-hidden="true" />
         Equipment and logistics
       </div>
@@ -205,7 +235,7 @@ export function RequestForm() {
       </div>
 
       {/* Group: Budget */}
-      <div className="text-[11px] font-semibold text-ember tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
+      <div className="text-[11px] font-semibold text-ember-ink tracking-[0.16em] uppercase mt-6 mb-2 pb-3 border-b border-black/[0.06] flex items-center gap-2.5">
         <span className="w-5 h-px bg-ember" aria-hidden="true" />
         Budget indication
       </div>
@@ -262,8 +292,8 @@ export function RequestForm() {
       </div>
 
       {/* Privacy */}
-      <p className="text-[10px] font-light text-silver/70 italic leading-[1.6]">
-        Production details are handled confidentially and used only to assess your request. NDA-safe by default.
+      <p className="text-[10px] font-light text-stone italic leading-[1.6]">
+        Production details are handled confidentially and used only to assess your request. We sign an NDA on request.
       </p>
 
       {/* Submit */}
@@ -272,7 +302,7 @@ export function RequestForm() {
           <button
             type="submit"
             disabled={state === 'submitting'}
-            className="group relative w-full sm:w-auto bg-ember text-white text-[12px] font-medium tracking-[0.1em] uppercase px-8 py-4 rounded-[4px] hover:bg-ember-glow transition-all duration-300 ease-out-expo disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-lg shadow-ember/25 overflow-hidden flex items-center justify-center gap-3"
+            className="group relative w-full sm:w-auto bg-ember text-ink text-[12px] font-medium tracking-[0.1em] uppercase px-8 py-4 rounded-[4px] hover:bg-ember-glow transition-all duration-300 ease-out-expo disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-lg shadow-ember/25 overflow-hidden flex items-center justify-center gap-3"
           >
             <span className="relative z-10">{state === 'submitting' ? 'Sending brief…' : 'Send production brief'}</span>
             {state !== 'submitting' && (
@@ -290,11 +320,9 @@ export function RequestForm() {
         </div>
       </div>
 
-      {state === 'error' && (
-        <p className="text-[12px] text-ember text-center">
-          Something went wrong. Please try again or contact us directly on WhatsApp.
-        </p>
-      )}
+      <p role="alert" aria-live="assertive" className="text-[12px] text-ember-ink text-center min-h-[1em]">
+        {state === 'error' ? errorMsg : ''}
+      </p>
 
     </form>
   )
