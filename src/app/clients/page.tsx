@@ -5,17 +5,37 @@ import { SITE } from '@/lib/constants'
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageSchema } from '@/lib/schema'
+import { PRODUCTION_CREDITS, CONFERENCE_CREDITS, CLIENT_NAMES, type Credit } from '@/data/credits'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Ethiopia Film Fixer Clients & Selected Credits | Sawla Films',
-  description: 'Selected production experience and credits for Sawla Films, Ethiopia film fixer. NDA-safe references from international broadcasters, production companies, and streaming platforms.',
+  description: "Clients and selected credits of Sawla Films, Ethiopia film fixer since 2009: NHK, KBS, France Télévisions, Keshet, Netflix's Into the Inferno and more.",
   alternates: { canonical: '/clients' },
-  openGraph: {
-    url: '/clients',
-  }
+  ...shareMetadata('/clients'),
 }
 
-const CLIENTS = ['Netflix', 'BBC', 'NHK Japan', 'Al Jazeera', 'France Televisions', 'Keshet / Israel Channel 12', 'KBS South Korea']
+function CreditList({ credits }: { credits: Credit[] }) {
+  const sorted = [...credits].sort((a, b) => b.year - a.year)
+  return (
+    <ol className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+      {sorted.map((c) => (
+        <li key={`${c.year}-${c.client}-${c.production}`} className="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4 sm:gap-8 py-7">
+          <p className="font-serif text-[26px] sm:text-[30px] font-light text-ember-ink leading-none pt-1">{c.year}</p>
+          <div>
+            <p className="text-[11px] font-medium text-ember-ink tracking-[0.1em] uppercase mb-1.5">{c.client}</p>
+            <h3 className="font-serif text-[20px] sm:text-[22px] font-light text-ink leading-[1.3] mb-2">{c.production}</h3>
+            <p className="text-[12px] font-light text-stone mb-3">
+              {c.location} · {c.format}
+              {c.days ? ` · ${c.days} shoot days` : ''} · crew of {c.crew}
+            </p>
+            <p className="text-[14px] font-light text-steel leading-[1.75] max-w-[720px]">{c.support}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 const CAPABILITIES = [
   { title: 'Permits and compliance', items: ['Federal and regional filming permits', 'Heritage and sacred site access', 'Protected-area approvals', 'Drone permission coordination', 'Multi-authority permit stacking'] },
@@ -74,7 +94,7 @@ export default function ClientsPage() {
               Field-tested production support: discreet, practical, permission-aware, and built around real locations, not just beautiful ideas.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <Link href="/ethiopia-film-fixer-services" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[11px] font-medium uppercase px-5 py-3 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
@@ -93,32 +113,61 @@ export default function ClientsPage() {
               When you plan a shoot in Ethiopia, you need more than a list of services. You need proof that your partner on the ground can coordinate access, protect the schedule, work respectfully in sensitive locations, and respond calmly when field conditions change.
             </p>
             <p className="text-[14px] font-light text-steel leading-[1.8]">
-              For more than a decade, our team has supported film and television productions across Ethiopia. Our work is rarely visible on screen. It is measured by what holds: access secured, timing protected, logistics aligned, communities respected, and crew movement kept calm under pressure.
+              Since 2009, our team has supported film and television productions across Ethiopia. Our work is rarely visible on screen. It is measured by what holds: access secured, timing protected, logistics aligned, communities respected, and crew movement kept calm under pressure.
             </p>
           </div>
         </div>
       </section>
 
       {/* CLIENT LIST */}
-      <section className="bg-cream py-14">
+      <section aria-labelledby="clients" className="bg-cream py-14">
         <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
-          <h2 className="font-serif font-light text-ink text-display-sm mb-8 tracking-[-0.015em]">
-            Selected clients and productions
+          <h2 id="clients" className="font-serif font-light text-ink text-display-sm mb-8 tracking-[-0.015em]">
+            Selected clients
           </h2>
-          <p className="text-[12px] font-light text-silver/70 italic mb-6">
-            Names shown where confirmed public usage is appropriate. Additional credits and references are available on request where applicable. Use of names does not imply endorsement.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-[820px] mb-8">
-            {CLIENTS.map((client) => (
-              <div key={client} className="flex gap-2.5 items-center bg-warm border border-black/[0.07] rounded-[3px] px-4 py-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-[900px] mb-6">
+            {CLIENT_NAMES.map((client) => (
+              <li key={client} className="flex gap-2.5 items-center bg-warm border border-black/[0.07] rounded-[3px] px-4 py-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-ember flex-shrink-0" aria-hidden="true" />
                 <span className="text-[13px] font-light text-ink">{client}</span>
-              </div>
+              </li>
             ))}
+          </ul>
+          <p className="text-[12px] font-light text-stone italic max-w-[720px]">
+            Names are shown with permission or where the production is publicly credited. Listing a client does not
+            imply endorsement. Further references are available on request.
+          </p>
+        </div>
+      </section>
+
+      {/* PRODUCTION HISTORY */}
+      <section aria-labelledby="history" className="bg-warm py-16">
+        <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
+          <div className="max-w-[720px] mb-10">
+            <h2 id="history" className="font-serif font-light text-ink text-display-sm mb-4 tracking-[-0.015em]">
+              Production history, 2012–2026
+            </h2>
+            <p className="text-[14px] font-light text-steel leading-[1.8]">
+              Selected shoots our team has supported across Ethiopia, from the Omo Valley to the Danakil Depression and
+              Tigray. Each entry shows where we worked, how long, the size of the visiting crew and what we handled.
+            </p>
           </div>
-          <div className="max-w-[560px] bg-gold/[0.07] border-l-2 border-gold px-5 py-4 rounded-r-[3px]">
+
+          <h3 className="text-[11px] font-medium text-ember-ink tracking-[0.14em] uppercase mb-4">Broadcast and documentary</h3>
+          <CreditList credits={PRODUCTION_CREDITS} />
+
+          <div className="mt-14 mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h3 className="text-[11px] font-medium text-ember-ink tracking-[0.14em] uppercase">International conferences in Addis Ababa</h3>
+            <Link href="/summit-conference-filming-addis-ababa" className="text-[13px] font-light text-ink underline decoration-ember/60 underline-offset-[3px] hover:decoration-ink">
+              Summit and conference filming
+            </Link>
+          </div>
+          <CreditList credits={CONFERENCE_CREDITS} />
+
+          <div className="mt-10 max-w-[620px] bg-gold/[0.07] border-l-2 border-gold px-5 py-4 rounded-r-[3px]">
             <p className="text-[12px] font-light text-[#5A3D00] leading-[1.7]">
-              <strong className="font-medium">NDA-safe note: </strong>Additional credits and references are available on request where appropriate. We respect NDAs, location sensitivity, client permissions, and production confidentiality.
+              <strong className="font-medium">Confidential work: </strong>Some productions are not listed because of
+              NDAs or client preference. We share further references privately with qualified productions.
             </p>
           </div>
         </div>
@@ -136,7 +185,7 @@ export default function ClientsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CAPABILITIES.map((cap) => (
               <div key={cap.title} className="bg-cream border border-black/[0.07] rounded-[3px] p-5">
-                <h3 className="text-[11px] font-medium text-ember tracking-[0.08em] uppercase mb-3">{cap.title}</h3>
+                <h3 className="text-[11px] font-medium text-ember-ink tracking-[0.08em] uppercase mb-3">{cap.title}</h3>
                 <ul className="space-y-1.5">
                   {cap.items.map((item) => (
                     <li key={item} className="flex gap-2 items-start">
@@ -174,7 +223,7 @@ export default function ClientsPage() {
                 Additional production references, detailed case information, and direct contacts are available on request for qualified productions. Share your project type, dates, and locations and we will respond appropriately.
               </p>
               <div className="flex flex-wrap gap-3 mb-4">
-                <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+                <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                   Request a Fixer / Get a Quote
                 </Link>
               </div>

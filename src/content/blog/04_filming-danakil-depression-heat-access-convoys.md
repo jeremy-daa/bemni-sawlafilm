@@ -18,6 +18,8 @@
 
 > **Producer Summary:** Filming in the Danakil Depression requires heat-aware production planning, reliable 4x4 convoys, water and fuel buffers, local access coordination, communications backups and realistic daily schedules. It is visually exceptional but operationally unforgiving.
 
+> **Conditions on the ground:** Access and local conditions vary across Ethiopia and can change. Before you lock dates, talk to us: we will give you the most reliable, up-to-date information on each location from our team on the ground.
+
 ## Key Takeaways
 
 - 4x4 convoy plan with experienced drivers

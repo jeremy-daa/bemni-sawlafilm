@@ -1,16 +1,18 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import { GuidePageLayout } from '@/components/shared/GuidePageLayout'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
+import { TravelAdviceNote } from '@/components/shared/TravelAdviceNote'
 
 export const metadata: Metadata = {
   title: 'What to Film in Ethiopia | Stories, Locations & Access Guide',
-  description: 'A producer\'s guide to filming in Ethiopia — landscapes, communities, sacred sites, urban life, and expedition territories with honest access and logistics notes.',
+  description: 'What to film in Ethiopia: landscapes, festivals, wildlife, cultures and cities, with the access, permits and logistics each location really needs.',
   alternates: { canonical: '/what-to-film-in-ethiopia' },
-  openGraph: {
-    url: '/what-to-film-in-ethiopia',
-  }
+  ...shareMetadata('/what-to-film-in-ethiopia'),
 }
 
 export default function WhatToFilmPage() {
@@ -27,7 +29,7 @@ export default function WhatToFilmPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-58-1' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-58-1') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/what-to-film-in-ethiopia'].name) || records[0];
 
   return (
     <GuidePageLayout
@@ -104,6 +106,7 @@ export default function WhatToFilmPage() {
             <>
               <p>Addis Ababa is Africa's diplomatic capital and one of the continent's fastest-growing cities. It offers compelling contemporary urban filming: street markets, cafes, Orthodox churches, mosques, modern architecture, Mercato (one of Africa's largest open-air markets), the National Museum (home to Lucy), Entoto Hills, and a dynamic young population navigating tradition and modernity simultaneously.</p>
               <p>Urban filming in Addis can range from documentary-style run-and-gun city work to more formal commercial and branded shoots. Permissions for public-space filming and crowd-sensitive locations should be planned in advance rather than assumed. Local fixers and cultural liaisons are particularly valuable in urban environments where context and communication matter as much as access.</p>
+              <p><Link href="/cop32-ethiopia-2027" className="text-ink underline decoration-ember/60 underline-offset-[3px] hover:decoration-ink">Planning a COP32 shoot in Addis Ababa</Link></p>
             </>
           ),
         },
@@ -139,7 +142,11 @@ export default function WhatToFilmPage() {
           ),
         },
       ]}
+      notice={<TravelAdviceNote />}
       relatedGuides={[
+        { label: 'Filming Timket in Ethiopia: 2027 guide', href: '/blog/filming-timket-ethiopia' },
+        { label: 'Ethiopian festival calendar 2027', href: '/blog/ethiopian-festival-calendar-2027-filming' },
+        { label: 'Filming in the Omo Valley', href: '/blog/filming-omo-valley-ethiopia' },
         { label: 'Filming permits in Ethiopia', href: '/filming-permits-ethiopia' },
         { label: 'Best time to film in Ethiopia', href: '/best-time-to-film-in-ethiopia' },
         { label: 'Bringing film equipment to Ethiopia', href: '/bringing-film-equipment-to-ethiopia' },
@@ -154,9 +161,9 @@ export default function WhatToFilmPage() {
         { q: 'What are the most filmed locations in Ethiopia?', a: 'The Danakil Depression, Omo Valley communities, Lalibela rock-hewn churches, Simien Mountains, and Addis Ababa are the most internationally filmed environments in Ethiopia. Each has different permit, logistics, and access requirements.' },
         { q: 'Can you film freely anywhere in Ethiopia?', a: 'No. Filming in Ethiopia requires permits that vary by location, subject matter, production category, and filming activity. Religious and heritage sites, protected areas, border regions, and sensitive communities all have specific requirements. Some regions may have access restrictions at certain times based on current conditions.' },
         { q: 'Do communities in the Omo Valley consent to filming?', a: 'Community consent in the Omo Valley must be arranged through proper cultural liaison and community engagement. It cannot be assumed and should not be treated as automatic. Production teams that work through respectful engagement secure better access, stronger stories, and maintain relationships for future visits.' },
-        { q: 'Can you film in conflict-affected regions?', a: 'Some regions in Ethiopia have experienced conflict and may have access restrictions or evolving security conditions. We advise based on current field realities and do not encourage filming that conflicts with official guidance or local authority conditions.' },
+        { q: 'Can you film in remote or access-sensitive regions?', a: 'Yes, with planning. Access and local conditions vary by region and can change, so we give you the most reliable, up-to-date information on each location from our team on the ground, and plan routes and permissions with local authorities.' },
       ]}
-      ctaHeading="Turn Ethiopia\'s locations into a workable shoot"
+      ctaHeading="Turn Ethiopia’s locations into a workable shoot"
       ctaBody="Share your story direction, preferred locations, filming dates, crew size, and any access or subject-matter considerations. We will respond with honest feasibility notes, permit requirements, logistics considerations, and next steps."
     />
   )

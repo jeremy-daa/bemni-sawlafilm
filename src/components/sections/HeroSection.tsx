@@ -6,11 +6,15 @@ import Link from 'next/link'
 import { SITE } from '@/lib/constants'
 import { StaggerContainer, StaggerItem } from '@/components/ui/FadeIn'
 
-export function HeroSection() {
-  // Simulated camera timecode ticking at 24fps
+// Ticking camera timecode. Runs only on screens where the HUD is visible
+// (md and up) and not when the visitor prefers reduced motion, and keeps its
+// re-renders inside this small component instead of the whole hero.
+function HeroTimecode() {
   const [timecode, setTimecode] = useState('00:04:12:00')
 
   useEffect(() => {
+    if (!window.matchMedia('(min-width: 768px)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frames = 0
     let seconds = 12
     let minutes = 4
@@ -36,6 +40,42 @@ export function HeroSection() {
 
     return () => clearInterval(interval)
   }, [])
+
+  return (
+    <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-white/70">
+      TC {timecode}
+    </span>
+  )
+}
+
+// Load the 2 MB background video only after the page has finished loading,
+// on screens 768px and wider, and not for visitors who prefer reduced motion
+// or have data saving on. Everyone else sees the poster image.
+function useDeferredHeroVideo() {
+  const [load, setLoad] = useState(false)
+
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 768px)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    if (conn?.saveData) return
+
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const start = () => { timer = setTimeout(() => setLoad(true), 1200) }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      if (timer) clearTimeout(timer)
+    }
+  }, [])
+
+  return load
+}
+
+export function HeroSection() {
+  const loadVideo = useDeferredHeroVideo()
+
   return (
     <section
       className="relative h-screen max-h-[102vh] min-h-[600px] flex items-center overflow-hidden bg-ink"
@@ -49,11 +89,11 @@ export function HeroSection() {
           muted
           loop
           playsInline
+          preload="none"
           poster="/assets/images/hero-poster.jpg"
           aria-hidden="true"
-        >
-          <source src="/assets/video/hero-banner.mp4" type="video/mp4" />
-        </video>
+          src={loadVideo ? '/assets/video/hero-banner.mp4' : undefined}
+        />
         {/* Layered overlays for cinematic depth */}
         <div className="absolute inset-0 bg-ink/65" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent" />
@@ -79,13 +119,11 @@ export function HeroSection() {
             <span className="text-[10px] font-semibold tracking-[0.12em] text-ember uppercase">REC</span>
           </div>
           {/* Ticking Timecode */}
-          <span className="font-mono text-[10px] font-medium tracking-[0.08em] text-white/70">
-            TC {timecode}
-          </span>
+          <HeroTimecode />
         </div>
 
         {/* Camera settings row */}
-        <div className="flex items-center gap-2.5 text-[8px] font-mono tracking-[0.05em] text-white/35 uppercase">
+        <div className="flex items-center gap-2.5 text-[8px] font-mono tracking-[0.05em] text-white/35 uppercase" aria-hidden="true">
           <span>4K RAW</span>
           <span>•</span>
           <span>23.98 fps</span>
@@ -120,8 +158,8 @@ export function HeroSection() {
               </div>
             </StaggerItem>
 
-            {/* H1 */}
-            <StaggerItem>
+            {/* H1 — not animated, so it paints with the first HTML */}
+            <div>
               <h1
                 className="font-serif font-light text-white leading-[1.1] tracking-[-0.02em] mb-5"
                 style={{ fontSize: 'clamp(30px,5.5vw,64px)' }}
@@ -130,12 +168,12 @@ export function HeroSection() {
                 for <em className="text-gold not-italic">Permits, Logistics</em><br className="hidden sm:inline" />{' '}
                 and Production Support
               </h1>
-            </StaggerItem>
+            </div>
 
             {/* Entity definition */}
             <StaggerItem>
               <p className="text-[12px] font-light text-white/45 leading-[1.75] italic border-l-2 border-ember pl-4 mb-5 max-w-[460px] hidden md:block">
-                Sawla Films is an Ethiopia-based film fixer and production support company helping international crews with permits, access, logistics, customs, drone coordination, local crew, and on-ground fixing across all 12 regional states. Seven working languages.
+                Sawla Films is an Ethiopia-based film fixer and production support company helping international crews with permits, access, logistics, customs, drone coordination, local crew, and on-ground fixing across Ethiopia. Seven working languages.
               </p>
             </StaggerItem>
 
@@ -151,7 +189,7 @@ export function HeroSection() {
               <div className="flex flex-wrap gap-3 mb-5">
                 <Link
                   href="/request-a-quote"
-                  className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all duration-250 ease-out-expo hover:-translate-y-px"
+                  className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all duration-250 ease-out-expo hover:-translate-y-px"
                 >
                   Request a Fixer / Get a Quote
                 </Link>
@@ -176,7 +214,7 @@ export function HeroSection() {
                 </a>
               </div>
               <p className="text-[10px] text-white/18 italic mt-1.5 hidden md:block">
-                Trusted production support for international broadcast, documentary, commercial and factual teams. NDA-safe by default.
+                Trusted production support for international broadcast, documentary, commercial and factual teams. Confidential by default, with NDAs signed on request.
               </p>
             </StaggerItem>
           </StaggerContainer>

@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Drone Permits in Ethiopia | Aerial Approval & Planning',
   description: 'Plan drone filming in Ethiopia with permission support, restriction checks, import coordination, aerial logistics, and practical shoot-day planning.',
   alternates: { canonical: '/drone-permits-ethiopia' },
-  openGraph: {
-    url: '/drone-permits-ethiopia',
-  }
+  ...shareMetadata('/drone-permits-ethiopia'),
 }
 
 export default function DronePermitsPage() {
@@ -123,6 +122,7 @@ export default function DronePermitsPage() {
         'Battery quantity, charging needs, and internal transport plan.',
         'Any sensitive subject matter, restricted-access locations, or security-sensitive context.',
       ]}
+      reading={[{ label: 'Drone Filming in Ethiopia: What International Crews Must Confirm Before Arrival', href: '/blog/drone-filming-ethiopia-confirm-before-arrival' }]}
       related={[
         { label:'Filming Permits & Compliance', href:'/filming-permits-ethiopia' },
         { label:'Customs & Equipment Import', href:'/customs-clearance-film-equipment-ethiopia' },

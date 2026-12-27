@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Filming Security and Access Coordination in Ethiopia | Sawla Films',
-  description: 'Practical planning for sensitive locations, controlled access, public-facing shoots, and changing field conditions. Movement coordination and local liaison for productions filming in Ethiopia.',
+  title: 'Filming Security & Access in Ethiopia | Sawla Films',
+  description: 'Security and access planning for film crews in Ethiopia: risk assessment, local authority coordination, community access and current conditions on the ground.',
   alternates: { canonical: '/filming-security-access-ethiopia' },
-  openGraph: {
-    url: '/filming-security-access-ethiopia',
-  }
+  ...shareMetadata('/filming-security-access-ethiopia'),
 }
 
 export default function SecurityAccessPage() {

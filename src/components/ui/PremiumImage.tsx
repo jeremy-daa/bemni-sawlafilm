@@ -37,10 +37,13 @@ export function PremiumImage({
       className={clsx('relative overflow-hidden', className)}
       style={{ backgroundColor: dominantColor }}
     >
-      {/* Thumbnail placeholder (blurred) */}
+      {/* Thumbnail placeholder (blurred). Skipped for priority (above-the-fold)
+          images, which show at once so they don't delay the page's first paint. */}
+      {!priority && (
       <Image
         src={thumbSrc}
-        alt={altText}
+        alt=""
+        aria-hidden="true"
         fill
         className={clsx(
           'object-cover transition-opacity duration-700 ease-out',
@@ -48,8 +51,8 @@ export function PremiumImage({
         )}
         style={{ filter: 'blur(20px)', transform: 'scale(1.1)' }}
         quality={10}
-        priority={priority}
       />
+      )}
 
       {/* Main Image */}
       <Image
@@ -57,8 +60,9 @@ export function PremiumImage({
         alt={altText}
         fill
         className={clsx(
-          'object-cover transition-opacity duration-[1.2s] ease-out-expo',
-          isLoaded ? 'opacity-100' : 'opacity-0'
+          'object-cover',
+          !priority && 'transition-opacity duration-[1.2s] ease-out-expo',
+          priority || isLoaded ? 'opacity-100' : 'opacity-0'
         )}
         onLoad={() => setIsLoaded(true)}
         sizes={sizes}

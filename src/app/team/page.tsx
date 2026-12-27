@@ -4,14 +4,15 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { teamPageSchema } from '@/lib/schema'
 import { SITE } from '@/lib/constants'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Our Team | Ethiopia Film Fixer | Sawla Films',
-  description:
-    'Meet the named team behind Sawla Films — Meti Tadele (Founder & Lead Fixer), plus production coordinator, permits specialist, location scout, field logistics manager, translator, and cultural liaison supporting international productions across Ethiopia.',
+  description: 'Meet the Sawla Films team in Addis Ababa: the fixers, coordinators and field crew who support international productions across Ethiopia.',
   alternates: { canonical: '/team' },
+  twitter: shareMetadata('/team').twitter,
   openGraph: {
-    url: '/team',
+    ...shareMetadata('/team').openGraph,
     title: 'The People Behind Sawla Films | Ethiopia Film Fixer Team',
     description:
       'Named production leads, coordinators, scouts, permits specialists, logistics managers, translators, and cultural liaisons supporting international film productions across Ethiopia.',
@@ -138,7 +139,7 @@ export default function TeamPage() {
               Every person we work with is selected through direct field experience — not agency lists. We build the team around what the production needs, the region it covers, and the access it requires.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
             </div>
@@ -163,7 +164,7 @@ export default function TeamPage() {
                   <span className="w-[3px] self-stretch min-h-[44px] bg-ember rounded-[1px] flex-shrink-0" aria-hidden="true" />
                   <div>
                     <h3 className="text-[16px] font-medium text-ink leading-tight mb-1">{member.name}</h3>
-                    <p className="text-[10px] font-medium text-ember tracking-[0.1em] uppercase">{member.role}</p>
+                    <p className="text-[11px] font-medium text-ember-ink tracking-[0.1em] uppercase">{member.role}</p>
                   </div>
                 </div>
                 <div className="space-y-2.5 mb-4">
@@ -173,12 +174,12 @@ export default function TeamPage() {
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {member.focus.map((tag) => (
-                    <span key={tag} className="text-[10px] font-light text-silver border border-black/[0.08] px-2.5 py-1 rounded-[2px] bg-white">
+                    <span key={tag} className="text-[11px] font-light text-stone border border-black/[0.08] px-2.5 py-1 rounded-[2px] bg-white">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <p className="text-[12px] font-light text-steel/70 italic border-l-2 border-ember/30 pl-3 leading-[1.6]">
+                <p className="text-[12px] font-light text-steel italic border-l-2 border-ember/30 pl-3 leading-[1.6]">
                   {member.producerValue}
                 </p>
               </div>
@@ -264,7 +265,7 @@ export default function TeamPage() {
               Share your locations, dates, crew size, languages needed, subject matter, and type of support required. We will recommend the right people matched to your project and region.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

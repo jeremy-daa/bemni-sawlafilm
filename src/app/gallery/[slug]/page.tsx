@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { PremiumImage } from '@/components/ui/PremiumImage';
 import galleryData from '@/data/gallery.json';
 import { FullMediaRecord } from '@/types/gallery';
+import { galleryPageSlug, galleryPath } from '@/lib/galleryPaths';
 
 interface Props {
   params: Promise<{
@@ -14,7 +15,7 @@ interface Props {
 // Helper to find the record
 function getRecord(slug: string): FullMediaRecord | undefined {
   const records = galleryData.records as (FullMediaRecord & { flaggedForDeletion?: boolean })[];
-  const item = records.find((item) => (item.labelName === slug || item.slug === slug) && !item.flaggedForDeletion);
+  const item = records.find((item) => galleryPageSlug(item) === slug && !item.flaggedForDeletion);
   
   if (!item) return undefined;
 
@@ -38,14 +39,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Not Found | Sawla Films' };
   }
 
-  const title = `${record.subcategory} - ${record.landmark !== 'Unknown' ? record.landmark : 'Ethiopia'} | Sawla Films Gallery`;
+  // A unique, readable title from the photo's short page address, e.g. "Erta Ale Lava Lake Night, Ethiopia | Sawla Films"
+  const SMALL = new Set(['of', 'and', 'in', 'on', 'at', 'the'])
+  const subject = galleryPageSlug(record)
+    .split('-')
+    .map((w, i) => (i > 0 && SMALL.has(w) ? w : /^\d/.test(w) || w === '4x4' ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ')
+  const title = `${subject}, Ethiopia | Sawla Films`;
   const description = record.altDescription || record.seoDescription;
   
   return {
     title,
     description,
+    alternates: {
+      canonical: galleryPath(record),
+    },
     openGraph: {
-      url: `/gallery/${slug}`,
+      url: galleryPath(record),
       type: 'article',
       title,
       description,
@@ -67,7 +77,7 @@ export async function generateStaticParams() {
   return records
     .filter((record) => !record.flaggedForDeletion)
     .map((record) => ({
-      slug: record.labelName || record.slug,
+      slug: galleryPageSlug(record),
     }));
 }
 
@@ -167,6 +177,7 @@ export default async function GalleryDetailPage({ params }: Props) {
                   className="w-8 h-8 rounded-full border border-white/10 shadow-inner"
                   style={{ backgroundColor: color }}
                   title={color}
+                  role="img"
                   aria-label={`Color swatch ${color}`}
                 />
               ))}

@@ -4,8 +4,8 @@ import { getAllPosts } from '@/lib/blog'
 
 export async function BlogPreviewSection() {
   const allPosts = await getAllPosts()
-  // Pick the first 3 posts for the preview
-  const posts = allPosts.slice(0, 3)
+  // Show the three most recently verified articles, so new guides reach the homepage
+  const posts = [...allPosts].sort((a, b) => (b.lastVerified || '').localeCompare(a.lastVerified || '')).slice(0, 3)
 
   return (
     <section className="bg-cream py-[clamp(56px,8vw,96px)]" aria-labelledby="blog-preview-title">
@@ -14,7 +14,7 @@ export async function BlogPreviewSection() {
         {/* Header row */}
         <div className="flex items-end justify-between gap-6 mb-10">
           <div>
-            <div className="flex items-center gap-2.5 text-[10px] font-medium tracking-[0.18em] uppercase text-ember mb-3">
+            <div className="flex items-center gap-2.5 text-[10px] font-medium tracking-[0.18em] uppercase text-ember-ink mb-3">
               <span className="w-5 h-px bg-ember" aria-hidden="true" />
               Field notes
             </div>
@@ -68,8 +68,8 @@ export async function BlogPreviewSection() {
                   {post.metaDescription}
                 </p>
                 <div className="flex items-center justify-between pt-3.5 border-t border-black/[0.06]">
-                  <span className="text-[11px] text-silver font-light">{post.readingTime}</span>
-                  <span className="text-[11px] font-medium text-ember tracking-[0.04em] flex items-center gap-1 group-hover:gap-2 transition-all">
+                  <span className="text-[11px] text-stone font-light">{post.readingTime}</span>
+                  <span className="text-[11px] font-medium text-ember-ink tracking-[0.04em] flex items-center gap-1 group-hover:gap-2 transition-all">
                     Read →
                   </span>
                 </div>
@@ -82,7 +82,7 @@ export async function BlogPreviewSection() {
         <div className="mt-7 sm:hidden text-center">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-[12px] font-medium text-ember tracking-[0.06em] border-b border-ember/30 pb-0.5 hover:border-ember transition-colors"
+            className="inline-flex items-center gap-2 text-[12px] font-medium text-ember-ink tracking-[0.06em] border-b border-ember/30 pb-0.5 hover:border-ember transition-colors"
           >
             View all field notes →
           </Link>

@@ -17,6 +17,8 @@ const STRIP_SECTIONS = [
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface BlogImage {
+  /** Gallery photo name (folder name of the image files) */
+  name: string
   src: string
   srcFull: string
   thumb: string
@@ -87,7 +89,7 @@ const STATIC_POST_DATA: StaticPostData[] = [
     category: 'Permits, Customs & Compliance',
     readingTime: '7–8 min',
     lastVerified: '2026-05-29',
-    metaTitle: 'Film Gear Customs Clearance in Ethiopia | Sawla Films',
+    metaTitle: 'Film Gear Customs in Ethiopia: Documents Checklist',
     metaDescription: 'Prepare Ethiopia film gear customs paperwork with serial-numbered kit lists, arrival planning and fixer-led clearance support.',
     primaryKeyword: 'film gear customs clearance Ethiopia',
     author: 'Endegena Tsegaye',
@@ -100,7 +102,7 @@ const STATIC_POST_DATA: StaticPostData[] = [
     category: 'Permits, Customs & Compliance',
     readingTime: '8–9 min',
     lastVerified: '2026-05-29',
-    metaTitle: 'Drone Filming in Ethiopia: What Crews Must Confirm | Sawla Films',
+    metaTitle: 'Drone Filming in Ethiopia: What Crews Must Confirm',
     metaDescription: 'International crews must confirm drone permits, aviation authority clearance and restricted zones before bringing aerial equipment to Ethiopia.',
     primaryKeyword: 'drone filming Ethiopia',
     author: 'Endegena Tsegaye',
@@ -126,7 +128,7 @@ const STATIC_POST_DATA: StaticPostData[] = [
     category: 'Location Scouting & Field Guides',
     readingTime: '6–8 min',
     lastVerified: '2026-05-29',
-    metaTitle: 'Filming Lalibela: Sacred Spaces & Cultural Protocols | Sawla Films',
+    metaTitle: 'Filming Lalibela: Sacred Spaces & Protocols | Sawla Films',
     metaDescription: 'Guide to filming in Lalibela covering heritage access, low-light interiors, cultural protocols and local coordination.',
     primaryKeyword: 'filming Lalibela Ethiopia',
     author: 'Mekuria Worku',
@@ -178,7 +180,7 @@ const STATIC_POST_DATA: StaticPostData[] = [
     category: 'Insider Fixer Reports',
     readingTime: '6–7 min',
     lastVerified: '2026-05-29',
-    metaTitle: 'How Fixers Solve Problems in Ethiopia: Field Decisions | Sawla Films',
+    metaTitle: 'How Fixers Solve Problems in Ethiopia | Sawla Films',
     metaDescription: 'Inside account of how experienced Ethiopia fixers handle permit delays, access changes, and on-ground decisions that protect shoot days.',
     primaryKeyword: 'Ethiopia film fixer',
     author: 'Meti Tadele',
@@ -186,7 +188,96 @@ const STATIC_POST_DATA: StaticPostData[] = [
     fallbackSlug: 'img-20140101-064257-1',
     
   },
+  {
+    slug: 'cop32-accreditation-vs-filming-permission-ethiopia',
+    category: 'Permits, Customs & Compliance',
+    readingTime: '8–9 min',
+    lastVerified: '2026-12-16',
+    metaTitle: 'COP32 Accreditation vs Filming Permission in Ethiopia',
+    metaDescription: 'A COP32 badge and an Ethiopian filming permission are separate. What each covers, who issues it and how to plan both for an Addis Ababa shoot.',
+    primaryKeyword: 'COP32 media accreditation Ethiopia',
+    author: 'Endegena Tsegaye',
+    imageSlug: 'sawla-films-south-korean-broadcast-crew-st-mary-of-zion-axum-religious-documentary',
+    fallbackSlug: 'gallery-image-16-41-06-8',
+  },
+  {
+    slug: 'climate-stories-to-film-in-ethiopia',
+    category: 'Location Scouting & Field Guides',
+    readingTime: '10–12 min',
+    lastVerified: '2026-12-16',
+    metaTitle: 'Climate Stories to Film in Ethiopia: 7 Ideas for COP32',
+    metaDescription: 'Seven climate stories to film in Ethiopia, from electric taxis in Addis Ababa to wild coffee forests in Kafa, with timing, access and planning notes.',
+    primaryKeyword: 'climate stories Ethiopia',
+    author: 'Ababe Gizachew',
+    imageSlug: 'arabica-coffee-cherries-harvest-kaffa-region-documentary-filming-ethiopiajpg',
+    fallbackSlug: 'gallery-image-16-40-57-2',
+  },
+  {
+    slug: 'filming-international-conferences-addis-ababa',
+    category: 'Insider Fixer Reports',
+    readingTime: '10–12 min',
+    lastVerified: '2026-12-16',
+    metaTitle: 'Filming Conferences in Addis Ababa: ACS2 & CPHIA Lessons',
+    metaDescription: 'Accreditation, permits, customs, transport, recces and contributor consent: how Sawla Films supported four organisations at ACS2 and CPHIA 2026 in Addis Ababa.',
+    primaryKeyword: 'conference filming Addis Ababa',
+    author: 'Ababe Gizachew and Endegena Tsegaye',
+    imageSlug: 'sawla-films-local-crew-network-on-camera-interview-translation-ethiopiajpg',
+    fallbackSlug: 'gallery-image-16-40-59-4',
+  },
+  {
+    slug: 'filming-timket-ethiopia',
+    category: 'Location Scouting & Field Guides',
+    readingTime: '10–12 min',
+    lastVerified: '2026-12-17',
+    metaTitle: 'Filming Timket (Timkat) in Ethiopia: 2027 Producer Guide',
+    metaDescription: 'Timket 2027 is on 18–19 January. Dates, where to film, permits, church etiquette, crowd safety and kit for crews filming Ethiopian Epiphany.',
+    primaryKeyword: 'filming Timket Ethiopia',
+    author: 'Endegena Tsegaye',
+    imageSlug: 'sawla-films-timket-tabot-jan-meda-addis-ababa-broadcast-event-logisticsjpg',
+    fallbackSlug: 'gallery-image-16-41-06-16',
+  },
+  {
+    slug: 'filming-omo-valley-ethiopia',
+    category: 'Location Scouting & Field Guides',
+    readingTime: '11–13 min',
+    lastVerified: '2026-12-17',
+    metaTitle: "Filming in the Omo Valley, Ethiopia: Producer's Guide",
+    metaDescription: "How to film in Ethiopia's Omo Valley: access via Jinka, seasons, permits, community consent, ethics and logistics, from a fixer with five Omo productions.",
+    primaryKeyword: 'filming Omo Valley Ethiopia',
+    author: 'Ababe Gizachew',
+    imageSlug: 'sawla-films-documentary-crew-kara-tribe-omo-river-banks-ethiopiajpg',
+    fallbackSlug: 'gallery-image-16-40-58',
+  },
+  {
+    slug: 'ethiopia-journalist-visa-media-accreditation',
+    category: 'Permits, Customs & Compliance',
+    readingTime: '9–11 min',
+    lastVerified: '2026-12-17',
+    metaTitle: 'Ethiopia Journalist Visa & Media Permit: Guide for Crews',
+    metaDescription: 'How foreign journalists and film crews get an Ethiopian Media Authority permit and journalist visa: the order, documents, a 3–4 week timeline and pitfalls.',
+    primaryKeyword: 'Ethiopia journalist visa',
+    author: 'Endegena Tsegaye',
+    imageSlug: 'dr-berhane-asfaw-paleoanthropologist-documentary-interview-hominid-fossils-addis-ababa-ethiopiajpg',
+    fallbackSlug: 'img-7002',
+  },
+  {
+    slug: 'ethiopian-festival-calendar-2027-filming',
+    category: 'Location Scouting & Field Guides',
+    readingTime: '10–12 min',
+    lastVerified: '2026-12-17',
+    metaTitle: 'Ethiopian Festival Calendar 2027: Dates for Film Crews',
+    metaDescription: 'Ethiopian festivals in 2027 with dates: Genna, Timket, Fasika, Meskel, Irreecha, Fichee, Kulubi and Eid, plus where to film them and how far ahead to plan.',
+    primaryKeyword: 'Ethiopian festival calendar 2027',
+    author: 'Ababe Gizachew',
+    imageSlug: 'genna-ethiopian-christmas-festival-crowd-documentary-filming-lalibelajpg',
+    fallbackSlug: 'gallery-image-16-40-58-2',
+  },
 ]
+
+/** Photo names used by articles, so each gets a JPEG link preview (see /share/[file]) */
+export function getBlogImageNames(): string[] {
+  return Array.from(new Set(STATIC_POST_DATA.map((d) => getGalleryImage(d.imageSlug, d.fallbackSlug).name)))
+}
 
 function getStaticData(slug: string): StaticPostData | undefined {
   return STATIC_POST_DATA.find((d) => d.slug === slug)
@@ -201,6 +292,7 @@ function getGalleryImage(slugQuery: string, fallbackSlug: string): BlogImage {
   
   const activeSlug = rec.labelName || rec.slug;
   return {
+    name: activeSlug,
     src: `/assets/images/${activeSlug}/${activeSlug}-medium.webp`,
     srcFull: `/assets/images/${activeSlug}/${activeSlug}-full.webp`,
     thumb: `/assets/images/${activeSlug}/${activeSlug}-thumb.avif`,
@@ -245,7 +337,11 @@ function buildBody(raw: string): string {
     }
   }
   if (bodyStart === -1) return raw
-  let body = lines.slice(bodyStart).join('\n')
+  // The producer summary is shown in its own box above the article, so leave it out of the body
+  let body = lines
+    .slice(bodyStart)
+    .filter((line) => !/^>\s*\*\*Producer Summary:\*\*/.test(line))
+    .join('\n')
   for (const heading of STRIP_SECTIONS) {
     const re = new RegExp(`## ${heading}[\\s\\S]*?(?=\n## |$)`, 'g')
     body = body.replace(re, '')
@@ -255,7 +351,14 @@ function buildBody(raw: string): string {
 
 async function renderMarkdown(md: string): Promise<string> {
   const result = await remark().use(remarkGfm).use(remarkHtml, { sanitize: false }).process(md)
-  return result.toString()
+  // Checklist items render as drawn boxes, not form checkboxes (which screen readers announce as unlabelled fields)
+  return result
+    .toString()
+    .replace(/<input type="checkbox" checked disabled>\s?/g, '<span class="task-box task-box--done" aria-hidden="true"></span>')
+    .replace(/<input type="checkbox" disabled>\s?/g, '<span class="task-box" aria-hidden="true"></span>')
+    // Wide tables scroll sideways on phones instead of pushing the page wider
+    .replace(/<table>/g, '<div class="table-scroll" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>')
+    .replace(/<\/table>/g, '</table></div>')
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────

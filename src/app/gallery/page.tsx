@@ -3,14 +3,14 @@ import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { PremiumImage } from '@/components/ui/PremiumImage';
 import galleryData from '@/data/gallery.json';
 import { GalleryRecord, FullMediaRecord } from '@/types/gallery';
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
-  title: 'Gallery | Sawla Films Ethiopia',
+  title: 'Ethiopia Filming Locations Gallery | Sawla Films',
   description: 'Explore our comprehensive location and production gallery featuring landscapes, cultural documentation, aerials, and our film crews in action across Ethiopia.',
   alternates: { canonical: '/gallery' },
-  openGraph: {
-    url: '/gallery',
-  }
+  ...shareMetadata('/gallery'),
 };
 
 export default function GalleryPage() {
@@ -28,7 +28,7 @@ export default function GalleryPage() {
         }
       };
     });
-  const imageRecord = items.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-59-9' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-59-9') || items[0];
+  const imageRecord = items.find(item => item.labelName === SHARE_IMAGES['/gallery'].name) || items[0];
 
   return (
     <div className="min-h-screen bg-ink pt-[120px] pb-24 relative">
@@ -46,7 +46,7 @@ export default function GalleryPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
           </>
         )}

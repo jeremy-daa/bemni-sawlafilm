@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { GalleryRecord, GalleryCategory } from '@/types/gallery';
 import { PremiumImage } from '@/components/ui/PremiumImage';
 import { clsx } from 'clsx';
+import { galleryPath } from '@/lib/galleryPaths';
 
 const CATEGORIES: { label: string; value: GalleryCategory | 'all' }[] = [
   { label: 'All', value: 'all' },
@@ -49,7 +50,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               className={clsx(
                 'text-[11px] font-medium tracking-[0.08em] uppercase px-4 py-2 rounded-[2px] transition-all duration-300',
                 activeCategory === cat.value
-                  ? 'bg-ember text-white'
+                  ? 'bg-ember text-ink'
                   : 'bg-transparent text-white/50 hover:text-white hover:bg-white/5'
               )}
             >
@@ -97,7 +98,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
             return (
               <Link
                 key={item.id}
-                href={`/gallery/${item.labelName || item.slug}`}
+                href={galleryPath(item)}
                 className={`group relative block w-full h-full overflow-hidden bg-ink rounded-[2px] ${spanClasses}`}
               >
                 <PremiumImage
@@ -113,9 +114,9 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                   <span className="text-ember text-[10px] font-medium tracking-[0.15em] uppercase mb-1.5 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100 ease-out">
                     {item.category}
                   </span>
-                  <h3 className="text-white text-[18px] font-serif leading-tight transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75 ease-out">
+                  <h2 className="text-white text-[18px] font-serif leading-tight transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75 ease-out">
                     {item.subcategory}
-                  </h3>
+                  </h2>
                   {item.landmark !== 'Unknown' && (
                     <p className="text-white/60 text-[12px] font-light mt-1.5 flex items-center gap-1.5 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-150 ease-out">
                       <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">

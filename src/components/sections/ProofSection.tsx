@@ -189,9 +189,9 @@ export function ProofSection() {
               Shared carefully.<br />Proven in the field.
             </h2>
             <p className="text-[13px] font-light text-white/45 leading-[1.8] mb-3">
-              Our team has supported or coordinated work connected with international broadcasters
-              and production companies, including projects associated with Netflix, NHK, BBC, Al
-              Jazeera, and KBS.
+              Our team has supported productions for Netflix (Into the Inferno), NHK, France
+              Télévisions, Keshet and KBS, and crews at the Second Africa Climate Summit and
+              CPHIA 2026 in Addis Ababa.
             </p>
             <p className="text-[11px] font-light text-white/25 italic mb-5">
               References and further details are shared privately where appropriate and subject to applicable NDAs.

@@ -13,23 +13,25 @@ const labelBase =
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <div>
-      <label className={labelBase}>
+    <label className="block">
+      <span className={labelBase}>
         {label}
-        {required && <span className="text-ember ml-0.5">*</span>}
-      </label>
+        {required && <span className="text-ember-ink ml-0.5" aria-hidden="true">*</span>}
+      </span>
       {children}
-    </div>
+    </label>
   )
 }
 
 export function ContactForm() {
   const router = useRouter()
   const [state, setState] = useState<State>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setState('submitting')
+    setErrorMsg('')
 
     const formData = new FormData(e.currentTarget)
     const data = Object.fromEntries(formData.entries())
@@ -41,16 +43,28 @@ export function ContactForm() {
         body: JSON.stringify(data),
       })
 
-      if (!res.ok) throw new Error('Failed to send')
+      if (!res.ok) {
+        // Show the server's own message for problems the visitor can fix
+        // (invalid email, missing details, too many attempts).
+        let msg = ''
+        if (res.status === 400 || res.status === 429) {
+          try { msg = (await res.json())?.message ?? '' } catch {}
+          if (msg === 'Spam detected') msg = ''
+        }
+        setErrorMsg(msg || "We couldn't send your message just now. Please try again, or email production@ethiopiafilmfixer.com or message us on WhatsApp.")
+        setState('error')
+        return
+      }
       router.push('/thank-you')
     } catch (err) {
       console.error(err)
+      setErrorMsg("We couldn't send your message just now. Please try again, or email production@ethiopiafilmfixer.com or message us on WhatsApp.")
       setState('error')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5">
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Name and role" required>
@@ -120,23 +134,21 @@ export function ContactForm() {
         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="text-[10px] font-light text-silver/70 italic leading-[1.6]">
-        All enquiries are handled confidentially. NDA-safe by default.
+      <p className="text-[10px] font-light text-stone italic leading-[1.6]">
+        All enquiries are handled confidentially. We sign an NDA on request.
       </p>
 
       <button
         type="submit"
         disabled={state === 'submitting'}
-        className="w-full bg-ember text-white text-[12px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-px"
+        className="w-full bg-ember text-ink text-[12px] font-medium tracking-[0.08em] uppercase px-6 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:-translate-y-px"
       >
         {state === 'submitting' ? 'Sending…' : 'Send message'}
       </button>
 
-      {state === 'error' && (
-        <p className="text-[12px] text-ember text-center">
-          Something went wrong. Please try again or contact us directly on WhatsApp.
-        </p>
-      )}
+      <p role="alert" aria-live="assertive" className="text-[12px] text-ember-ink text-center min-h-[1em]">
+        {state === 'error' ? errorMsg : ''}
+      </p>
     </form>
   )
 }

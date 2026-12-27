@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import { SITE } from '@/lib/constants'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Sawla Films Ethiopia',
   description: 'Privacy policy and data handling procedures for Sawla Films Ethiopia.',
   alternates: { canonical: '/privacy-policy' },
-  openGraph: {
-    url: '/privacy-policy',
-  }
+  ...shareMetadata('/privacy-policy'),
 }
 
 export default function PrivacyPolicyPage() {
@@ -40,7 +39,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="font-serif font-light text-[24px] text-ink mb-4">3. Confidentiality and NDA Compliance</h2>
           <p className="text-[14px] font-light text-steel leading-[1.8] mb-6">
-            We treat all production details as strictly confidential. Sawla Films operates under a default Non-Disclosure Agreement (NDA) policy for all incoming requests. Your project details, talent movements, and proprietary information will never be shared with third parties without your explicit consent, except where required by Ethiopian authorities for the sole purpose of securing necessary permits and clearances.
+            We treat all production details as strictly confidential by default, and we sign a project Non-Disclosure Agreement (NDA) when a client requests one. Your project details, talent movements, and proprietary information will never be shared with third parties without your explicit consent, except where required by Ethiopian authorities for the sole purpose of securing necessary permits and clearances.
           </p>
 
           <h2 className="font-serif font-light text-[24px] text-ink mb-4">4. Data Retention</h2>

@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Local Crew, Translators & Cultural Liaisons in Ethiopia | Sawla Films',
-  description: 'Handpicked regional support for crews that need more than translation. Trusted translators, cultural liaisons, fixers, and production assistants across Ethiopia.',
+  title: 'Local Crew & Translators in Ethiopia | Sawla Films',
+  description: 'Local crew, interview interpreters and cultural liaisons arranged for film crews in Ethiopia: camera, sound, drivers and fixers who know the ground.',
   alternates: { canonical: '/local-crew-translators-ethiopia' },
-  openGraph: {
-    url: '/local-crew-translators-ethiopia',
-  }
+  ...shareMetadata('/local-crew-translators-ethiopia'),
 }
 
 export default function LocalCrewPage() {
@@ -115,6 +114,7 @@ export default function LocalCrewPage() {
         'Type of support needed: translator, interpreter, fixer, cultural liaison, production assistant, runner, field coordinator, local crew, or combined support.',
         'Whether support is needed for scouting, permits, pre-production, shoot days, or post-shoot follow-up.',
       ]}
+      reading={[{ label: "Filming in the Omo Valley, Ethiopia: A Producer's Guide", href: '/blog/filming-omo-valley-ethiopia' }]}
       related={[
         { label: 'On-Ground Fixing', href: '/on-ground-fixer-ethiopia' },
         { label: 'Location Scouting & Recce', href: '/location-scouting-ethiopia' },

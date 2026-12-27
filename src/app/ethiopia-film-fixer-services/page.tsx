@@ -8,26 +8,27 @@ import { serviceHubSchema } from '@/lib/schema'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
-  title: 'Film Fixer Services in Ethiopia | Sawla Films',
-  description: 'Full-service Ethiopia film fixer for international productions: permits, drone, customs, logistics, scouting, crew, security, on-ground fixing, and VIP handling.',
+  title: 'Film Fixer & Production Services in Ethiopia | Sawla Films',
+  description: 'Every production service a foreign crew needs in Ethiopia: filming permits, drones, customs, logistics, scouting, local crew, security and shoot-day fixing.',
   alternates: { canonical: '/ethiopia-film-fixer-services' },
-  openGraph: {
-    url: '/ethiopia-film-fixer-services',
-  }
+  ...shareMetadata('/ethiopia-film-fixer-services'),
 }
 
 const ALL_SERVICES = [
   { num:'01', title:'Filming Permits & Compliance',          desc:'Federal, regional, and location approvals including heritage sites, restricted areas, and community consent where required.',                                         href:'/filming-permits-ethiopia' },
   { num:'02', title:'Drone Permits & Aerial Coordination',   desc:'Drone permission planning, restriction checks, documentation support, and aerial coordination where approvals are required and operationally possible.',               href:'/drone-permits-ethiopia' },
-  { num:'03', title:'Customs & Equipment Import',            desc:'ATA Carnet or temporary import planning, equipment documentation, Bole Airport clearance coordination, and gear tracking.',                                           href:'/customs-clearance-film-equipment-ethiopia' },
+  { num:'03', title:'Customs & Equipment Import',            desc:'Temporary import planning, equipment documentation, Bole Airport clearance coordination, and gear tracking.',                                           href:'/customs-clearance-film-equipment-ethiopia' },
   { num:'04', title:'Production Logistics',                  desc:'4×4 transport, routing, accommodation, fuel planning, remote field support, and practical contingencies for changing conditions.',                                    href:'/production-logistics-ethiopia' },
   { num:'05', title:'Location Scouting & Recce',             desc:'Permission-aware scouting, recce notes, visual references, access checks, seasonal considerations, and producer-ready briefing materials.',                          href:'/location-scouting-ethiopia' },
   { num:'06', title:'Local Crew, Translators & Liaison',     desc:'Trusted local crew, fixers, assistants, translators, and cultural liaisons selected for judgment, reliability, and discretion.',                                     href:'/local-crew-translators-ethiopia' },
   { num:'07', title:'Security & Sensitive Region',           desc:'Movement planning, access protocols, authority coordination, and practical risk reduction for complex or access-sensitive locations.',                                href:'/filming-security-access-ethiopia' },
   { num:'08', title:'On-Ground Fixing (Shoot Days)',         desc:'Call sheet coordination, local liaison, access management, rapid updates, and real-time problem solving during shoot days.',                                         href:'/on-ground-fixer-ethiopia' },
   { num:'09', title:'VIP / Celebrity Handling',             desc:'Discreet, privacy-first support for celebrity-led, high-profile, reality, branded, and VIP production requirements.',                                               href:'/vip-celebrity-handling-ethiopia' },
+  { num:'10', title:'Summit & Conference Filming',          desc:'Accreditation paperwork, journalist visa letters, customs, transport, recces and off-site stories for crews at international conferences in Addis Ababa.',                href:'/summit-conference-filming-addis-ababa' },
 ]
 
 const STEPS = [
@@ -52,7 +53,7 @@ export default function ServicesHubPage() {
     });
 
   const record = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-30' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-30') || records[0];
-  const heroRecord = records.find(item => item.slug === 'fiml-crew-in-action-upscaled-photogrid' || item.labelName === 'fiml-crew-in-action-upscaled-photogrid') || records[1];
+  const heroRecord = records.find(item => item.labelName === SHARE_IMAGES['/ethiopia-film-fixer-services'].name) || records[1];
 
   return (
     <div className="min-h-screen">
@@ -71,7 +72,7 @@ export default function ServicesHubPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -91,7 +92,7 @@ export default function ServicesHubPage() {
             We do not sell shortcuts. We give producers clarity before arrival, practical preparation on the ground, and steady coordination when conditions change.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
-            <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+            <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
               Request a Fixer / Get a Quote
             </Link>
             <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/70 border border-white/20 text-[11px] font-medium tracking-[0.06em] uppercase px-5 py-3 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
@@ -126,7 +127,7 @@ export default function ServicesHubPage() {
       <section className="bg-cream py-16" aria-labelledby="services-grid-title">
         <div className="max-w-[1240px] mx-auto px-[clamp(20px,4vw,48px)]">
           <h2 id="services-grid-title" className="font-serif font-light text-ink text-display-md mb-10 tracking-[-0.02em]">
-            Nine core services
+            Ten core services
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {ALL_SERVICES.map((svc) => (
@@ -135,10 +136,10 @@ export default function ServicesHubPage() {
                 href={svc.href}
                 className="group relative bg-warm border border-black/[0.07] border-t-[2px] border-t-ember rounded-[3px] p-5 hover:-translate-y-[3px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] transition-all duration-250 block"
               >
-                <span className="block font-serif text-[11px] text-ember italic mb-3">{svc.num}</span>
+                <span className="block font-serif text-[12px] text-ember-ink italic mb-3">{svc.num}</span>
                 <h3 className="text-[13px] font-medium text-ink mb-2 leading-[1.3]">{svc.title}</h3>
-                <p className="text-[12px] font-light text-silver leading-[1.65] mb-4">{svc.desc}</p>
-                <span className="text-[10px] font-medium text-ember tracking-[0.06em] uppercase arrow-link">View service</span>
+                <p className="text-[13px] font-light text-stone leading-[1.65] mb-4">{svc.desc}</p>
+                <span className="text-[11px] font-medium text-ember-ink tracking-[0.06em] uppercase arrow-link">View service</span>
               </Link>
             ))}
           </div>
@@ -214,7 +215,7 @@ export default function ServicesHubPage() {
               Send dates, regions, crew size, subject matter, equipment list, and whether drone filming is planned. We will respond with clear next steps and realistic timing.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

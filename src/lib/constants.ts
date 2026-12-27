@@ -15,10 +15,10 @@ export const SITE = {
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 export const STATS = [
-  { number: '12',  label: 'Regional states covered' },
+  { number: '12',  label: 'Regional states we plan across' },
   { number: '7',   label: 'Working languages' },
   { number: '4',   label: 'Continents — intl. broadcasts' },
-  { number: 'NDA', label: 'Safe by default' },
+  { number: 'NDA', label: 'Signed on request' },
 ] as const
 
 // ─── Quick Answers ────────────────────────────────────────────────────────────
@@ -33,7 +33,7 @@ export const QA_ITEMS = [
   },
   {
     q: 'Can you help with customs and equipment import?',
-    a: 'Yes. ATA Carnet guidance, temporary import planning, manifest preparation, and airport clearance. Film equipment customs in Ethiopia requires clean documentation and advance coordination — we provide structured support to reduce delays.',
+    a: 'Yes. Temporary import planning, manifest preparation, and airport clearance. Ethiopia is not part of the ATA Carnet system, so we prepare the local temporary import route before you fly. Film equipment customs in Ethiopia requires clean documentation and advance coordination — we provide structured support to reduce delays.',
   },
   {
     q: 'How much does a film fixer cost in Ethiopia?',
@@ -53,7 +53,7 @@ export const QA_ITEMS = [
   },
   {
     q: 'Where in Ethiopia do you operate?',
-    a: 'Across all 12 regional states — including Afar, Omo Valley, Tigray, Somali Regional State, Gambela, and Addis Ababa. Access-sensitive regions are planned subject to current permissions, security conditions, and local authority guidance.',
+    a: 'Across Ethiopian regional states — including Afar, Omo Valley, Tigray, Somali Regional State, Gambela, and Addis Ababa. Access-sensitive regions are planned subject to current permissions, security conditions, and local authority guidance.',
   },
 ] as const
 
@@ -86,7 +86,7 @@ export const SERVICES = [
   {
     num: '05',
     title: 'Customs and equipment handling',
-    desc: 'ATA Carnet and temporary import support, manifest preparation, airport clearance planning, and local equipment rental connections.',
+    desc: 'Temporary import planning, manifest preparation, airport clearance planning, and local equipment rental connections.',
     href: '/customs-clearance-film-equipment-ethiopia',
   },
   {
@@ -138,7 +138,7 @@ export const GUIDE_CARDS = [
   {
     tag: 'Equipment',
     title: 'Bringing film equipment to Ethiopia',
-    desc: 'ATA Carnet, temporary import, manifests, and what to prepare before you arrive at Bole International Airport.',
+    desc: 'Temporary import, manifests, why an ATA Carnet does not apply, and what to prepare before you arrive at Bole International Airport.',
     href: '/bringing-film-equipment-to-ethiopia',
   },
   {
@@ -170,7 +170,7 @@ export const WHY_ITEMS = [
   },
   {
     title: 'Nationwide coverage with access awareness',
-    desc: 'We support planning across all 12 regional states — Afar, Omo, the highlands, sacred sites, urban Addis Ababa, and access-sensitive regions — subject to current permissions and conditions.',
+    desc: 'We support planning across Ethiopian regions — Afar, Omo, the highlands, sacred sites, urban Addis Ababa, and access-sensitive regions — subject to current permissions and conditions.',
     proof: 'We have coordinated logistics in regions requiring specialist local knowledge, diplomatic awareness, and multi-authority permit stacking.',
   },
   {
@@ -294,6 +294,7 @@ export const NAV_SERVICES = [
   { label: 'Local Crew, Translators & Liaison',    href: '/local-crew-translators-ethiopia' },
   { label: 'Security & Access Coordination',       href: '/filming-security-access-ethiopia' },
   { label: 'On-Ground Fixing',                     href: '/on-ground-fixer-ethiopia' },
+  { label: 'Summit & Conference Filming',          href: '/summit-conference-filming-addis-ababa' },
   { label: 'VIP & Celebrity Handling',             href: '/vip-celebrity-handling-ethiopia' },
 ] as const
 
@@ -316,6 +317,7 @@ export const FOOTER_SERVICES = [
   { label: 'Customs support',     href: '/customs-clearance-film-equipment-ethiopia' },
   { label: 'Local crew',          href: '/local-crew-translators-ethiopia' },
   { label: 'On-ground fixing',    href: '/on-ground-fixer-ethiopia' },
+  { label: 'Conference filming',  href: '/summit-conference-filming-addis-ababa' },
   { label: 'VIP handling',        href: '/vip-celebrity-handling-ethiopia' },
 ] as const
 

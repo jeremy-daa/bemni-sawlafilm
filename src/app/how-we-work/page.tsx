@@ -4,15 +4,14 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { SITE } from '@/lib/constants'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageSchema } from '@/lib/schema'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'How Sawla Films Works | Ethiopia Film Fixer Process',
   description:
     'How Sawla Films approaches film fixing in Ethiopia: feasibility, permit planning, logistics build, and shoot-day coordination. Honest, practical, field-tested.',
   alternates: { canonical: '/how-we-work' },
-  openGraph: {
-    url: '/how-we-work',
-  }
+  ...shareMetadata('/how-we-work'),
 }
 
 const PHASES = [
@@ -61,14 +60,14 @@ const PHASES = [
     body: [
       'Logistics in Ethiopia is not a booking task. It is a design task. A route that looks straightforward on a map can be significantly more complex when real road conditions, altitudes, seasonal access, fuel availability, community timing, ceremony windows, domestic flight schedules, equipment volumes, and local coordination are factored in.',
       'We build the logistics plan to match the production reality: transport types matched to the terrain, accommodation chosen for the route and crew expectations, field support mapped to where it is needed, airport handling coordinated with shoot-day timing, and contingency options identified before they become emergencies.',
-      'Customs and equipment planning runs alongside logistics. Clearance timing, temporary import documentation, carnet review where relevant, and airport coordination at Bole International are aligned with the first filming day, not handled as a separate administrative process.',
+      'Customs and equipment planning runs alongside logistics. Clearance timing, temporary import documentation, and airport coordination at Bole International are aligned with the first filming day, not handled as a separate administrative process.',
       'Through Sawla Tours, we can extend logistics to expedition-level remote support: specialist vehicles, mobile camps, fuel runs, water, communications, and field team coordination for remote shoots in Danakil, Omo, Simien, Bale, Gambela, and other expedition-grade locations.',
     ],
     checklist: [
       'Design the transport plan: vehicle types, driver briefing, routing, convoy logic, timing buffers.',
       'Confirm accommodation matched to route, crew expectations, and budget level.',
       'Coordinate airport arrivals, meet-and-assist, domestic flights, and departure logistics.',
-      'Plan equipment customs clearance, temporary import, and carnet review.',
+      'Plan equipment customs clearance and temporary import.',
       'Confirm local crew, translators, cultural liaisons, and any specialist field support.',
       'Build contingency options for weather, access changes, road conditions, and schedule shifts.',
     ],
@@ -116,8 +115,8 @@ const PRINCIPLES = [
     body: 'The best measure of our work is a production where everything runs cleanly and the fixer barely needs to be noticed. We aim for that. When it becomes complicated, we become visible.',
   },
   {
-    title: 'NDA-safe by default',
-    body: 'All production details — schedules, locations, subject matter, talent, client names — are handled as confidential. We do not share, discuss, or reference production information without explicit confirmation.',
+    title: 'Confidential by default',
+    body: 'All production details — schedules, locations, subject matter, talent, client names — are handled as confidential. We do not share, discuss, or reference production information without explicit confirmation, and we sign an NDA whenever a client asks.',
   },
 ]
 
@@ -160,7 +159,7 @@ export default function HowWeWorkPage() {
               We keep production clean by working in parallel, not in sequence.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <Link href="/ethiopia-film-fixer-services" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[11px] font-medium uppercase px-5 py-3 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
@@ -180,10 +179,10 @@ export default function HowWeWorkPage() {
               {/* Phase label */}
               <div className="lg:col-span-1">
                 <div className="flex items-center gap-4 mb-4">
-                  <span className="font-serif text-[52px] font-light text-ember/20 leading-none">{phase.n}</span>
+                  <span className="font-serif text-[52px] font-light text-ember-ink/80 leading-none" aria-hidden="true">{phase.n}</span>
                   <div className="w-px h-12 bg-ember/20" aria-hidden="true" />
                   <div>
-                    <p className="text-[9px] font-medium text-ember tracking-[0.14em] uppercase mb-1">Phase {phase.n}</p>
+                    <p className="text-[11px] font-medium text-ember-ink tracking-[0.14em] uppercase mb-1">Phase {phase.n}</p>
                     <h2 className="font-serif font-light text-ink text-[22px] leading-[1.2]">{phase.title}</h2>
                   </div>
                 </div>
@@ -191,7 +190,7 @@ export default function HowWeWorkPage() {
 
                 {/* Checklist */}
                 <div className="bg-ink rounded-[3px] p-5">
-                  <p className="text-[9px] font-medium text-ember tracking-[0.12em] uppercase mb-3">What we deliver in this phase</p>
+                  <p className="text-[11px] font-medium text-ember tracking-[0.12em] uppercase mb-3">What we deliver in this phase</p>
                   <ul className="space-y-2">
                     {phase.checklist.map((item) => (
                       <li key={item} className="flex gap-2.5 items-start">
@@ -257,7 +256,7 @@ export default function HowWeWorkPage() {
               Share your project type, dates, regions, crew size, and any access, permit, or sensitivity considerations. We will respond with an honest feasibility assessment and clear next steps.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

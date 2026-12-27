@@ -3,15 +3,15 @@ import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import { GuidePageLayout } from '@/components/shared/GuidePageLayout'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
-  title: 'Ethiopia Film Production Costs | Budget Guide for International Crews',
+  title: 'Ethiopia Film Production Costs | Budget Guide for Crews',
   description:
     'A practical guide to Ethiopia film production costs: what drives budgets for permits, logistics, crew, drones, customs, and remote field operations.',
   alternates: { canonical: '/ethiopia-film-production-costs' },
-  openGraph: {
-    url: '/ethiopia-film-production-costs',
-  }
+  ...shareMetadata('/ethiopia-film-production-costs'),
 }
 
 export default function ProductionCostsPage() {
@@ -28,7 +28,7 @@ export default function ProductionCostsPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-38-3' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-38-3') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/ethiopia-film-production-costs'].name) || records[0];
 
   return (
     <GuidePageLayout
@@ -160,8 +160,8 @@ export default function ProductionCostsPage() {
                 },
               ].map((item) => (
                 <div key={item.level} className="bg-warm border border-black/[0.07] rounded-[3px] p-4 border-t-2 border-t-ember">
-                  <p className="text-[11px] font-medium text-ember tracking-[0.06em] uppercase mb-2">{item.level}</p>
-                  <p className="text-[11px] font-light text-silver mb-2 italic">{item.examples}</p>
+                  <p className="text-[11px] font-medium text-ember-ink tracking-[0.06em] uppercase mb-2">{item.level}</p>
+                  <p className="text-[11px] font-light text-stone mb-2 italic">{item.examples}</p>
                   <p className="text-[12px] font-light text-steel leading-[1.6]">{item.drivers}</p>
                 </div>
               ))}

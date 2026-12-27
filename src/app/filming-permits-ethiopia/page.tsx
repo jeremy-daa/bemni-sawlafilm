@@ -4,14 +4,13 @@ import { ServicePageLayout } from '@/components/shared/ServicePageLayout'
 import { PremiumImage } from '@/components/ui/PremiumImage'
 import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Filming Permits in Ethiopia | Film Approvals & Compliance',
-  description: 'Plan filming permits in Ethiopia with clear approval mapping, federal and regional coordination, heritage access, sensitive-location guidance, and practical timelines.',
+  description: 'Filming permits in Ethiopia for foreign crews: Ethiopian Media Authority permits, media visas, location permissions and realistic lead times.',
   alternates: { canonical: '/filming-permits-ethiopia' },
-  openGraph: {
-    url: '/filming-permits-ethiopia',
-  }
+  ...shareMetadata('/filming-permits-ethiopia'),
 }
 
 export default function FilmingPermitsPage() {
@@ -110,6 +109,10 @@ export default function FilmingPermitsPage() {
         'Subject matter, interview themes, sensitive topics, or high-profile elements.',
         'Distribution type: broadcast, streaming, theatrical, NGO, commercial, or independent.',
         'Any existing contacts, contributor agreements, or prior approvals.',
+      ]}
+      reading={[
+        { label: 'Filming Permits in Ethiopia: Producer Checklist and Timeline', href: '/blog/filming-permits-ethiopia-producer-checklist' },
+        { label: 'Ethiopia Journalist Visa and Media Permit: A Guide for Foreign Crews', href: '/blog/ethiopia-journalist-visa-media-accreditation' },
       ]}
       related={[
         { label:'Drone Permits & Aerial Coordination', href:'/drone-permits-ethiopia' },

@@ -18,6 +18,8 @@
 
 > **Producer Summary:** Wildlife filming in the Simien Mountains requires altitude-aware scheduling, ranger and local scout coordination, conservation sensitivity, lens planning, camp logistics and realistic expectations around endemic species behavior and weather.
 
+> **Conditions on the ground:** Access and local conditions vary across Ethiopia and can change. Before you lock dates, talk to us: we will give you the most reliable, up-to-date information on each location from our team on the ground. Ethiopian wolves, geladas and other endemic species can also be filmed in the Bale Mountains in Oromia.
+
 ## Key Takeaways
 
 - Altitude acclimatization plan

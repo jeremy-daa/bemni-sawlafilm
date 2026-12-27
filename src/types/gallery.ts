@@ -18,6 +18,8 @@ export interface GalleryRecord {
   mood: string;
   assets: AssetPaths;
   labelName?: string;
+  /** Short page address under /gallery/ (photo files keep labelName) */
+  pageSlug?: string;
   altDescription?: string;
   isLabeled?: boolean;
   flaggedForDeletion?: boolean;

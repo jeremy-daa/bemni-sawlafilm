@@ -6,14 +6,13 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { SITE } from '@/lib/constants'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageSchema } from '@/lib/schema'
+import { shareMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-  title: 'Ethiopia Film Production Blog | Field Guides & Insights | Sawla Films',
+  title: 'Ethiopia Filming Guides & Field Notes | Sawla Films',
   description: 'Practical field guides, permit advice, location intelligence, and production insights for international crews filming in Ethiopia.',
   alternates: { canonical: '/blog' },
-  openGraph: {
-    url: '/blog',
-  }
+  ...shareMetadata('/blog'),
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -119,8 +118,8 @@ export default async function BlogPage() {
 
                   {/* Footer */}
                   <div className="flex items-center justify-between pt-3.5 border-t border-black/[0.06]">
-                    <span className="text-[11px] text-silver font-light">{post.readingTime}</span>
-                    <span className="text-[11px] font-medium text-ember tracking-[0.04em] flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-[11px] text-stone font-light">{post.readingTime}</span>
+                    <span className="text-[11px] font-medium text-ember-ink tracking-[0.04em] flex items-center gap-1 group-hover:gap-2 transition-all">
                       Read →
                     </span>
                   </div>
@@ -153,7 +152,7 @@ export default async function BlogPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
+                className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px"
               >
                 Request a Fixer / Get a Quote
               </Link>

@@ -1,12 +1,15 @@
 import { SITE, NAV_GUIDES, NAV_SERVICES } from '@/lib/constants'
+import { SHARE_IMAGES, photoPath } from './shareImages'
 
 export type SchemaNode = Record<string, unknown>
 
-const SITE_IMAGE = `${SITE.url}/assets/images/og-default-1200x630.jpg`
+const SITE_IMAGE = `${SITE.url}/assets/images/hero-poster.jpg`
 const LOGO = `${SITE.url}/brand/sawla-films-logo.jpg`
 
 const PAGE_LABELS: Record<string, string> = {
   about: 'About',
+  'cop32-ethiopia-2027': 'COP32 Ethiopia 2027',
+  'summit-conference-filming-addis-ababa': 'Summit & Conference Filming',
   blog: 'Field Notes',
   'bringing-film-equipment-to-ethiopia': 'Bringing Film Equipment to Ethiopia',
   'best-time-to-film-in-ethiopia': 'Best Time to Film in Ethiopia',
@@ -51,6 +54,7 @@ export function siteIdentitySchema() {
         '@id': organizationId,
         name: 'Sawla Films',
         alternateName: 'Ethiopia Film Fixer',
+        foundingDate: '2009',
         url: SITE.url,
         email: SITE.email,
         telephone: SITE.whatsapp1,
@@ -68,6 +72,19 @@ export function siteIdentitySchema() {
           addressCountry: 'ET',
         },
         areaServed: { '@type': 'Country', name: 'Ethiopia' },
+        knowsLanguage: ['en', 'am', 'om', 'ti', 'so', 'aa', 'sid'],
+        knowsAbout: [
+          'Film fixing in Ethiopia',
+          'Filming permits in Ethiopia',
+          'Journalist visa and media accreditation support in Ethiopia',
+          'Temporary import and customs clearance of film equipment at Bole International Airport',
+          'Drone filming permits in Ethiopia',
+          'Filming Ethiopian Orthodox festivals: Timket (Epiphany), Genna and Meskel',
+          'Production support at international conferences and summits in Addis Ababa',
+          'NGO and documentary field production in Ethiopia',
+          'Contributor consent and community liaison',
+        ],
+        parentOrganization: { '@type': 'Organization', name: 'Sawla Tours', foundingDate: '2009', url: SITE.sisterSite },
         contactPoint: [
           {
             '@type': 'ContactPoint',
@@ -154,7 +171,11 @@ export function breadcrumbSchemaForPath(pathname: string) {
   const segments = cleanPath.split('/').filter(Boolean)
   const list: { name: string; item: string }[] = [{ name: 'Home', item: SITE.url }]
 
-  if (segments[0] === 'blog' && segments[1]) {
+  if (cleanPath === '/cop32-ethiopia-2027') {
+    // Campaign page sits under the permanent conference service
+    list.push({ name: 'Summit & Conference Filming', item: absoluteUrl('/summit-conference-filming-addis-ababa') })
+    list.push({ name: 'COP32 Ethiopia 2027', item: absoluteUrl(cleanPath) })
+  } else if (segments[0] === 'blog' && segments[1]) {
     list.push({ name: 'Field Notes', item: absoluteUrl('/blog') })
     list.push({ name: titleFromSlug(segments[1]), item: absoluteUrl(cleanPath) })
   } else if (segments.length === 1 && NAV_SERVICES.some((item) => item.href === cleanPath)) {
@@ -183,12 +204,37 @@ export function breadcrumbSchemaForPath(pathname: string) {
   }
 }
 
+/** The page's main photo as a full ImageObject: what it shows, where, and who made it. */
+export function pageImageNode(path: string): SchemaNode | undefined {
+  const img = SHARE_IMAGES[path]
+  if (!img) return undefined
+  const url = absoluteUrl(path)
+  const src = absoluteUrl(photoPath(img.name))
+  return {
+    '@type': 'ImageObject',
+    '@id': `${url}#primaryimage`,
+    url: src,
+    contentUrl: src,
+    width: img.width,
+    height: img.height,
+    caption: img.alt,
+    description: img.alt,
+    contentLocation: { '@type': 'Place', name: img.location },
+    creditText: 'Sawla Films',
+    creator: { '@id': organizationId },
+    copyrightHolder: { '@id': organizationId },
+    copyrightNotice: '© Sawla Films',
+    representativeOfPage: true,
+    inLanguage: 'en',
+  }
+}
+
 export function pageSchema({
   type,
   path,
   name,
   description,
-  image = SITE_IMAGE,
+  image,
 }: {
   type: 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'WebPage'
   path: string
@@ -207,10 +253,9 @@ export function pageSchema({
     description,
     isPartOf: { '@id': websiteId },
     about: { '@id': organizationId },
-    primaryImageOfPage: {
-      '@type': 'ImageObject',
-      url: image,
-    },
+    primaryImageOfPage: image
+      ? { '@type': 'ImageObject', url: image }
+      : pageImageNode(path) ?? { '@type': 'ImageObject', url: SITE_IMAGE },
     inLanguage: 'en',
   }
 }
@@ -231,6 +276,7 @@ export function serviceSchema({
   faqs?: { q: string; a: string }[]
 }) {
   const url = absoluteUrl(`/${slug}`)
+  const pageImage = pageImageNode(`/${slug}`)
   const graph: SchemaNode[] = [
     {
       '@type': 'Service',
@@ -267,6 +313,7 @@ export function serviceSchema({
         url: absoluteUrl(item.href),
       })),
       url,
+      ...(pageImage ? { image: { '@id': pageImage['@id'] } } : {}),
     },
     {
       '@type': 'WebPage',
@@ -276,8 +323,10 @@ export function serviceSchema({
       description,
       isPartOf: { '@id': websiteId },
       about: { '@id': `${url}#service` },
+      ...(pageImage ? { primaryImageOfPage: { '@id': pageImage['@id'] } } : {}),
       inLanguage: 'en',
     },
+    ...(pageImage ? [pageImage] : []),
   ]
 
   if (faqs.length > 0) {
@@ -353,6 +402,7 @@ export function guideArticleSchema({
   faqs?: { q: string; a: string }[]
 }) {
   const url = absoluteUrl(`/${slug}`)
+  const pageImage = pageImageNode(`/${slug}`)
   const graph: SchemaNode[] = [
     {
       '@type': 'Article',
@@ -363,7 +413,7 @@ export function guideArticleSchema({
       mainEntityOfPage: { '@id': `${url}#webpage` },
       author: publisher,
       publisher,
-      image: SITE_IMAGE,
+      image: pageImage ? { '@id': pageImage['@id'] } : SITE_IMAGE,
       inLanguage: 'en',
       articleSection: 'Ethiopia filming guide',
       about: { '@id': organizationId },
@@ -376,8 +426,10 @@ export function guideArticleSchema({
       description,
       isPartOf: { '@id': websiteId },
       about: { '@id': `${url}#article` },
+      ...(pageImage ? { primaryImageOfPage: { '@id': pageImage['@id'] } } : {}),
       inLanguage: 'en',
     },
+    ...(pageImage ? [pageImage] : []),
   ]
 
   if (faqs.length > 0) graph.push(faqPageNode(faqs))

@@ -4,18 +4,25 @@ import galleryData from '@/data/gallery.json'
 import { FullMediaRecord } from '@/types/gallery'
 import { RequestForm }  from './RequestForm'
 import { SITE }        from '@/lib/constants'
+import { campaignFor } from '@/lib/campaigns'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
   title: 'Request a Film Fixer — Get a Quote | Sawla Films Ethiopia',
-  description:
-    'Share your production brief with Sawla Films. We will respond with permit considerations, logistics drivers, access questions, drone restrictions, and a realistic next-step plan.',
+  description: 'Request a quote from Sawla Films, Ethiopia film fixer since 2009. Share your dates, locations and crew size, and we reply within 24 hours.',
   alternates: { canonical: '/request-a-quote' },
-  openGraph: {
-    url: '/request-a-quote',
-  }
+  ...shareMetadata('/request-a-quote'),
 }
 
-export default function RequestPage() {
+export default async function RequestPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  // Only a recognised ?campaign= key is used; anything else shows the normal form.
+  const campaignKey = campaignFor((await searchParams).campaign)?.key ?? null
+
   const records = (galleryData.records as (FullMediaRecord & { flaggedForDeletion?: boolean })[])
     .filter(r => !r.flaggedForDeletion)
     .map(r => {
@@ -29,7 +36,7 @@ export default function RequestPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-44' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-44') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/request-a-quote'].name) || records[0];
 
   return (
     <div className="min-h-screen bg-warm">
@@ -45,8 +52,9 @@ export default function RequestPage() {
               className="w-full h-full object-cover"
               useFullResolution={true}
               sizes="100vw"
+              priority
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         )}
@@ -72,7 +80,7 @@ export default function RequestPage() {
 
           {/* Form — 2/3 width */}
           <div className="lg:col-span-2 bg-white rounded-[6px] shadow-2xl shadow-black/[0.04] border border-black/[0.04] p-6 sm:p-10">
-            <RequestForm />
+            <RequestForm campaignKey={campaignKey} />
           </div>
 
           {/* Sidebar — 1/3 width */}
@@ -121,7 +129,7 @@ export default function RequestPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                     </svg>
                   </span>
-                  <span className="text-[13px] font-light text-steel group-hover:text-ink transition-colors">{SITE.email}</span>
+                  <span className="text-[13px] font-light text-steel group-hover:text-ink transition-colors break-all">{SITE.email}</span>
                 </a>
                 <a
                   href={`https://wa.me/${SITE.whatsapp1Raw}`}
@@ -139,8 +147,8 @@ export default function RequestPage() {
             </div>
 
             {/* NDA note */}
-            <p className="text-[10px] font-light text-silver/70 italic leading-[1.65] px-1">
-              All production details are handled with full confidentiality. NDA-safe by default.
+            <p className="text-[10px] font-light text-stone italic leading-[1.65] px-1">
+              All production details are handled confidentially. We sign an NDA on request.
               References shared privately where appropriate.
             </p>
           </aside>

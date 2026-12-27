@@ -11,6 +11,7 @@ import { JsonLd }           from '@/components/seo/JsonLd'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { siteIdentitySchema } from '@/lib/schema'
 import '@/styles/globals.css'
+import '@/styles/image-focus.css'
 
 /* ── Fonts ─────────────────────────────────────────────────────────────────── */
 const cormorant = Cormorant_Garamond({

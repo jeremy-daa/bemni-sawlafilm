@@ -1,15 +1,92 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { campaignFor } from '@/lib/campaigns'
+
+// ── Abuse protection ──────────────────────────────────────────────
+// Best-effort limit of 5 submissions per IP per 10 minutes. On Vercel each
+// server instance keeps its own count, so this slows bots rather than
+// guaranteeing a hard cap.
+const RATE_WINDOW_MS = 10 * 60 * 1000
+const RATE_MAX = 5
+const recent = new Map<string, number[]>()
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS)
+  hits.push(now)
+  recent.set(ip, hits)
+  if (recent.size > 5000) recent.clear()
+  return hits.length > RATE_MAX
+}
+
+// Everything a visitor types is escaped before it goes into the HTML email,
+// so links, images or markup in a form field are shown as plain text.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function field(raw: Record<string, unknown>, key: string, max = 300): string {
+  const v = raw[key]
+  if (v === undefined || v === null) return ''
+  return escapeHtml(String(v).trim().slice(0, max))
+}
+
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json()
-    const { name, email, phone, company, message, enquiry_type, name_role, dates, crew_size, project_type, stage, regions, brief, equipment, drone, customs, urgency, budget_range, currency, source, notes, _gotcha } = body
+    const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown'
+    if (isRateLimited(ip)) {
+      return NextResponse.json({ message: 'Too many requests. Please try again in a few minutes or email us directly.' }, { status: 429 })
+    }
+
+    const raw = (await request.json()) as Record<string, unknown>
 
     // Simple honeypot check
-    if (_gotcha) {
+    if (raw._gotcha) {
       return NextResponse.json({ message: 'Spam detected' }, { status: 400 })
     }
+
+    const rawEmail = String(raw.email ?? '').trim().slice(0, 254)
+    if (!EMAIL_RE.test(rawEmail)) {
+      return NextResponse.json({ message: 'Please enter a valid email address.' }, { status: 400 })
+    }
+
+    const name = field(raw, 'name', 120)
+    const name_role = field(raw, 'name_role', 160)
+    const email = escapeHtml(rawEmail)
+    const phone = field(raw, 'phone', 60)
+    const company = field(raw, 'company', 160)
+    const message = field(raw, 'message', 5000)
+    const enquiry_type = field(raw, 'enquiry_type', 80)
+    const dates = field(raw, 'dates', 200)
+    const crew_size = field(raw, 'crew_size', 60)
+    const project_type = field(raw, 'project_type', 120)
+    const stage = field(raw, 'stage', 120)
+    const regions = field(raw, 'regions', 400)
+    const brief = field(raw, 'brief', 8000)
+    const equipment = field(raw, 'equipment', 2000)
+    const drone = field(raw, 'drone', 60)
+    const customs = field(raw, 'customs', 60)
+    const urgency = field(raw, 'urgency', 60)
+    const budget_range = field(raw, 'budget_range', 80)
+    const currency = field(raw, 'currency', 10)
+    const source = field(raw, 'source', 120)
+    const notes = field(raw, 'notes', 5000)
+    // Only recognised campaign keys are kept; the email shows the fixed label.
+    const campaignLabel = campaignFor(raw.campaign)?.campaign.label ?? ''
+
+    if (!(name || name_role) || !(message || brief)) {
+      return NextResponse.json({ message: 'Please add your name and a short description of your project.' }, { status: 400 })
+    }
+
+    // Plain-text versions for the subject line and sender name (no line breaks or quotes)
+    const plain = (v: string) => v.replace(/&[a-z#0-9]+;/gi, ' ').replace(/[\r\n"<>]/g, ' ').trim()
 
     // Configure transporter
     const transporter = nodemailer.createTransport({
@@ -24,9 +101,10 @@ export async function POST(request: Request) {
 
     // Determine if it's a contact enquiry or a full production brief
     const isDetailedRequest = !!brief || !!project_type
-    const subject = isDetailedRequest 
-      ? `[New Brief] ${project_type} - ${name_role || name}`
-      : `[Contact] Enquiry from ${name}`
+    const subjectBase = isDetailedRequest
+      ? `[New Brief] ${plain(project_type)} - ${plain(name_role || name)}`
+      : `[Contact] Enquiry from ${plain(name || name_role)}`
+    const subject = campaignLabel ? `[${campaignLabel}] ${subjectBase}` : subjectBase
 
     // Build the email body
     let emailHtml = `
@@ -39,9 +117,13 @@ export async function POST(request: Request) {
         </div>
 
         <div style="background-color: #070A0D; border: 1px solid rgba(255,255,255,0.04); padding: 25px; border-radius: 3px; margin-bottom: 25px;">
-          <h2 style="color: #F3F1ED; font-size: 18px; font-weight: 400; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 15px;">${subject}</h2>
+          <h2 style="color: #F3F1ED; font-size: 18px; font-weight: 400; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 15px;">${escapeHtml(subject)}</h2>
           
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            ${campaignLabel ? `<tr>
+              <td style="padding: 8px 0; color: #A4ADB5; width: 120px;">Campaign:</td>
+              <td style="padding: 8px 0; color: #D3B03A; font-weight: 600;">${campaignLabel}</td>
+            </tr>` : ''}
             <tr>
               <td style="padding: 8px 0; color: #A4ADB5; width: 120px;">Name/Role:</td>
               <td style="padding: 8px 0; color: #F3F1ED;">${name_role || name}</td>
@@ -123,8 +205,8 @@ export async function POST(request: Request) {
     `
 
     const mailOptions = {
-      from: `"${name_role || name}" <${process.env.EMAIL_USER}>`, // Recommended to send from your own authenticated email
-      replyTo: email,
+      from: `"${plain(name_role || name).slice(0, 80)}" <${process.env.EMAIL_USER}>`, // Recommended to send from your own authenticated email
+      replyTo: rawEmail,
       to: process.env.EMAIL_TO,
       subject: subject,
       html: emailHtml,
@@ -133,8 +215,8 @@ export async function POST(request: Request) {
     await transporter.sendMail(mailOptions)
 
     return NextResponse.json({ message: 'Success' }, { status: 200 })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Email error:', error)
-    return NextResponse.json({ message: 'Failed to send', error: error.message }, { status: 500 })
+    return NextResponse.json({ message: 'Failed to send' }, { status: 500 })
   }
 }

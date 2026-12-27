@@ -18,6 +18,8 @@
 
 > **Producer Summary:** Filming in Lalibela requires more than general permission. Producers must plan around sacred access, daily worship, low-light interiors, fragile heritage conditions, church coordination, festival crowds and respectful behavior inside an active pilgrimage site.
 
+> **Conditions on the ground:** Access and local conditions vary across Ethiopia and can change. Before you lock dates, talk to us: we will give you the most reliable, up-to-date information on each location from our team on the ground.
+
 ## Key Takeaways
 
 - Clear shot list by exterior, interior, interview and ritual sequence

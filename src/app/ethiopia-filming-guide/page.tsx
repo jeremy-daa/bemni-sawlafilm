@@ -7,14 +7,14 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { SITE } from '@/lib/constants'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { pageSchema } from '@/lib/schema'
+import { shareMetadata } from '@/lib/metadata'
+import { SHARE_IMAGES } from '@/lib/shareImages'
 
 export const metadata: Metadata = {
-  title: 'Ethiopia Filming Guide | Permits, Drone, Weather, Costs & Planning',
-  description: 'The practical Ethiopia filming guide for producers. Permits, drone approvals, equipment import, best seasons, production costs, and logistics planning for shoots nationwide.',
+  title: 'Ethiopia Filming Guide: Permits, Drones, Costs & Seasons',
+  description: 'A practical guide to filming in Ethiopia for international producers: permits, drones, customs, seasons, festivals, costs and what to film.',
   alternates: { canonical: '/ethiopia-filming-guide' },
-  openGraph: {
-    url: '/ethiopia-filming-guide',
-  }
+  ...shareMetadata('/ethiopia-filming-guide'),
 }
 
 const GUIDES = [
@@ -48,7 +48,7 @@ export default function FilmingGuideHubPage() {
         }
       };
     });
-  const imageRecord = records.find(item => item.slug === 'whatsapp-image-2026-05-18-at-16-40-38' || item.labelName === 'whatsapp-image-2026-05-18-at-16-40-38') || records[0];
+  const imageRecord = records.find(item => item.labelName === SHARE_IMAGES['/ethiopia-filming-guide'].name) || records[0];
 
   return (
     <div className="min-h-screen">
@@ -59,7 +59,7 @@ export default function FilmingGuideHubPage() {
           path: '/ethiopia-filming-guide',
           name: 'Ethiopia Filming Guide',
           description:
-            'A practical Ethiopia filming guide for producers covering permits, drone approvals, film equipment import, best filming seasons, production costs, and logistics planning for shoots nationwide.',
+            'A practical Ethiopia filming guide for producers covering permits, drone approvals, film equipment import, best filming seasons, production costs, and logistics planning for shoots across Ethiopia.',
         })}
       />
 
@@ -76,7 +76,7 @@ export default function FilmingGuideHubPage() {
               sizes="100vw"
               priority={true}
             />
-            <div className="absolute inset-0 bg-ink/85 backdrop-saturate-[1.1]" />
+            <div className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/30 backdrop-saturate-[1.1]" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
           </div>
         ) : (
@@ -101,7 +101,7 @@ export default function FilmingGuideHubPage() {
               Ethiopia can deliver exceptional stories and visuals: volcanic desert basins, ancient sacred sites, highland landscapes, Rift Valley horizons, remote communities, historic cities, and fast-moving contemporary life. It also comes with real production variables. This guide is built to help producers plan early.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[11px] font-medium tracking-[0.08em] uppercase px-6 py-3 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[11px] font-medium uppercase px-5 py-3 rounded-[2px] hover:border-white/40 hover:text-white transition-all">
@@ -118,7 +118,7 @@ export default function FilmingGuideHubPage() {
           <h2 className="font-serif font-light text-ink text-display-sm mb-6 tracking-[-0.015em]">
             Ethiopia filming, at a glance
           </h2>
-          <p className="text-[13px] font-light text-silver mb-6">Pre-production checklist — check these areas before your schedule, crew movements, and location commitments are locked.</p>
+          <p className="text-[13px] font-light text-stone mb-6">Pre-production checklist — check these areas before your schedule, crew movements, and location commitments are locked.</p>
           <div className="overflow-x-auto">
             <table className="w-full text-[13px] border-collapse max-w-[860px]">
               <thead>
@@ -155,17 +155,17 @@ export default function FilmingGuideHubPage() {
               >
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <span className="text-[9px] font-medium text-teal-mid tracking-[0.1em] uppercase">{guide.tag}</span>
-                  <span className="text-[9px] font-light text-silver">{guide.time}</span>
+                  <span className="text-[10px] font-light text-stone">{guide.time}</span>
                 </div>
                 <h3 className="text-[13px] font-medium text-ink mb-2.5 leading-[1.3]">{guide.title}</h3>
-                <p className="text-[12px] font-light text-silver leading-[1.65] mb-3">{guide.desc}</p>
+                <p className="text-[12px] font-light text-stone leading-[1.65] mb-3">{guide.desc}</p>
                 <span className="text-[10px] font-medium text-teal-mid tracking-[0.06em] uppercase arrow-link">Read guide</span>
               </Link>
             ))}
 
             {/* Contact card */}
             <div className="bg-ash border border-white/[0.07] border-t-2 border-t-ember rounded-[3px] p-5">
-              <p className="text-[9px] font-medium text-ember tracking-[0.1em] uppercase mb-3">Need advice now?</p>
+              <p className="text-[10px] font-medium text-ember tracking-[0.1em] uppercase mb-3">Need advice now?</p>
               <p className="font-serif font-light text-white text-[17px] italic mb-3 leading-[1.35]">Talk to the Sawla Films fixer team</p>
               <p className="text-[12px] font-light text-white/45 leading-[1.65] mb-4">If your shoot is time-sensitive, a quick feasibility call can save days of back-and-forth.</p>
               <div className="space-y-2">
@@ -187,7 +187,7 @@ export default function FilmingGuideHubPage() {
               Share your project type, dates, regions, crew size, equipment footprint, and whether drone filming or sensitive access is involved. We will reply with practical next steps, permit considerations, and an honest assessment of what your timeline allows.
             </p>
             <div className="flex flex-wrap gap-3 mb-4">
-              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-white text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
+              <Link href="/request-a-quote" className="inline-flex items-center gap-2 bg-ember text-ink text-[12px] font-medium tracking-[0.07em] uppercase px-7 py-3.5 rounded-[2px] hover:bg-ember-glow transition-all hover:-translate-y-px">
                 Request a Fixer / Get a Quote
               </Link>
               <a href={`https://wa.me/${SITE.whatsapp1Raw}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-transparent text-white/65 border border-white/20 text-[12px] font-medium uppercase px-5 py-3.5 rounded-[2px] hover:border-white/40 hover:text-white transition-all">

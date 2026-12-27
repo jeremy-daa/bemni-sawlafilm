@@ -1,0 +1,626 @@
+[
+  {
+    "source": "/gallery/sawla-films-frontier-basecamp-logistics-mobile-tented-camp-remote-ethiopiajpg",
+    "destination": "/gallery/remote-base-camp-film-crew"
+  },
+  {
+    "source": "/gallery/camp",
+    "destination": "/gallery/remote-base-camp-film-crew"
+  },
+  {
+    "source": "/gallery/erta-ale",
+    "destination": "/gallery/erta-ale-volcano-crater"
+  },
+  {
+    "source": "/gallery/documentary-film-production-equipment-4x4-vehicle-mobile-tented-camp-ethiopiajpg",
+    "destination": "/gallery/film-equipment-4x4-field-camp"
+  },
+  {
+    "source": "/gallery/film-crew-gear-at-camp",
+    "destination": "/gallery/film-equipment-4x4-field-camp"
+  },
+  {
+    "source": "/gallery/werner-herzog-film-crew-archaeological-site-afar-desert-ethiopiajpg",
+    "destination": "/gallery/herzog-film-crew-afar-dig-site"
+  },
+  {
+    "source": "/gallery/fiml-crew-in-action-upscaled-photogrid",
+    "destination": "/gallery/herzog-film-crew-afar-dig-site"
+  },
+  {
+    "source": "/gallery/surma-suri-woman-portrait-cultural-photography-expedition-kibish-omo-valley-ethiopiajpg",
+    "destination": "/gallery/suri-woman-portrait-kibish"
+  },
+  {
+    "source": "/gallery/img-2106",
+    "destination": "/gallery/suri-woman-portrait-kibish"
+  },
+  {
+    "source": "/gallery/behind-the-scenes-film-crew-lighting-setup-cultural-photography-kibish-omo-valley-ethiopiajpg",
+    "destination": "/gallery/crew-lighting-setup-kibish"
+  },
+  {
+    "source": "/gallery/img-2411",
+    "destination": "/gallery/crew-lighting-setup-kibish"
+  },
+  {
+    "source": "/gallery/endemic-ethiopian-wolf-tall-grass-bale-mountains-national-park-wildlife-filming-ethiopiajpg",
+    "destination": "/gallery/ethiopian-wolf-bale-mountains"
+  },
+  {
+    "source": "/gallery/img-3515",
+    "destination": "/gallery/ethiopian-wolf-bale-mountains"
+  },
+  {
+    "source": "/gallery/dr-berhane-asfaw-paleoanthropologist-documentary-interview-hominid-fossils-addis-ababa-ethiopiajpg",
+    "destination": "/gallery/berhane-asfaw-interview-addis-ababa"
+  },
+  {
+    "source": "/gallery/img-7002",
+    "destination": "/gallery/berhane-asfaw-interview-addis-ababa"
+  },
+  {
+    "source": "/gallery/aerial-cinematography-african-buffalo-migration-documentary-gambella-national-park-ethiopiajpg",
+    "destination": "/gallery/aerial-buffalo-migration-gambella"
+  },
+  {
+    "source": "/gallery/nc1a2043-1",
+    "destination": "/gallery/aerial-buffalo-migration-gambella"
+  },
+  {
+    "source": "/gallery/ethiopia-countryside-photo",
+    "destination": "/gallery/highland-countryside-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-30",
+    "destination": "/gallery/highland-countryside-valley"
+  },
+  {
+    "source": "/gallery/erta-ale-active-lava-lake-night-volcano-cinematography-afar-ethiopiajpg",
+    "destination": "/gallery/erta-ale-lava-lake-night"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-38-1",
+    "destination": "/gallery/erta-ale-lava-lake-night"
+  },
+  {
+    "source": "/gallery/endemic-ethiopian-wolf-helichrysum-everlasting-flowers-documentary-filming-bale-mountains-ethiopiajpg",
+    "destination": "/gallery/ethiopian-wolf-wildflowers-bale"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-38-2",
+    "destination": "/gallery/ethiopian-wolf-wildflowers-bale"
+  },
+  {
+    "source": "/gallery/erta-ale-volcano-bubbling-lava-flow-glowing-magma-night-afar-ethiopiajpg",
+    "destination": "/gallery/erta-ale-lava-flow-afar"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-38-3",
+    "destination": "/gallery/erta-ale-lava-flow-afar"
+  },
+  {
+    "source": "/gallery/konso-weaver-traditional-handloom-cultural-documentary-production-sawla-films-ethiopiajpg",
+    "destination": "/gallery/konso-weaver-handloom"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-38",
+    "destination": "/gallery/konso-weaver-handloom"
+  },
+  {
+    "source": "/gallery/gheralta-mountains-tigray-ancient-rock-hewn-churches-religious-documentary-filming-ethiopiajpg",
+    "destination": "/gallery/gheralta-rock-churches-tigray"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-39",
+    "destination": "/gallery/gheralta-rock-churches-tigray"
+  },
+  {
+    "source": "/gallery/nyangatom-man-traditional-headrest-reality-tv-production-omo-valley-ethiopiajpg",
+    "destination": "/gallery/nyangatom-man-headrest-omo-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-44-1",
+    "destination": "/gallery/nyangatom-man-headrest-omo-valley"
+  },
+  {
+    "source": "/gallery/salt-canyon-layered-rock-formations-danakil-depression-geological-location-scouting-ethiopiajpg",
+    "destination": "/gallery/salt-canyon-danakil-depression"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-44",
+    "destination": "/gallery/salt-canyon-danakil-depression"
+  },
+  {
+    "source": "/gallery/sawla-films-location-scouting-recce-sunset-silhouette-northern-ethiopia-mountainsjpg",
+    "destination": "/gallery/scouting-sunset-northern-mountains"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-1",
+    "destination": "/gallery/scouting-sunset-northern-mountains"
+  },
+  {
+    "source": "/gallery/local-konso-casting-documentary-interview-sawla-films-ethiopiajpg",
+    "destination": "/gallery/konso-interview-casting"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-2",
+    "destination": "/gallery/konso-interview-casting"
+  },
+  {
+    "source": "/gallery/three-endangered-ethiopian-wolves-wildlife-cinematography-bale-mountains-ethiopiajpg",
+    "destination": "/gallery/three-ethiopian-wolves-bale"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-3",
+    "destination": "/gallery/three-ethiopian-wolves-bale"
+  },
+  {
+    "source": "/gallery/sawla-films-crew-awash-river-bank-documentary-production-riverine-forest-ethiopiajpg",
+    "destination": "/gallery/film-crew-awash-river"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-4",
+    "destination": "/gallery/film-crew-awash-river"
+  },
+  {
+    "source": "/gallery/cinematic-vista-gheralta-rock-formations-establishing-shot-tigray-ethiopiajpg",
+    "destination": "/gallery/gheralta-rock-formations-tigray"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-6",
+    "destination": "/gallery/gheralta-rock-formations-tigray"
+  },
+  {
+    "source": "/gallery/tigray-woman-traditional-braids-cultural-documentary-portrait-mountain-highlands-ethiopiajpg",
+    "destination": "/gallery/tigray-woman-braids-portrait"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52-7",
+    "destination": "/gallery/tigray-woman-braids-portrait"
+  },
+  {
+    "source": "/gallery/kara-tribe-boy-traditional-chalk-face-paint-documentary-portrait-omo-valley-ethiopiajpg",
+    "destination": "/gallery/kara-boy-chalk-face-paint"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-52",
+    "destination": "/gallery/kara-boy-chalk-face-paint"
+  },
+  {
+    "source": "/gallery/dassenech-woman-traditional-jewelry-ethical-documentary-portrait-omo-valley-ethiopiajpg",
+    "destination": "/gallery/dassenech-woman-jewelry-omo-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-53",
+    "destination": "/gallery/dassenech-woman-jewelry-omo-valley"
+  },
+  {
+    "source": "/gallery/hippopotamus-pod-aquatic-birds-lake-hawassa-wildlife-safari-birdwatching-ethiopiajpg",
+    "destination": "/gallery/hippos-birds-lake-hawassa"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-56-1",
+    "destination": "/gallery/hippos-birds-lake-hawassa"
+  },
+  {
+    "source": "/gallery/sawla-films-remote-mobile-camp-production-basecamp-crew-logistics-western-ethiopiajpg",
+    "destination": "/gallery/mobile-base-camp-western-ethiopia"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-56-2",
+    "destination": "/gallery/mobile-base-camp-western-ethiopia"
+  },
+  {
+    "source": "/gallery/indigenous-family-portrait-traditional-body-paint-lip-plates-cultural-filming-omo-valley-ethiopiajpg",
+    "destination": "/gallery/family-body-paint-omo-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-56",
+    "destination": "/gallery/family-body-paint-omo-valley"
+  },
+  {
+    "source": "/gallery/danakil-depression-salt-lake-sunset-reflection-cinematic-landscape-ethiopiajpg",
+    "destination": "/gallery/danakil-salt-lake-sunset"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-57-1",
+    "destination": "/gallery/danakil-salt-lake-sunset"
+  },
+  {
+    "source": "/gallery/arabica-coffee-cherries-harvest-kaffa-region-documentary-filming-ethiopiajpg",
+    "destination": "/gallery/coffee-harvest-kaffa"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-57-2",
+    "destination": "/gallery/coffee-harvest-kaffa"
+  },
+  {
+    "source": "/gallery/sawla-films-drone-cinematography-aerial-landscape-rolling-green-hills-ethiopiajpg",
+    "destination": "/gallery/drone-aerial-green-hills"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-57",
+    "destination": "/gallery/drone-aerial-green-hills"
+  },
+  {
+    "source": "/gallery/reality-tv-production-crew-aquatic-filming-omo-river-ethiopiajpg",
+    "destination": "/gallery/reality-tv-crew-omo-river"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-58-1",
+    "destination": "/gallery/reality-tv-crew-omo-river"
+  },
+  {
+    "source": "/gallery/genna-ethiopian-christmas-festival-crowd-documentary-filming-lalibelajpg",
+    "destination": "/gallery/genna-christmas-lalibela"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-58-2",
+    "destination": "/gallery/genna-christmas-lalibela"
+  },
+  {
+    "source": "/gallery/sawla-films-documentary-crew-kara-tribe-omo-river-banks-ethiopiajpg",
+    "destination": "/gallery/film-crew-kara-omo-river"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-58",
+    "destination": "/gallery/film-crew-kara-omo-river"
+  },
+  {
+    "source": "/gallery/timket-ethiopian-epiphany-religious-festival-crowd-documentary-filming-ethiopiajpg",
+    "destination": "/gallery/timket-epiphany-crowd"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-1",
+    "destination": "/gallery/timket-epiphany-crowd"
+  },
+  {
+    "source": "/gallery/sawla-films-remote-location-cinematography-suri-tribe-documentary-shoot-ethiopiajpg",
+    "destination": "/gallery/suri-documentary-shoot"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-10",
+    "destination": "/gallery/suri-documentary-shoot"
+  },
+  {
+    "source": "/gallery/endemic-gelada-monkey-troop-natural-history-filming-simien-mountains-ethiopiajpg",
+    "destination": "/gallery/gelada-troop-simien-mountains"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-11",
+    "destination": "/gallery/gelada-troop-simien-mountains"
+  },
+  {
+    "source": "/gallery/gelada-primate-behavior-scientific-filming-afroalpine-ecosystem-ethiopiajpg",
+    "destination": "/gallery/geladas-cliff-edge-highlands"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-12",
+    "destination": "/gallery/geladas-cliff-edge-highlands"
+  },
+  {
+    "source": "/gallery/cinematic-red-rock-canyon-vista-tigray-mountains-location-scouting-ethiopiajpg",
+    "destination": "/gallery/red-rock-canyon-tigray"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-13",
+    "destination": "/gallery/red-rock-canyon-tigray"
+  },
+  {
+    "source": "/gallery/endemic-grass-rat-macro-cinematography-bale-mountains-natural-history-filming-ethiopiajpg",
+    "destination": "/gallery/grass-rat-macro-bale-mountains"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-14",
+    "destination": "/gallery/grass-rat-macro-bale-mountains"
+  },
+  {
+    "source": "/gallery/sawla-tours-remote-mobile-camp-premium-crew-logistics-frontier-filming-ethiopiajpg",
+    "destination": "/gallery/tented-camp-documentary-crew"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-3",
+    "destination": "/gallery/tented-camp-documentary-crew"
+  },
+  {
+    "source": "/gallery/sawla-films-urban-documentary-crew-street-filming-logistics-addis-ababa-ethiopiajpg",
+    "destination": "/gallery/film-crew-street-addis-ababa"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-4",
+    "destination": "/gallery/film-crew-street-addis-ababa"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-5",
+    "destination": "/gallery/film-crew-sidewalk-addis-ababa"
+  },
+  {
+    "source": "/gallery/sawla-films-aviation-logistics-private-charter-flight-crew-airstrip-afar-ethiopiajpg",
+    "destination": "/gallery/charter-flight-airstrip-afar"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-6",
+    "destination": "/gallery/charter-flight-airstrip-afar"
+  },
+  {
+    "source": "/gallery/sawla-films-celebrity-reality-tv-production-local-crew-cultural-liaison-ethiopiajpg",
+    "destination": "/gallery/celebrity-reality-tv-shoot"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59-9",
+    "destination": "/gallery/celebrity-reality-tv-shoot"
+  },
+  {
+    "source": "/gallery/dallol-hydrothermal-sulfur-springs-cinematic-landscape-danakil-depression-ethiopiajpg",
+    "destination": "/gallery/dallol-sulfur-springs-danakil"
+  },
+  {
+    "source": "/gallery/gallery-image-16-40-59",
+    "destination": "/gallery/dallol-sulfur-springs-danakil"
+  },
+  {
+    "source": "/gallery/sawla-films-hosanna-palm-sunday-axum-beeswax-candles-documentary-filming-ethiopiajpg",
+    "destination": "/gallery/hosanna-candles-axum"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-00-1",
+    "destination": "/gallery/hosanna-candles-axum"
+  },
+  {
+    "source": "/gallery/sawla-films-timket-epiphany-clergy-documentary-filming-logistics-lalibela-ethiopiajpg",
+    "destination": "/gallery/timket-clergy-lalibela"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-00-2",
+    "destination": "/gallery/timket-clergy-lalibela"
+  },
+  {
+    "source": "/gallery/ethiopian-orthodox-clergy-timket-anthropological-documentary-lalibelajpg",
+    "destination": "/gallery/orthodox-clergy-timket-lalibela"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-00-3",
+    "destination": "/gallery/orthodox-clergy-timket-lalibela"
+  },
+  {
+    "source": "/gallery/sawla-films-director-of-photography-landscape-cinematography-ethiopiajpg",
+    "destination": "/gallery/cinematographer-telephoto-scout"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-15",
+    "destination": "/gallery/cinematographer-telephoto-scout"
+  },
+  {
+    "source": "/gallery/sawla-films-local-crew-network-on-camera-interview-translation-ethiopiajpg",
+    "destination": "/gallery/on-camera-interview-translator"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-16",
+    "destination": "/gallery/on-camera-interview-translator"
+  },
+  {
+    "source": "/gallery/lake-tana-monastery-murals-historical-documentary-interior-filming-ethiopiajpg",
+    "destination": "/gallery/lake-tana-monastery-murals"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-19",
+    "destination": "/gallery/lake-tana-monastery-murals"
+  },
+  {
+    "source": "/gallery/sawla-films-riparian-ecosystem-omo-national-park-nature-documentary-ethiopiajpg",
+    "destination": "/gallery/omo-national-park-river"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-4",
+    "destination": "/gallery/omo-national-park-river"
+  },
+  {
+    "source": "/gallery/sawla-films-private-charter-4x4-equipment-transfer-frontier-logistics-ethiopiajpg",
+    "destination": "/gallery/charter-plane-equipment-transfer"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-5",
+    "destination": "/gallery/charter-plane-equipment-transfer"
+  },
+  {
+    "source": "/gallery/sawla-tours-private-charter-fly-in-safari-4x4-transfer-ethiopiajpg",
+    "destination": "/gallery/fly-in-charter-4x4-transfer"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05-6",
+    "destination": "/gallery/fly-in-charter-4x4-transfer"
+  },
+  {
+    "source": "/gallery/sawla-tours-mobile-tented-camp-afro-alpine-film-crew-logistics-ethiopian-highlandsjpg",
+    "destination": "/gallery/afro-alpine-tented-camp"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-05",
+    "destination": "/gallery/afro-alpine-tented-camp"
+  },
+  {
+    "source": "/gallery/sawla-films-nyangatom-tribe-wooden-headrest-ethnographic-documentary-omo-valley-ethiopiajpg",
+    "destination": "/gallery/nyangatom-wooden-headrest-portrait"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-1",
+    "destination": "/gallery/nyangatom-wooden-headrest-portrait"
+  },
+  {
+    "source": "/gallery/sawla-films-culinary-documentary-spice-market-logistics-harar-ethiopiajpg",
+    "destination": "/gallery/spice-market-harar"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-10",
+    "destination": "/gallery/spice-market-harar"
+  },
+  {
+    "source": "/gallery/sawla-films-ancient-parchment-manuscript-st-zion-church-axum-historical-documentaryjpg",
+    "destination": "/gallery/parchment-manuscript-axum"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-11",
+    "destination": "/gallery/parchment-manuscript-axum"
+  },
+  {
+    "source": "/gallery/sawla-tours-vip-mobile-camp-shoreline-craft-services-frontier-filming-ethiopiajpg",
+    "destination": "/gallery/private-lakeside-camp"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-12",
+    "destination": "/gallery/private-lakeside-camp"
+  },
+  {
+    "source": "/gallery/sawla-films-timket-fasilides-bath-gondar-crowd-control-festival-filming-ethiopiajpg",
+    "destination": "/gallery/timket-fasilides-bath-gondar"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-14",
+    "destination": "/gallery/timket-fasilides-bath-gondar"
+  },
+  {
+    "source": "/gallery/sawla-films-timket-festival-rock-hewn-churches-unesco-filming-logistics-lalibela-ethiopiajpg",
+    "destination": "/gallery/timket-rock-hewn-churches-lalibela"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-15",
+    "destination": "/gallery/timket-rock-hewn-churches-lalibela"
+  },
+  {
+    "source": "/gallery/sawla-films-timket-tabot-jan-meda-addis-ababa-broadcast-event-logisticsjpg",
+    "destination": "/gallery/timket-tabot-jan-meda-addis-ababa"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-16",
+    "destination": "/gallery/timket-tabot-jan-meda-addis-ababa"
+  },
+  {
+    "source": "/gallery/sawla-films-gelada-monkey-endemic-wildlife-documentary-golden-hour-simien-mountainsjpg",
+    "destination": "/gallery/geladas-golden-hour-simien"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-17",
+    "destination": "/gallery/geladas-golden-hour-simien"
+  },
+  {
+    "source": "/gallery/sawla-films-walia-ibex-endangered-wildlife-documentary-simien-mountains-ethiopiajpg",
+    "destination": "/gallery/walia-ibex-simien-mountains"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-18",
+    "destination": "/gallery/walia-ibex-simien-mountains"
+  },
+  {
+    "source": "/gallery/sawla-films-vip-celebrity-talent-travel-documentary-rock-hewn-churches-lalibelajpg",
+    "destination": "/gallery/celebrity-travel-shoot-lalibela"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-5",
+    "destination": "/gallery/celebrity-travel-shoot-lalibela"
+  },
+  {
+    "source": "/gallery/sawla-films-south-korean-broadcast-crew-st-mary-of-zion-axum-religious-documentary",
+    "destination": "/gallery/korean-crew-st-mary-of-zion-axum"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-8",
+    "destination": "/gallery/korean-crew-st-mary-of-zion-axum"
+  },
+  {
+    "source": "/gallery/sawla-films-mass-pilgrimage-documentary-filming-gishen-mariam-lalibela-ethiopiajpg",
+    "destination": "/gallery/gishen-mariam-pilgrimage"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06-9",
+    "destination": "/gallery/gishen-mariam-pilgrimage"
+  },
+  {
+    "source": "/gallery/sawla-films-mursi-tribe-anthropological-documentary-fixing-mago-national-park-ethiopiajpg",
+    "destination": "/gallery/mursi-mago-national-park"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-06",
+    "destination": "/gallery/mursi-mago-national-park"
+  },
+  {
+    "source": "/gallery/sawla-films-waterborne-cinematography-riverine-logistics-golden-hour-omo-riverjpg",
+    "destination": "/gallery/boat-filming-sunset-omo-river"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-15-4",
+    "destination": "/gallery/boat-filming-sunset-omo-river"
+  },
+  {
+    "source": "/gallery/sawla-films-endemic-meneliks-bushbuck-bale-mountains-natural-history-documentaryjpg",
+    "destination": "/gallery/meneliks-bushbuck-bale-mountains"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-15",
+    "destination": "/gallery/meneliks-bushbuck-bale-mountains"
+  },
+  {
+    "source": "/gallery/sawla-films-kara-tribe-ethnographic-portraiture-body-art-omo-valley-documentaryjpg",
+    "destination": "/gallery/kara-body-art-omo-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-16-1",
+    "destination": "/gallery/kara-body-art-omo-valley"
+  },
+  {
+    "source": "/gallery/sawla-films-location-scouting-recce-rugged-river-terrain-ethiopiajpg",
+    "destination": "/gallery/river-gorge-location-recce"
+  },
+  {
+    "source": "/gallery/gallery-image-16-41-16-2",
+    "destination": "/gallery/river-gorge-location-recce"
+  },
+  {
+    "source": "/gallery/sawla-films-nhk-broadcast-extreme-vertical-logistics-abuna-yemata-guh-tigrayjpg",
+    "destination": "/gallery/nhk-crew-climb-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-35",
+    "destination": "/gallery/nhk-crew-climb-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/sawla-films-intimate-clerical-access-nhk-crew-filming-high-priest-abuna-yemata-guhjpg",
+    "destination": "/gallery/nhk-crew-priest-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-36-1",
+    "destination": "/gallery/nhk-crew-priest-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/sawla-films-singaporean-broadcast-crew-timket-festival-crowd-logistics-axumjpg",
+    "destination": "/gallery/singapore-crew-timket-axum"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-36-2",
+    "destination": "/gallery/singapore-crew-timket-axum"
+  },
+  {
+    "source": "/gallery/sawla-films-bts-nhk-broadcast-crew-gear-rigging-abuna-yemata-guh-tigrayjpg",
+    "destination": "/gallery/nhk-gear-rigging-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-36",
+    "destination": "/gallery/nhk-gear-rigging-abuna-yemata-guh"
+  },
+  {
+    "source": "/gallery/sawla-films-south-korean-crew-landscape-cinematography-tripod-ethiopian-highlandsjpg",
+    "destination": "/gallery/korean-crew-highlands-tripod"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-37-1",
+    "destination": "/gallery/korean-crew-highlands-tripod"
+  },
+  {
+    "source": "/gallery/sawla-films-mursi-tribe-ethnographic-interview-tripod-setup-omo-valley-ethiopiajpg",
+    "destination": "/gallery/mursi-interview-omo-valley"
+  },
+  {
+    "source": "/gallery/gallery-image-19-30-37",
+    "destination": "/gallery/mursi-interview-omo-valley"
+  }
+]
